@@ -1,0 +1,8 @@
+{
+ "autodeskProduct": "Fusion",
+ "type": "script",
+ "author": "Claude",
+ "description": {"": "SCUD rev3c enclosure generator"},
+ "supportedOS": "windows|mac",
+ "editEnabled": true
+}

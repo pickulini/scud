@@ -1,0 +1,10 @@
+Refs,Value,Footprint,Qty
+C1,2.2uF,C_0603_1608Metric,1
+"C10,C11",18pF,C_0402_1005Metric,2
+"C12,C13,C14,C15",MATCH,C_0402_1005Metric,4
+"C2,C3,C4,C5,C6,C7,C8,C9",100nF,C_0402_1005Metric,8
+J1,HDR_1x8,PinHeader_1x08_P1.27mm_Vertical,1
+J2,ANT_13.56,PinHeader_1x02_P2.54mm_Vertical,1
+"L1,L2",EMC,L_0402_1005Metric,2
+U1,ST25R3916,QFN-32-1EP_5x5mm_P0.5mm_EP3.1x3.1mm,1
+Y1,27.12MHz,Crystal_SMD_3225-4Pin_3.2x2.5mm,1
