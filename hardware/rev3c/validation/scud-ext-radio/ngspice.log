@@ -1,0 +1,952 @@
+stderr Warning: can't find the initialization file spinit.
+stdout ******
+stdout ** ngspice-45.2 shared library
+stdout ******
+stdout Note: No compatibility mode selected!
+stdout Circuit: scud core rev3c - battery, usb-c and two load-step tests, averaged models
+stdout Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+stdout Using SPARSE 1.3 as Direct Linear Solver
+stderr Note: Starting dynamic gmin stepping
+stderr Warning: Dynamic gmin stepping failed
+stderr Note: Starting true gmin stepping
+stderr Warning: True gmin stepping failed
+stderr Note: Starting source stepping
+stderr Warning: source stepping failed
+stderr Note: Transient op started
+stderr Note: Transient op finished successfully
+stdout Initial Transient Solution
+stdout --------------------------
+stdout Node                                   Voltage
+stdout ----                                   -------
+stdout cell_src                               3.48993
+stdout bm                                   -0.210074
+stdout cell_r                                 3.01961
+stdout vbat                                   3.01961
+stdout sw_start                               3.01961
+stdout sw_in                                  3.00865
+stdout sw_on                                        1
+stdout input_connect                                1
+stdout vsys                                   3.00843
+stdout en33                                   3.01961
+stdout vin33                                  2.97029
+stdout vin5                                   2.92603
+stdout vina                                   3.01956
+stdout usb_src                                      0
+stdout vbus_c                                       0
+stdout vbus                                         0
+stdout temp                                         0
+stdout chg                                    3.01961
+stdout heat                                         0
+stdout on33                                         1
+stdout p3v3                                  0.208159
+stdout fb33                                 0.0315393
+stdout esp3v3                                0.190791
+stdout esp_test                                     0
+stdout en_command                                   0
+stdout en5                                          0
+stdout on5                                          0
+stdout p5v                                          0
+stdout fb5                                          0
+stdout five_test                                    0
+stdout j433                                  0.208159
+stdout j45                                          0
+stdout j4g                                          0
+stdout b5_enable#branch                             0
+stdout ben5#branch                                  0
+stdout b33_enable#branch                            0
+stdout bheat#branch                                 0
+stdout vchg_sense#branch                            0
+stdout binput_connect#branch                        0
+stdout v5step#branch                                0
+stdout ven_command#branch                           0
+stdout vesppulse#branch                             0
+stdout vusb#branch                                  0
+stdout vsw_ctrl#branch                              0
+stdout vsw_sense#branch                       2.19201
+stdout vbat_sense#branch                      3.13543
+stdout vcell#branch                          -3.13543
+ Reference value :  1.20375e-02
+ Reference value :  3.82075e-02
+ Reference value :  6.24325e-02
+stdout No. of Data Rows : 17154
+stdout Note: No compatibility mode selected!
+stdout Circuit: scud core rev3c - battery, usb-c and two load-step tests, averaged models
+stdout Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+stdout Using SPARSE 1.3 as Direct Linear Solver
+stderr Note: Starting dynamic gmin stepping
+stderr Warning: Dynamic gmin stepping failed
+stderr Note: Starting true gmin stepping
+stderr Warning: True gmin stepping failed
+stderr Note: Starting source stepping
+stderr Warning: source stepping failed
+stderr Note: Transient op started
+stderr Note: Transient op finished successfully
+stdout Initial Transient Solution
+stdout --------------------------
+stdout Node                                   Voltage
+stdout ----                                   -------
+stdout cell_src                               3.48993
+stdout bm                                   -0.210074
+stdout cell_r                                 3.01961
+stdout vbat                                   3.01961
+stdout sw_start                               3.01961
+stdout sw_in                                  3.00865
+stdout sw_on                                        1
+stdout input_connect                                1
+stdout vsys                                   3.00843
+stdout en33                                   3.01961
+stdout vin33                                  2.97029
+stdout vin5                                   2.92603
+stdout vina                                   3.01956
+stdout usb_src                                      0
+stdout vbus_c                                       0
+stdout vbus                                         0
+stdout temp                                         0
+stdout chg                                    3.01961
+stdout heat                                         0
+stdout on33                                         1
+stdout p3v3                                  0.208159
+stdout fb33                                 0.0315393
+stdout esp3v3                                0.190791
+stdout esp_test                                     0
+stdout en_command                                   0
+stdout en5                                          0
+stdout on5                                          0
+stdout p5v                                          0
+stdout fb5                                          0
+stdout five_test                                    0
+stdout j433                                  0.208159
+stdout j45                                          0
+stdout j4g                                          0
+stdout b5_enable#branch                             0
+stdout ben5#branch                                  0
+stdout b33_enable#branch                            0
+stdout bheat#branch                                 0
+stdout vchg_sense#branch                            0
+stdout binput_connect#branch                        0
+stdout v5step#branch                                0
+stdout ven_command#branch                           0
+stdout vesppulse#branch                             0
+stdout vusb#branch                                  0
+stdout vsw_ctrl#branch                              0
+stdout vsw_sense#branch                       2.19201
+stdout vbat_sense#branch                      3.13543
+stdout vcell#branch                          -3.13543
+ Reference value :  0.00000e+00
+ Reference value :  2.58575e-02
+ Reference value :  5.09425e-02
+ Reference value :  7.50200e-02
+stdout No. of Data Rows : 17154
+stdout Note: No compatibility mode selected!
+stdout Circuit: scud core rev3c - battery, usb-c and two load-step tests, averaged models
+stdout Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+stdout Using SPARSE 1.3 as Direct Linear Solver
+stderr Note: Starting dynamic gmin stepping
+stderr Warning: Dynamic gmin stepping failed
+stderr Note: Starting true gmin stepping
+stderr Warning: True gmin stepping failed
+stderr Note: Starting source stepping
+stderr Warning: source stepping failed
+stderr Note: Transient op started
+stderr Note: Transient op finished successfully
+stdout Initial Transient Solution
+stdout --------------------------
+stdout Node                                   Voltage
+stdout ----                                   -------
+stdout cell_src                               3.48993
+stdout bm                                   -0.210074
+stdout cell_r                                 3.01961
+stdout vbat                                   3.01961
+stdout sw_start                               3.01961
+stdout sw_in                                  3.00865
+stdout sw_on                                        1
+stdout input_connect                                1
+stdout vsys                                   3.00843
+stdout en33                                   3.01961
+stdout vin33                                  2.97029
+stdout vin5                                   2.92603
+stdout vina                                   3.01956
+stdout usb_src                                      0
+stdout vbus_c                                       0
+stdout vbus                                         0
+stdout temp                                         0
+stdout chg                                    3.01961
+stdout heat                                         0
+stdout on33                                         1
+stdout p3v3                                  0.208159
+stdout fb33                                 0.0315393
+stdout esp3v3                                0.190791
+stdout esp_test                                     0
+stdout en_command                                   0
+stdout en5                                          0
+stdout on5                                          0
+stdout p5v                                          0
+stdout fb5                                          0
+stdout five_test                                    0
+stdout j433                                  0.208159
+stdout j45                                          0
+stdout j4g                                          0
+stdout b5_enable#branch                             0
+stdout ben5#branch                                  0
+stdout b33_enable#branch                            0
+stdout bheat#branch                                 0
+stdout vchg_sense#branch                            0
+stdout binput_connect#branch                        0
+stdout v5step#branch                                0
+stdout ven_command#branch                           0
+stdout vesppulse#branch                             0
+stdout vusb#branch                                  0
+stdout vsw_ctrl#branch                              0
+stdout vsw_sense#branch                       2.19201
+stdout vbat_sense#branch                      3.13543
+stdout vcell#branch                          -3.13543
+ Reference value :  5.25750e-03
+ Reference value :  3.40575e-02
+ Reference value :  5.95675e-02
+ Reference value :  8.34575e-02
+stdout No. of Data Rows : 17154
+stdout Note: No compatibility mode selected!
+stdout Circuit: scud core rev3c - battery, usb-c and two load-step tests, averaged models
+stdout Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+stdout Using SPARSE 1.3 as Direct Linear Solver
+stderr Note: Starting dynamic gmin stepping
+stderr Warning: Dynamic gmin stepping failed
+stderr Note: Starting true gmin stepping
+stderr Warning: True gmin stepping failed
+stderr Note: Starting source stepping
+stderr Warning: source stepping failed
+stderr Note: Transient op started
+stderr Note: Transient op finished successfully
+stdout Initial Transient Solution
+stdout --------------------------
+stdout Node                                   Voltage
+stdout ----                                   -------
+stdout cell_src                               3.48993
+stdout bm                                   -0.210074
+stdout cell_r                                 3.01961
+stdout vbat                                   3.01961
+stdout sw_start                               3.01961
+stdout sw_in                                  3.00865
+stdout sw_on                                        1
+stdout input_connect                                1
+stdout vsys                                   3.00843
+stdout en33                                   3.01961
+stdout vin33                                  2.97029
+stdout vin5                                   2.92603
+stdout vina                                   3.01956
+stdout usb_src                                      0
+stdout vbus_c                                       0
+stdout vbus                                         0
+stdout temp                                         0
+stdout chg                                    3.01961
+stdout heat                                         0
+stdout on33                                         1
+stdout p3v3                                  0.208159
+stdout fb33                                 0.0315393
+stdout esp3v3                                0.190791
+stdout esp_test                                     0
+stdout en_command                                   0
+stdout en5                                          0
+stdout on5                                          0
+stdout p5v                                          0
+stdout fb5                                          0
+stdout five_test                                    0
+stdout j433                                  0.208159
+stdout j45                                          0
+stdout j4g                                          0
+stdout b5_enable#branch                             0
+stdout ben5#branch                                  0
+stdout b33_enable#branch                            0
+stdout bheat#branch                                 0
+stdout vchg_sense#branch                            0
+stdout binput_connect#branch                        0
+stdout v5step#branch                                0
+stdout ven_command#branch                           0
+stdout vesppulse#branch                             0
+stdout vusb#branch                                  0
+stdout vsw_ctrl#branch                              0
+stdout vsw_sense#branch                       2.19201
+stdout vbat_sense#branch                      3.13543
+stdout vcell#branch                          -3.13543
+ Reference value :  1.02375e-02
+ Reference value :  3.40225e-02
+ Reference value :  5.96975e-02
+stdout No. of Data Rows : 17154
+stdout Note: No compatibility mode selected!
+stdout Circuit: scud core rev3c - battery, usb-c and two load-step tests, averaged models
+stdout Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+stdout Using SPARSE 1.3 as Direct Linear Solver
+stderr Note: Starting dynamic gmin stepping
+stderr Warning: Dynamic gmin stepping failed
+stderr Note: Starting true gmin stepping
+stderr Warning: True gmin stepping failed
+stderr Note: Starting source stepping
+stderr Warning: source stepping failed
+stderr Note: Transient op started
+stderr Note: Transient op finished successfully
+stdout Initial Transient Solution
+stdout --------------------------
+stdout Node                                   Voltage
+stdout ----                                   -------
+stdout cell_src                               3.48993
+stdout bm                                   -0.210074
+stdout cell_r                                 3.01961
+stdout vbat                                   3.01961
+stdout sw_start                               3.01961
+stdout sw_in                                  3.00865
+stdout sw_on                                        1
+stdout input_connect                                1
+stdout vsys                                   3.00843
+stdout en33                                   3.01961
+stdout vin33                                  2.97029
+stdout vin5                                   2.92603
+stdout vina                                   3.01956
+stdout usb_src                                      0
+stdout vbus_c                                       0
+stdout vbus                                         0
+stdout temp                                         0
+stdout chg                                    3.01961
+stdout heat                                         0
+stdout on33                                         1
+stdout p3v3                                  0.208159
+stdout fb33                                 0.0315393
+stdout esp3v3                                0.190791
+stdout esp_test                                     0
+stdout en_command                                   0
+stdout en5                                          0
+stdout on5                                          0
+stdout p5v                                          0
+stdout fb5                                          0
+stdout five_test                                    0
+stdout j433                                  0.208159
+stdout j45                                          0
+stdout j4g                                          0
+stdout b5_enable#branch                             0
+stdout ben5#branch                                  0
+stdout b33_enable#branch                            0
+stdout bheat#branch                                 0
+stdout vchg_sense#branch                            0
+stdout binput_connect#branch                        0
+stdout v5step#branch                                0
+stdout ven_command#branch                           0
+stdout vesppulse#branch                             0
+stdout vusb#branch                                  0
+stdout vsw_ctrl#branch                              0
+stdout vsw_sense#branch                       2.19201
+stdout vbat_sense#branch                      3.13543
+stdout vcell#branch                          -3.13543
+ Reference value :  0.00000e+00
+ Reference value :  2.74575e-02
+ Reference value :  5.31075e-02
+ Reference value :  7.76125e-02
+stdout No. of Data Rows : 17154
+stdout Note: No compatibility mode selected!
+stdout Circuit: scud core rev3c - battery, usb-c and two load-step tests, averaged models
+stdout Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+stdout Using SPARSE 1.3 as Direct Linear Solver
+stderr Note: Starting dynamic gmin stepping
+stderr Warning: Dynamic gmin stepping failed
+stderr Note: Starting true gmin stepping
+stderr Warning: True gmin stepping failed
+stderr Note: Starting source stepping
+stderr Warning: source stepping failed
+stderr Note: Transient op started
+stderr Note: Transient op finished successfully
+stdout Initial Transient Solution
+stdout --------------------------
+stdout Node                                   Voltage
+stdout ----                                   -------
+stdout cell_src                               3.48993
+stdout bm                                   -0.210074
+stdout cell_r                                 3.01961
+stdout vbat                                   3.01961
+stdout sw_start                               3.01961
+stdout sw_in                                  3.00865
+stdout sw_on                                        1
+stdout input_connect                                1
+stdout vsys                                   3.00843
+stdout en33                                   3.01961
+stdout vin33                                  2.97029
+stdout vin5                                   2.92603
+stdout vina                                   3.01956
+stdout usb_src                                      0
+stdout vbus_c                                       0
+stdout vbus                                         0
+stdout temp                                         0
+stdout chg                                    3.01961
+stdout heat                                         0
+stdout on33                                         1
+stdout p3v3                                  0.208159
+stdout fb33                                 0.0315393
+stdout esp3v3                                0.190791
+stdout esp_test                                     0
+stdout en_command                                   0
+stdout en5                                          0
+stdout on5                                          0
+stdout p5v                                          0
+stdout fb5                                          0
+stdout five_test                                    0
+stdout j433                                  0.208159
+stdout j45                                          0
+stdout j4g                                          0
+stdout b5_enable#branch                             0
+stdout ben5#branch                                  0
+stdout b33_enable#branch                            0
+stdout bheat#branch                                 0
+stdout vchg_sense#branch                            0
+stdout binput_connect#branch                        0
+stdout v5step#branch                                0
+stdout ven_command#branch                           0
+stdout vesppulse#branch                             0
+stdout vusb#branch                                  0
+stdout vsw_ctrl#branch                              0
+stdout vsw_sense#branch                       2.19201
+stdout vbat_sense#branch                      3.13543
+stdout vcell#branch                          -3.13543
+ Reference value :  6.73250e-03
+ Reference value :  2.97225e-02
+ Reference value :  5.51475e-02
+ Reference value :  7.92925e-02
+stdout No. of Data Rows : 17154
+stdout Note: No compatibility mode selected!
+stdout Circuit: scud core rev3c - battery, usb-c and two load-step tests, averaged models
+stdout Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+stdout Using SPARSE 1.3 as Direct Linear Solver
+stderr Note: Starting dynamic gmin stepping
+stderr Warning: Dynamic gmin stepping failed
+stderr Note: Starting true gmin stepping
+stderr Warning: True gmin stepping failed
+stderr Note: Starting source stepping
+stderr Warning: source stepping failed
+stderr Note: Transient op started
+stderr Note: Transient op finished successfully
+stdout Initial Transient Solution
+stdout --------------------------
+stdout Node                                   Voltage
+stdout ----                                   -------
+stdout cell_src                               3.48993
+stdout bm                                   -0.210074
+stdout cell_r                                 3.01961
+stdout vbat                                   3.01961
+stdout sw_start                               3.01961
+stdout sw_in                                  3.00865
+stdout sw_on                                        1
+stdout input_connect                                1
+stdout vsys                                   3.00843
+stdout en33                                   3.01961
+stdout vin33                                  2.97029
+stdout vin5                                   2.92603
+stdout vina                                   3.01956
+stdout usb_src                                      0
+stdout vbus_c                                       0
+stdout vbus                                         0
+stdout temp                                         0
+stdout chg                                    3.01961
+stdout heat                                         0
+stdout on33                                         1
+stdout p3v3                                  0.208159
+stdout fb33                                 0.0315393
+stdout esp3v3                                0.190791
+stdout esp_test                                     0
+stdout en_command                                   0
+stdout en5                                          0
+stdout on5                                          0
+stdout p5v                                          0
+stdout fb5                                          0
+stdout five_test                                    0
+stdout j433                                  0.208159
+stdout j45                                          0
+stdout j4g                                          0
+stdout b5_enable#branch                             0
+stdout ben5#branch                                  0
+stdout b33_enable#branch                            0
+stdout bheat#branch                                 0
+stdout vchg_sense#branch                            0
+stdout binput_connect#branch                        0
+stdout v5step#branch                                0
+stdout ven_command#branch                           0
+stdout vesppulse#branch                             0
+stdout vusb#branch                                  0
+stdout vsw_ctrl#branch                              0
+stdout vsw_sense#branch                       2.19201
+stdout vbat_sense#branch                      3.13543
+stdout vcell#branch                          -3.13543
+ Reference value :  4.68250e-03
+ Reference value :  2.94175e-02
+ Reference value :  5.75375e-02
+stdout No. of Data Rows : 17154
+stdout Note: No compatibility mode selected!
+stdout Circuit: scud core rev3c - battery, usb-c and two load-step tests, averaged models
+stdout Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+stdout Using SPARSE 1.3 as Direct Linear Solver
+stderr Note: Starting dynamic gmin stepping
+stderr Warning: Dynamic gmin stepping failed
+stderr Note: Starting true gmin stepping
+stderr Warning: True gmin stepping failed
+stderr Note: Starting source stepping
+stderr Warning: source stepping failed
+stderr Note: Transient op started
+stderr Note: Transient op finished successfully
+stdout Initial Transient Solution
+stdout --------------------------
+stdout Node                                   Voltage
+stdout ----                                   -------
+stdout cell_src                               2.96088
+stdout bm                                   -0.189121
+stdout cell_r                                 2.33989
+stdout vbat                                   2.33989
+stdout sw_start                               2.33989
+stdout sw_in                                  2.33011
+stdout sw_on                                        1
+stdout input_connect                                1
+stdout vsys                                   2.32992
+stdout en33                                   2.33988
+stdout vin33                                  2.29596
+stdout vin5                                   2.25633
+stdout vina                                   2.33983
+stdout usb_src                                      0
+stdout vbus_c                                       0
+stdout vbus                                         0
+stdout temp                                         0
+stdout chg                                    2.33989
+stdout heat                                         0
+stdout on33                                         1
+stdout p3v3                                  0.125715
+stdout fb33                                 0.0190477
+stdout esp3v3                                0.108775
+stdout esp_test                                     0
+stdout en_command                                   0
+stdout en5                                          0
+stdout on5                                          0
+stdout p5v                                          0
+stdout fb5                                          0
+stdout five_test                                    0
+stdout j433                                  0.125715
+stdout j45                                          0
+stdout j4g                                          0
+stdout b5_enable#branch                             0
+stdout ben5#branch                                  0
+stdout b33_enable#branch                            0
+stdout bheat#branch                                 0
+stdout vchg_sense#branch                            0
+stdout binput_connect#branch                        0
+stdout v5step#branch                                0
+stdout ven_command#branch                           0
+stdout vesppulse#branch                             0
+stdout vusb#branch                                  0
+stdout vsw_ctrl#branch                              0
+stdout vsw_sense#branch                       1.95441
+stdout vbat_sense#branch                       2.8227
+stdout vcell#branch                           -2.8227
+ Reference value :  0.00000e+00
+ Reference value :  2.47325e-02
+ Reference value :  5.25775e-02
+ Reference value :  7.85225e-02
+stdout No. of Data Rows : 17154
+stdout Note: No compatibility mode selected!
+stdout Circuit: scud core rev3c - battery, usb-c and two load-step tests, averaged models
+stdout Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+stdout Using SPARSE 1.3 as Direct Linear Solver
+stderr Note: Starting dynamic gmin stepping
+stderr Warning: Dynamic gmin stepping failed
+stderr Note: Starting true gmin stepping
+stderr Warning: True gmin stepping failed
+stderr Note: Starting source stepping
+stderr Warning: source stepping failed
+stderr Note: Transient op started
+stderr Note: Transient op finished successfully
+stdout Initial Transient Solution
+stdout --------------------------
+stdout Node                                   Voltage
+stdout ----                                   -------
+stdout cell_src                               2.96088
+stdout bm                                   -0.189121
+stdout cell_r                                 2.33989
+stdout vbat                                   2.33989
+stdout sw_start                               2.33989
+stdout sw_in                                  2.33011
+stdout sw_on                                        1
+stdout input_connect                                1
+stdout vsys                                   2.32992
+stdout en33                                   2.33988
+stdout vin33                                  2.29596
+stdout vin5                                   2.25633
+stdout vina                                   2.33983
+stdout usb_src                                      0
+stdout vbus_c                                       0
+stdout vbus                                         0
+stdout temp                                         0
+stdout chg                                    2.33989
+stdout heat                                         0
+stdout on33                                         1
+stdout p3v3                                  0.125715
+stdout fb33                                 0.0190477
+stdout esp3v3                                0.108775
+stdout esp_test                                     0
+stdout en_command                                   0
+stdout en5                                          0
+stdout on5                                          0
+stdout p5v                                          0
+stdout fb5                                          0
+stdout five_test                                    0
+stdout j433                                  0.125715
+stdout j45                                          0
+stdout j4g                                          0
+stdout b5_enable#branch                             0
+stdout ben5#branch                                  0
+stdout b33_enable#branch                            0
+stdout bheat#branch                                 0
+stdout vchg_sense#branch                            0
+stdout binput_connect#branch                        0
+stdout v5step#branch                                0
+stdout ven_command#branch                           0
+stdout vesppulse#branch                             0
+stdout vusb#branch                                  0
+stdout vsw_ctrl#branch                              0
+stdout vsw_sense#branch                       1.95441
+stdout vbat_sense#branch                       2.8227
+stdout vcell#branch                           -2.8227
+ Reference value :  8.23750e-03
+ Reference value :  3.62425e-02
+ Reference value :  6.37375e-02
+stdout No. of Data Rows : 17154
+stdout Note: No compatibility mode selected!
+stdout Circuit: scud core rev3c - battery, usb-c and two load-step tests, averaged models
+stdout Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+stdout Using SPARSE 1.3 as Direct Linear Solver
+stderr Note: Starting dynamic gmin stepping
+stderr Warning: Dynamic gmin stepping failed
+stderr Note: Starting true gmin stepping
+stderr Warning: True gmin stepping failed
+stderr Note: Starting source stepping
+stderr Warning: source stepping failed
+stderr Note: Transient op started
+stderr Note: Transient op finished successfully
+stdout Initial Transient Solution
+stdout --------------------------
+stdout Node                                   Voltage
+stdout ----                                   -------
+stdout cell_src                               2.96088
+stdout bm                                   -0.189121
+stdout cell_r                                 2.33989
+stdout vbat                                   2.33989
+stdout sw_start                               2.33989
+stdout sw_in                                  2.33011
+stdout sw_on                                        1
+stdout input_connect                                1
+stdout vsys                                   2.32992
+stdout en33                                   2.33988
+stdout vin33                                  2.29596
+stdout vin5                                   2.25633
+stdout vina                                   2.33983
+stdout usb_src                                      0
+stdout vbus_c                                       0
+stdout vbus                                         0
+stdout temp                                         0
+stdout chg                                    2.33989
+stdout heat                                         0
+stdout on33                                         1
+stdout p3v3                                  0.125715
+stdout fb33                                 0.0190477
+stdout esp3v3                                0.108775
+stdout esp_test                                     0
+stdout en_command                                   0
+stdout en5                                          0
+stdout on5                                          0
+stdout p5v                                          0
+stdout fb5                                          0
+stdout five_test                                    0
+stdout j433                                  0.125715
+stdout j45                                          0
+stdout j4g                                          0
+stdout b5_enable#branch                             0
+stdout ben5#branch                                  0
+stdout b33_enable#branch                            0
+stdout bheat#branch                                 0
+stdout vchg_sense#branch                            0
+stdout binput_connect#branch                        0
+stdout v5step#branch                                0
+stdout ven_command#branch                           0
+stdout vesppulse#branch                             0
+stdout vusb#branch                                  0
+stdout vsw_ctrl#branch                              0
+stdout vsw_sense#branch                       1.95441
+stdout vbat_sense#branch                       2.8227
+stdout vcell#branch                           -2.8227
+ Reference value :  0.00000e+00
+ Reference value :  2.52775e-02
+ Reference value :  5.03175e-02
+ Reference value :  7.88125e-02
+stdout No. of Data Rows : 17154
+stdout Note: No compatibility mode selected!
+stdout Circuit: scud core rev3c - battery, usb-c and two load-step tests, averaged models
+stdout Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+stdout Using SPARSE 1.3 as Direct Linear Solver
+stderr Note: Starting dynamic gmin stepping
+stderr Warning: Dynamic gmin stepping failed
+stderr Note: Starting true gmin stepping
+stderr Warning: True gmin stepping failed
+stderr Note: Starting source stepping
+stderr Warning: source stepping failed
+stderr Note: Transient op started
+stderr Note: Transient op finished successfully
+stdout Initial Transient Solution
+stdout --------------------------
+stdout Node                                   Voltage
+stdout ----                                   -------
+stdout cell_src                               2.96088
+stdout bm                                   -0.189121
+stdout cell_r                                 2.33989
+stdout vbat                                   2.33989
+stdout sw_start                               2.33989
+stdout sw_in                                  2.33011
+stdout sw_on                                        1
+stdout input_connect                                1
+stdout vsys                                   2.32992
+stdout en33                                   2.33988
+stdout vin33                                  2.29596
+stdout vin5                                   2.25633
+stdout vina                                   2.33983
+stdout usb_src                                      0
+stdout vbus_c                                       0
+stdout vbus                                         0
+stdout temp                                         0
+stdout chg                                    2.33989
+stdout heat                                         0
+stdout on33                                         1
+stdout p3v3                                  0.125715
+stdout fb33                                 0.0190477
+stdout esp3v3                                0.108775
+stdout esp_test                                     0
+stdout en_command                                   0
+stdout en5                                          0
+stdout on5                                          0
+stdout p5v                                          0
+stdout fb5                                          0
+stdout five_test                                    0
+stdout j433                                  0.125715
+stdout j45                                          0
+stdout j4g                                          0
+stdout b5_enable#branch                             0
+stdout ben5#branch                                  0
+stdout b33_enable#branch                            0
+stdout bheat#branch                                 0
+stdout vchg_sense#branch                            0
+stdout binput_connect#branch                        0
+stdout v5step#branch                                0
+stdout ven_command#branch                           0
+stdout vesppulse#branch                             0
+stdout vusb#branch                                  0
+stdout vsw_ctrl#branch                              0
+stdout vsw_sense#branch                       1.95441
+stdout vbat_sense#branch                       2.8227
+stdout vcell#branch                           -2.8227
+ Reference value :  7.49750e-03
+ Reference value :  3.47025e-02
+ Reference value :  5.97925e-02
+ Reference value :  8.32825e-02
+stdout No. of Data Rows : 17154
+stdout Note: No compatibility mode selected!
+stdout Circuit: scud core rev3c - battery, usb-c and two load-step tests, averaged models
+stdout Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+stdout Using SPARSE 1.3 as Direct Linear Solver
+stderr Note: Starting dynamic gmin stepping
+stderr Warning: Dynamic gmin stepping failed
+stderr Note: Starting true gmin stepping
+stderr Warning: True gmin stepping failed
+stderr Note: Starting source stepping
+stderr Warning: source stepping failed
+stderr Note: Transient op started
+stderr Note: Transient op finished successfully
+stdout Initial Transient Solution
+stdout --------------------------
+stdout Node                                   Voltage
+stdout ----                                   -------
+stdout cell_src                               2.96088
+stdout bm                                   -0.189121
+stdout cell_r                                 2.33989
+stdout vbat                                   2.33989
+stdout sw_start                               2.33989
+stdout sw_in                                  2.33011
+stdout sw_on                                        1
+stdout input_connect                                1
+stdout vsys                                   2.32992
+stdout en33                                   2.33988
+stdout vin33                                  2.29596
+stdout vin5                                   2.25633
+stdout vina                                   2.33983
+stdout usb_src                                      0
+stdout vbus_c                                       0
+stdout vbus                                         0
+stdout temp                                         0
+stdout chg                                    2.33989
+stdout heat                                         0
+stdout on33                                         1
+stdout p3v3                                  0.125715
+stdout fb33                                 0.0190477
+stdout esp3v3                                0.108775
+stdout esp_test                                     0
+stdout en_command                                   0
+stdout en5                                          0
+stdout on5                                          0
+stdout p5v                                          0
+stdout fb5                                          0
+stdout five_test                                    0
+stdout j433                                  0.125715
+stdout j45                                          0
+stdout j4g                                          0
+stdout b5_enable#branch                             0
+stdout ben5#branch                                  0
+stdout b33_enable#branch                            0
+stdout bheat#branch                                 0
+stdout vchg_sense#branch                            0
+stdout binput_connect#branch                        0
+stdout v5step#branch                                0
+stdout ven_command#branch                           0
+stdout vesppulse#branch                             0
+stdout vusb#branch                                  0
+stdout vsw_ctrl#branch                              0
+stdout vsw_sense#branch                       1.95441
+stdout vbat_sense#branch                       2.8227
+stdout vcell#branch                           -2.8227
+ Reference value :  1.11625e-02
+ Reference value :  3.43525e-02
+ Reference value :  5.74625e-02
+ Reference value :  7.97925e-02
+stdout No. of Data Rows : 17154
+stdout Note: No compatibility mode selected!
+stdout Circuit: scud core rev3c - battery, usb-c and two load-step tests, averaged models
+stdout Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+stdout Using SPARSE 1.3 as Direct Linear Solver
+stderr Note: Starting dynamic gmin stepping
+stderr Warning: Dynamic gmin stepping failed
+stderr Note: Starting true gmin stepping
+stderr Warning: True gmin stepping failed
+stderr Note: Starting source stepping
+stderr Warning: source stepping failed
+stderr Note: Transient op started
+stderr Note: Transient op finished successfully
+stdout Initial Transient Solution
+stdout --------------------------
+stdout Node                                   Voltage
+stdout ----                                   -------
+stdout cell_src                               2.96088
+stdout bm                                   -0.189121
+stdout cell_r                                 2.33989
+stdout vbat                                   2.33989
+stdout sw_start                               2.33989
+stdout sw_in                                  2.33011
+stdout sw_on                                        1
+stdout input_connect                                1
+stdout vsys                                   2.32992
+stdout en33                                   2.33988
+stdout vin33                                  2.29596
+stdout vin5                                   2.25633
+stdout vina                                   2.33983
+stdout usb_src                                      0
+stdout vbus_c                                       0
+stdout vbus                                         0
+stdout temp                                         0
+stdout chg                                    2.33989
+stdout heat                                         0
+stdout on33                                         1
+stdout p3v3                                  0.125715
+stdout fb33                                 0.0190477
+stdout esp3v3                                0.108775
+stdout esp_test                                     0
+stdout en_command                                   0
+stdout en5                                          0
+stdout on5                                          0
+stdout p5v                                          0
+stdout fb5                                          0
+stdout five_test                                    0
+stdout j433                                  0.125715
+stdout j45                                          0
+stdout j4g                                          0
+stdout b5_enable#branch                             0
+stdout ben5#branch                                  0
+stdout b33_enable#branch                            0
+stdout bheat#branch                                 0
+stdout vchg_sense#branch                            0
+stdout binput_connect#branch                        0
+stdout v5step#branch                                0
+stdout ven_command#branch                           0
+stdout vesppulse#branch                             0
+stdout vusb#branch                                  0
+stdout vsw_ctrl#branch                              0
+stdout vsw_sense#branch                       1.95441
+stdout vbat_sense#branch                       2.8227
+stdout vcell#branch                           -2.8227
+ Reference value :  9.85750e-03
+ Reference value :  3.35075e-02
+ Reference value :  5.73525e-02
+ Reference value :  8.38125e-02
+stdout No. of Data Rows : 17154
+stdout Note: No compatibility mode selected!
+stdout Circuit: scud core rev3c - battery, usb-c and two load-step tests, averaged models
+stdout Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+stdout Using SPARSE 1.3 as Direct Linear Solver
+stderr Note: Starting dynamic gmin stepping
+stderr Warning: Dynamic gmin stepping failed
+stderr Note: Starting true gmin stepping
+stderr Warning: True gmin stepping failed
+stderr Note: Starting source stepping
+stderr Warning: source stepping failed
+stderr Note: Transient op started
+stderr Note: Transient op finished successfully
+stdout Initial Transient Solution
+stdout --------------------------
+stdout Node                                   Voltage
+stdout ----                                   -------
+stdout cell_src                               2.96088
+stdout bm                                   -0.189121
+stdout cell_r                                 2.33989
+stdout vbat                                   2.33989
+stdout sw_start                               2.33989
+stdout sw_in                                  2.33011
+stdout sw_on                                        1
+stdout input_connect                                1
+stdout vsys                                   2.32992
+stdout en33                                   2.33988
+stdout vin33                                  2.29596
+stdout vin5                                   2.25633
+stdout vina                                   2.33983
+stdout usb_src                                      0
+stdout vbus_c                                       0
+stdout vbus                                         0
+stdout temp                                         0
+stdout chg                                    2.33989
+stdout heat                                         0
+stdout on33                                         1
+stdout p3v3                                  0.125715
+stdout fb33                                 0.0190477
+stdout esp3v3                                0.108775
+stdout esp_test                                     0
+stdout en_command                                   0
+stdout en5                                          0
+stdout on5                                          0
+stdout p5v                                          0
+stdout fb5                                          0
+stdout five_test                                    0
+stdout j433                                  0.125715
+stdout j45                                          0
+stdout j4g                                          0
+stdout b5_enable#branch                             0
+stdout ben5#branch                                  0
+stdout b33_enable#branch                            0
+stdout bheat#branch                                 0
+stdout vchg_sense#branch                            0
+stdout binput_connect#branch                        0
+stdout v5step#branch                                0
+stdout ven_command#branch                           0
+stdout vesppulse#branch                             0
+stdout vusb#branch                                  0
+stdout vsw_ctrl#branch                              0
+stdout vsw_sense#branch                       1.95441
+stdout vbat_sense#branch                       2.8227
+stdout vcell#branch                           -2.8227
+ Reference value :  7.74250e-03
+ Reference value :  3.01525e-02
+ Reference value :  5.25475e-02
+ Reference value :  7.58125e-02
+stdout No. of Data Rows : 17154

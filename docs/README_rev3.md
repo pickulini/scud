@@ -147,7 +147,10 @@ UART0 (TXD0/RXD0) занят под SD — лог и прошивку ESP вес
 - IO35–37 свободны, потому что PSRAM у N8R2 четырёхпроводная (у N8R8 они заняты).
 - Свободных GPIO у ESP не осталось; TE экрана подключён к IO48 (синхронизация кадров без «разрывов»).
 
-**Прямой режим «внешний CC1101» для Flipper.** PA4 гнезда Flipper (CS внешнего модуля Sub-GHz) соединён с CC_CS,
+**Историческая разводка: прямой режим «внешний CC1101» для Flipper.**
+В актуальном Core EXT-SPI J4 управляет внешним аксессуаром по выделенным CS и IRQ.
+[Актуальная распиновка](../hardware/rev3c/fabrication/EXT-SPI.md).
+ PA4 гнезда Flipper (CS внешнего модуля Sub-GHz) соединён с CC_CS,
 PB2 (GDO0) — с CC_GDO0, через те же 100 Ом и TVS. Шина SPI (MOSI/MISO/SCK) и так общая для Flipper, ESP и платы HF.
 Во Flipper: Sub-GHz → Radio Settings → External. Пока Flipper работает с радио, прошивка ESP держит свои выводы
 SPI_SCK/MOSI/MISO, CC_CS и CC_GDO0 (IO4–IO6, IO17, IO18) во входе, а CS NFC (RF_CS) — в «1». Питание CC1101 — от 3.3 В платы,

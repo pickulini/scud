@@ -201,3 +201,4 @@
 "Y1002","26MHz","Crystal_SMD_3225-4Pin_3.2x2.5mm","1","","","",""
 "NFC_FERRITE","WE-FSFS NFC ferrite","","1","Würth Elektronik","364006","Mechanical assembly; 60 x 60 mm sheet; cut to 37.30 x 36.00 mm; installed thickness 0.38 mm",""
 "C52","100nF","Capacitor_SMD:C_0402_1005Metric","1","","","X7R, 16 V, VINA bypass",""
+"R62","10k","Resistor_SMD:R_0402_1005Metric","1","","","EXT_SPI_CS pull-up, 3.3 V",""

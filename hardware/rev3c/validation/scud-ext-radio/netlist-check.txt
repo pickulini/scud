@@ -1,0 +1,4 @@
+Core 432 numbered pads compared with schematic
+Separate CS and interrupt nets verified. RP2040 IRQ pad: 29
+HF 196 numbered pads compared with schematic
+LF 123 numbered pads compared with schematic
