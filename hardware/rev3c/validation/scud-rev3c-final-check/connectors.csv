@@ -1,0 +1,21 @@
+board_a,connector_a,pin_a,board_b,connector_b,pin_b,net,connection
+Core,J2,1,HF,J1,1,P3V3,signal harness
+Core,J2,2,HF,J1,2,GND,signal harness
+Core,J2,3,HF,J1,3,SPI_SCK,signal harness
+Core,J2,4,HF,J1,4,SPI_MOSI,signal harness
+Core,J2,5,HF,J1,5,SPI_MISO,signal harness
+Core,J2,6,HF,J1,6,RF_CS,signal harness
+Core,J2,7,HF,J1,7,RF_IRQ,signal harness
+Core,J2,8,HF,J1,8,RF_EN,signal harness
+Core,J2,9,HF,J1,9,CC_CS,signal harness
+Core,J2,10,HF,J1,10,CC_GDO0,signal harness
+Core,J3,1,LF,J3,1,P3V3,signal harness
+Core,J3,2,LF,J3,2,GND,signal harness
+Core,J3,3,LF,J3,3,LF_CARRIER,signal harness
+Core,J3,4,LF,J3,4,LF_LOADMOD,signal harness
+Core,J3,5,LF,J3,5,LF_COMPIN,signal harness
+Core,J3,6,LF,J3,6,LF_SENSE,signal harness
+Core,J3,7,LF,J3,7,OWIRE,signal harness
+Core,J3,8,LF,J3,8,GND,signal harness
+Core,J4,1,LF,J4,1,P5V,separate pair; cable not physically verified
+Core,J4,4,LF,J4,2,GND,separate pair; cable not physically verified

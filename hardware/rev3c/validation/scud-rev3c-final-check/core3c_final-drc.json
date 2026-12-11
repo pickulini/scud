@@ -1,0 +1,966 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-11T13:04:18",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        },
+        {
+            "description": "Footprint not found in libraries",
+            "key": "lib_footprint_issues"
+        },
+        {
+            "description": "Footprint doesn't match copy in library",
+            "key": "lib_footprint_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.7",
+    "schematic_parity": [],
+    "source": "core3c_final.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Сегмент на Edge.Cuts",
+                    "pos": {
+                        "x": 102.0,
+                        "y": 100.0
+                    },
+                    "uuid": "cb88fb9e-adc7-47ba-bb8f-45dbde7257d8"
+                },
+                {
+                    "description": "Сегмент от U1 на F.Silkscreen",
+                    "pos": {
+                        "x": 103.8,
+                        "y": 99.2
+                    },
+                    "uuid": "1cb5916d-ce3c-4076-a437-d46ebb331ff8"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Сегмент на Edge.Cuts",
+                    "pos": {
+                        "x": 102.0,
+                        "y": 100.0
+                    },
+                    "uuid": "cb88fb9e-adc7-47ba-bb8f-45dbde7257d8"
+                },
+                {
+                    "description": "Сегмент от U1 на F.Silkscreen",
+                    "pos": {
+                        "x": 122.2,
+                        "y": 99.2
+                    },
+                    "uuid": "c1f0d5cf-55a1-4291-879c-d44a75903fd6"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Сегмент на Edge.Cuts",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 168.0
+                    },
+                    "uuid": "bf11a899-c169-4b31-b6e3-f64c0d6852e1"
+                },
+                {
+                    "description": "Сегмент от SW5 на F.Silkscreen",
+                    "pos": {
+                        "x": 99.98,
+                        "y": 143.2
+                    },
+                    "uuid": "e7682679-6bc1-47de-94ed-8b96d03a9b34"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Сегмент на Edge.Cuts",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 168.0
+                    },
+                    "uuid": "bf11a899-c169-4b31-b6e3-f64c0d6852e1"
+                },
+                {
+                    "description": "Сегмент от SW5 на F.Silkscreen",
+                    "pos": {
+                        "x": 99.98,
+                        "y": 144.5
+                    },
+                    "uuid": "5a2d1c81-eb4b-4851-82b1-65b4c6aacad1"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Сегмент на Edge.Cuts",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 168.0
+                    },
+                    "uuid": "bf11a899-c169-4b31-b6e3-f64c0d6852e1"
+                },
+                {
+                    "description": "Сегмент от SW5 на F.Silkscreen",
+                    "pos": {
+                        "x": 99.98,
+                        "y": 144.5
+                    },
+                    "uuid": "b9de2f95-823f-4d2c-9841-926c620945f8"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Сегмент на Edge.Cuts",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 168.0
+                    },
+                    "uuid": "bf11a899-c169-4b31-b6e3-f64c0d6852e1"
+                },
+                {
+                    "description": "Сегмент от SW5 на F.Silkscreen",
+                    "pos": {
+                        "x": 101.27,
+                        "y": 143.2
+                    },
+                    "uuid": "34ed4403-768f-4829-be50-7cccb7fdd5b1"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Сегмент на Edge.Cuts",
+                    "pos": {
+                        "x": 144.0,
+                        "y": 102.0
+                    },
+                    "uuid": "ee0d4abc-8c68-474d-a9b4-3cfda4c06cc5"
+                },
+                {
+                    "description": "Сегмент от Y2 на F.Silkscreen",
+                    "pos": {
+                        "x": 139.84,
+                        "y": 109.21
+                    },
+                    "uuid": "16db28ad-b557-4e1d-89b8-a816decefffc"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Сегмент на Edge.Cuts",
+                    "pos": {
+                        "x": 142.0,
+                        "y": 170.0
+                    },
+                    "uuid": "60e1f9ef-2766-49a0-96ce-1507232a0650"
+                },
+                {
+                    "description": "Сегмент от J4 на B.Silkscreen",
+                    "pos": {
+                        "x": 120.35,
+                        "y": 171.13
+                    },
+                    "uuid": "b2620bb2-3c48-4fa0-908d-6841824f3f10"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Сегмент на Edge.Cuts",
+                    "pos": {
+                        "x": 142.0,
+                        "y": 170.0
+                    },
+                    "uuid": "60e1f9ef-2766-49a0-96ce-1507232a0650"
+                },
+                {
+                    "description": "Сегмент от J4 на B.Silkscreen",
+                    "pos": {
+                        "x": 122.95,
+                        "y": 171.13
+                    },
+                    "uuid": "50f50efb-6dba-4cf7-983b-acfa66893809"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Сегмент на Edge.Cuts",
+                    "pos": {
+                        "x": 142.0,
+                        "y": 170.0
+                    },
+                    "uuid": "60e1f9ef-2766-49a0-96ce-1507232a0650"
+                },
+                {
+                    "description": "Сегмент от J4 на B.Silkscreen",
+                    "pos": {
+                        "x": 125.49,
+                        "y": 171.13
+                    },
+                    "uuid": "cd9b7164-1aed-4d59-86d4-03a2d5c9e044"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Сегмент на Edge.Cuts",
+                    "pos": {
+                        "x": 142.0,
+                        "y": 170.0
+                    },
+                    "uuid": "60e1f9ef-2766-49a0-96ce-1507232a0650"
+                },
+                {
+                    "description": "Сегмент от J4 на B.Silkscreen",
+                    "pos": {
+                        "x": 128.03,
+                        "y": 171.13
+                    },
+                    "uuid": "aa9d32ac-f650-45cd-aceb-f1e51e343fd7"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Сегмент на Edge.Cuts",
+                    "pos": {
+                        "x": 142.0,
+                        "y": 170.0
+                    },
+                    "uuid": "60e1f9ef-2766-49a0-96ce-1507232a0650"
+                },
+                {
+                    "description": "Сегмент от J4 на B.Silkscreen",
+                    "pos": {
+                        "x": 130.57,
+                        "y": 171.13
+                    },
+                    "uuid": "5d25c53c-2d48-45a1-bf71-db1c512f1ecb"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Сегмент на Edge.Cuts",
+                    "pos": {
+                        "x": 142.0,
+                        "y": 170.0
+                    },
+                    "uuid": "60e1f9ef-2766-49a0-96ce-1507232a0650"
+                },
+                {
+                    "description": "Сегмент от J4 на B.Silkscreen",
+                    "pos": {
+                        "x": 133.11,
+                        "y": 171.13
+                    },
+                    "uuid": "91990de7-3b6d-4e9f-9258-df9687f1db62"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Сегмент на Edge.Cuts",
+                    "pos": {
+                        "x": 142.0,
+                        "y": 170.0
+                    },
+                    "uuid": "60e1f9ef-2766-49a0-96ce-1507232a0650"
+                },
+                {
+                    "description": "Сегмент от J4 на B.Silkscreen",
+                    "pos": {
+                        "x": 135.65,
+                        "y": 171.13
+                    },
+                    "uuid": "26c10b37-f82a-4ff6-8a38-02f3cdcdcef1"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Сегмент на Edge.Cuts",
+                    "pos": {
+                        "x": 142.0,
+                        "y": 170.0
+                    },
+                    "uuid": "60e1f9ef-2766-49a0-96ce-1507232a0650"
+                },
+                {
+                    "description": "Сегмент от J4 на B.Silkscreen",
+                    "pos": {
+                        "x": 138.19,
+                        "y": 171.13
+                    },
+                    "uuid": "7d2bd433-7889-4259-bc9f-b1d5489527bc"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Сегмент на Edge.Cuts",
+                    "pos": {
+                        "x": 142.0,
+                        "y": 170.0
+                    },
+                    "uuid": "60e1f9ef-2766-49a0-96ce-1507232a0650"
+                },
+                {
+                    "description": "Сегмент от J4 на B.Silkscreen",
+                    "pos": {
+                        "x": 140.73,
+                        "y": 171.13
+                    },
+                    "uuid": "15ad5672-412b-4cf6-8a49-a54408ee12ee"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Сегмент на Edge.Cuts",
+                    "pos": {
+                        "x": 142.0,
+                        "y": 170.0
+                    },
+                    "uuid": "60e1f9ef-2766-49a0-96ce-1507232a0650"
+                },
+                {
+                    "description": "Сегмент от J4 на B.Silkscreen",
+                    "pos": {
+                        "x": 140.848095,
+                        "y": 171.13
+                    },
+                    "uuid": "ca9b3e7c-d351-4918-bb46-9b07e63c82ec"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Сегмент на Edge.Cuts",
+                    "pos": {
+                        "x": 142.0,
+                        "y": 170.0
+                    },
+                    "uuid": "60e1f9ef-2766-49a0-96ce-1507232a0650"
+                },
+                {
+                    "description": "Сегмент от J4 на B.Silkscreen",
+                    "pos": {
+                        "x": 140.96619,
+                        "y": 171.13
+                    },
+                    "uuid": "288a399b-4fc3-4723-874c-eaf89d9a31d0"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Сегмент на Edge.Cuts",
+                    "pos": {
+                        "x": 142.0,
+                        "y": 170.0
+                    },
+                    "uuid": "60e1f9ef-2766-49a0-96ce-1507232a0650"
+                },
+                {
+                    "description": "Сегмент от J4 на B.Silkscreen",
+                    "pos": {
+                        "x": 141.084286,
+                        "y": 171.13
+                    },
+                    "uuid": "016af670-b878-4ea9-b8b9-c345e743e527"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Сегмент на Edge.Cuts",
+                    "pos": {
+                        "x": 142.0,
+                        "y": 170.0
+                    },
+                    "uuid": "60e1f9ef-2766-49a0-96ce-1507232a0650"
+                },
+                {
+                    "description": "Сегмент от J4 на B.Silkscreen",
+                    "pos": {
+                        "x": 141.202381,
+                        "y": 171.13
+                    },
+                    "uuid": "da9c6936-b093-4a69-9f51-a4a93d8a2739"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Сегмент на Edge.Cuts",
+                    "pos": {
+                        "x": 142.0,
+                        "y": 170.0
+                    },
+                    "uuid": "60e1f9ef-2766-49a0-96ce-1507232a0650"
+                },
+                {
+                    "description": "Сегмент от J4 на B.Silkscreen",
+                    "pos": {
+                        "x": 141.320476,
+                        "y": 171.13
+                    },
+                    "uuid": "9a17d93e-8935-4385-b01e-38e89da12d7b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Сегмент на Edge.Cuts",
+                    "pos": {
+                        "x": 142.0,
+                        "y": 170.0
+                    },
+                    "uuid": "60e1f9ef-2766-49a0-96ce-1507232a0650"
+                },
+                {
+                    "description": "Сегмент от J4 на B.Silkscreen",
+                    "pos": {
+                        "x": 141.438571,
+                        "y": 171.13
+                    },
+                    "uuid": "2f66ff31-5ac9-4562-abee-8d53f1eba36a"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Сегмент на Edge.Cuts",
+                    "pos": {
+                        "x": 142.0,
+                        "y": 170.0
+                    },
+                    "uuid": "60e1f9ef-2766-49a0-96ce-1507232a0650"
+                },
+                {
+                    "description": "Сегмент от J4 на B.Silkscreen",
+                    "pos": {
+                        "x": 141.556667,
+                        "y": 171.13
+                    },
+                    "uuid": "7e68a1bb-b06f-4bb9-8b33-38a64eb20b71"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Сегмент на Edge.Cuts",
+                    "pos": {
+                        "x": 142.0,
+                        "y": 170.0
+                    },
+                    "uuid": "60e1f9ef-2766-49a0-96ce-1507232a0650"
+                },
+                {
+                    "description": "Сегмент от J4 на B.Silkscreen",
+                    "pos": {
+                        "x": 141.674762,
+                        "y": 171.13
+                    },
+                    "uuid": "9360739c-f87c-44e6-a71c-1f0424a067ff"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Сегмент на Edge.Cuts",
+                    "pos": {
+                        "x": 142.0,
+                        "y": 170.0
+                    },
+                    "uuid": "60e1f9ef-2766-49a0-96ce-1507232a0650"
+                },
+                {
+                    "description": "Сегмент от J4 на B.Silkscreen",
+                    "pos": {
+                        "x": 141.792857,
+                        "y": 171.13
+                    },
+                    "uuid": "c7db9a0d-6270-4112-a565-f43330280e6d"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Сегмент на Edge.Cuts",
+                    "pos": {
+                        "x": 142.0,
+                        "y": 170.0
+                    },
+                    "uuid": "60e1f9ef-2766-49a0-96ce-1507232a0650"
+                },
+                {
+                    "description": "Сегмент от J4 на B.Silkscreen",
+                    "pos": {
+                        "x": 141.910952,
+                        "y": 171.13
+                    },
+                    "uuid": "a756e813-ca82-4e91-932c-354917701630"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Сегмент на Edge.Cuts",
+                    "pos": {
+                        "x": 142.0,
+                        "y": 170.0
+                    },
+                    "uuid": "60e1f9ef-2766-49a0-96ce-1507232a0650"
+                },
+                {
+                    "description": "Сегмент от J4 на B.Silkscreen",
+                    "pos": {
+                        "x": 142.029048,
+                        "y": 171.13
+                    },
+                    "uuid": "dc7c3953-b3ca-4ac3-8ab0-7459c3b8c959"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Дуга на Edge.Cuts",
+                    "pos": {
+                        "x": 142.0,
+                        "y": 168.0
+                    },
+                    "uuid": "aa0baceb-378a-4974-b7b4-185ddca1ea03"
+                },
+                {
+                    "description": "Сегмент от J4 на B.Silkscreen",
+                    "pos": {
+                        "x": 142.147143,
+                        "y": 171.13
+                    },
+                    "uuid": "d9197873-4210-4ea9-b6b9-1a1be8da5c17"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Дуга на Edge.Cuts",
+                    "pos": {
+                        "x": 142.0,
+                        "y": 168.0
+                    },
+                    "uuid": "aa0baceb-378a-4974-b7b4-185ddca1ea03"
+                },
+                {
+                    "description": "Сегмент от J4 на B.Silkscreen",
+                    "pos": {
+                        "x": 142.265238,
+                        "y": 171.13
+                    },
+                    "uuid": "16480397-9618-4ded-aeb6-5ce4aa45989a"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Дуга на Edge.Cuts",
+                    "pos": {
+                        "x": 142.0,
+                        "y": 168.0
+                    },
+                    "uuid": "aa0baceb-378a-4974-b7b4-185ddca1ea03"
+                },
+                {
+                    "description": "Сегмент от J4 на B.Silkscreen",
+                    "pos": {
+                        "x": 142.383333,
+                        "y": 171.13
+                    },
+                    "uuid": "92963e9e-d7c6-484c-95a5-11a322db1d03"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Дуга на Edge.Cuts",
+                    "pos": {
+                        "x": 142.0,
+                        "y": 168.0
+                    },
+                    "uuid": "aa0baceb-378a-4974-b7b4-185ddca1ea03"
+                },
+                {
+                    "description": "Сегмент от J4 на B.Silkscreen",
+                    "pos": {
+                        "x": 142.501429,
+                        "y": 171.13
+                    },
+                    "uuid": "22d660f6-d1bb-4a23-97a4-462ae0db4ea5"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Дуга на Edge.Cuts",
+                    "pos": {
+                        "x": 142.0,
+                        "y": 168.0
+                    },
+                    "uuid": "aa0baceb-378a-4974-b7b4-185ddca1ea03"
+                },
+                {
+                    "description": "Сегмент от J4 на B.Silkscreen",
+                    "pos": {
+                        "x": 142.619524,
+                        "y": 171.13
+                    },
+                    "uuid": "a7df0682-c8bb-4c09-b6d3-1464a5f28153"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Дуга на Edge.Cuts",
+                    "pos": {
+                        "x": 142.0,
+                        "y": 168.0
+                    },
+                    "uuid": "aa0baceb-378a-4974-b7b4-185ddca1ea03"
+                },
+                {
+                    "description": "Сегмент от J4 на B.Silkscreen",
+                    "pos": {
+                        "x": 142.737619,
+                        "y": 171.13
+                    },
+                    "uuid": "2d4262bd-4e9e-4ba1-9842-1322a5354843"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Дуга на Edge.Cuts",
+                    "pos": {
+                        "x": 142.0,
+                        "y": 168.0
+                    },
+                    "uuid": "aa0baceb-378a-4974-b7b4-185ddca1ea03"
+                },
+                {
+                    "description": "Сегмент от J4 на B.Silkscreen",
+                    "pos": {
+                        "x": 142.855714,
+                        "y": 171.13
+                    },
+                    "uuid": "1a966512-ab0f-46c1-b2d7-e8bde45a7126"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Дуга на Edge.Cuts",
+                    "pos": {
+                        "x": 142.0,
+                        "y": 168.0
+                    },
+                    "uuid": "aa0baceb-378a-4974-b7b4-185ddca1ea03"
+                },
+                {
+                    "description": "Сегмент от J4 на B.Silkscreen",
+                    "pos": {
+                        "x": 142.97381,
+                        "y": 171.13
+                    },
+                    "uuid": "3fce055f-3048-44ee-85da-efda71ad988b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Дуга на Edge.Cuts",
+                    "pos": {
+                        "x": 142.0,
+                        "y": 168.0
+                    },
+                    "uuid": "aa0baceb-378a-4974-b7b4-185ddca1ea03"
+                },
+                {
+                    "description": "Сегмент от J4 на B.Silkscreen",
+                    "pos": {
+                        "x": 143.091905,
+                        "y": 171.13
+                    },
+                    "uuid": "cdbbe55d-245d-4d41-ac16-653da28e07fd"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Дуга на Edge.Cuts",
+                    "pos": {
+                        "x": 142.0,
+                        "y": 168.0
+                    },
+                    "uuid": "aa0baceb-378a-4974-b7b4-185ddca1ea03"
+                },
+                {
+                    "description": "Сегмент от J4 на B.Silkscreen",
+                    "pos": {
+                        "x": 143.21,
+                        "y": 171.13
+                    },
+                    "uuid": "462a0f20-8319-4785-8b13-6d10a33c01ef"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Дуга на Edge.Cuts",
+                    "pos": {
+                        "x": 142.0,
+                        "y": 168.0
+                    },
+                    "uuid": "aa0baceb-378a-4974-b7b4-185ddca1ea03"
+                },
+                {
+                    "description": "Сегмент от J4 на B.Silkscreen",
+                    "pos": {
+                        "x": 143.33,
+                        "y": 171.13
+                    },
+                    "uuid": "b32d2195-7043-4f6d-8742-bca8e542e871"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Сегмент на Edge.Cuts",
+                    "pos": {
+                        "x": 142.0,
+                        "y": 170.0
+                    },
+                    "uuid": "60e1f9ef-2766-49a0-96ce-1507232a0650"
+                },
+                {
+                    "description": "Сегмент от J5 на B.Silkscreen",
+                    "pos": {
+                        "x": 104.3,
+                        "y": 168.2
+                    },
+                    "uuid": "8b328f82-5fbe-4d71-a109-48204a61ba07"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Сегмент на Edge.Cuts",
+                    "pos": {
+                        "x": 142.0,
+                        "y": 170.0
+                    },
+                    "uuid": "60e1f9ef-2766-49a0-96ce-1507232a0650"
+                },
+                {
+                    "description": "Сегмент от J5 на B.Silkscreen",
+                    "pos": {
+                        "x": 113.7,
+                        "y": 168.2
+                    },
+                    "uuid": "5ec06ade-a6d2-4b3d-af45-890426d867ee"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        }
+    ]
+}

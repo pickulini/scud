@@ -1,0 +1,188 @@
+{
+  "format": "velxio-project",
+  "version": 1,
+  "name": "SCUD HF shared SPI",
+  "boards": [
+    {
+      "id": "esp",
+      "name": "SCUD ESP32-S3",
+      "boardKind": "esp32-s3",
+      "x": 80,
+      "y": 80,
+      "activeFileGroupId": "group-esp",
+      "languageMode": "arduino",
+      "serialBaudRate": 115200
+    }
+  ],
+  "activeBoardId": "esp",
+  "components": [
+    {
+      "id": "st25",
+      "metadataId": "custom-chip",
+      "x": 450,
+      "y": 150,
+      "properties": {
+        "chipName": "ST25R3916 SPI identity model",
+        "chipJson": "{\"name\": \"ST25R3916 SPI identity model\", \"pins\": [\"SCLK\", \"MOSI\", \"MISO\", \"BSS\"]}",
+        "sourceC": "#include \"velxio-chip.h\"\n\nstatic vx_spi bus;\nstatic uint8_t exchange_buffer[2];\nstatic unsigned offset;\nstatic uint8_t command;\n\nstatic uint8_t exchange(void *context, uint8_t mosi) {\n  (void)context;\n  if (offset++ == 0) {\n    command = mosi;\n    return 0;\n  }\n  return offset == 2 && command == 0x7f ? 0x28 : 0;\n}\n\nstatic void select_changed(void *context, vx_pin pin, int high) {\n  (void)context;\n  (void)pin;\n  if (high) {\n    vx_spi_stop(bus);\n  } else {\n    offset = 0;\n    vx_spi_start(bus, exchange_buffer, sizeof(exchange_buffer));\n  }\n}\n\nvoid chip_setup(void) {\n  vx_pin select = vx_pin_register(\"BSS\", VX_INPUT_PULLUP);\n  vx_spi_config config = {\n    .sck = vx_pin_register(\"SCLK\", VX_INPUT),\n    .mosi = vx_pin_register(\"MOSI\", VX_INPUT),\n    .miso = vx_pin_register(\"MISO\", VX_INPUT),\n    .cs = select,\n    .mode = 1,\n    .on_exchange = exchange,\n  };\n  bus = vx_spi_attach(&config);\n  vx_pin_watch(select, VX_EDGE_BOTH, select_changed, 0);\n}\n"
+      }
+    },
+    {
+      "id": "cc1101",
+      "metadataId": "custom-chip",
+      "x": 450,
+      "y": 360,
+      "properties": {
+        "chipName": "CC1101 status registers",
+        "chipJson": "{\"name\": \"CC1101 status registers\", \"pins\": [\"SCLK\", \"MOSI\", \"MISO\", \"CSN\"]}",
+        "sourceC": "#include \"velxio-chip.h\"\n\nstatic vx_spi bus;\nstatic uint8_t exchange_buffer[2];\nstatic unsigned offset;\nstatic uint8_t command;\n\nstatic uint8_t exchange(void *context, uint8_t mosi) {\n  (void)context;\n  if (offset++ == 0) {\n    command = mosi;\n    return 0;\n  }\n  if (offset != 2) return 0;\n  switch (command) {\n    case 0xF0: return 0x00;  // PARTNUM\n    case 0xF1: return 0x14;  // VERSION, simulated revision\n    default: return 0;\n  }\n}\n\nstatic void select_changed(void *context, vx_pin pin, int high) {\n  (void)context;\n  (void)pin;\n  if (high) {\n    vx_spi_stop(bus);\n  } else {\n    offset = 0;\n    vx_spi_start(bus, exchange_buffer, sizeof(exchange_buffer));\n  }\n}\n\nvoid chip_setup(void) {\n  vx_pin select = vx_pin_register(\"CSN\", VX_INPUT_PULLUP);\n  vx_spi_config config = {\n    .sck = vx_pin_register(\"SCLK\", VX_INPUT),\n    .mosi = vx_pin_register(\"MOSI\", VX_INPUT),\n    .miso = vx_pin_register(\"MISO\", VX_INPUT),\n    .cs = select,\n    .mode = 0,\n    .on_exchange = exchange,\n  };\n  bus = vx_spi_attach(&config);\n  vx_pin_watch(select, VX_EDGE_BOTH, select_changed, 0);\n}\n"
+      }
+    }
+  ],
+  "wires": [
+    {
+      "id": "SCLK",
+      "start": {
+        "componentId": "esp",
+        "pinName": "4",
+        "x": 190,
+        "y": 160
+      },
+      "end": {
+        "componentId": "st25",
+        "pinName": "SCLK",
+        "x": 450,
+        "y": 160
+      },
+      "waypoints": [],
+      "color": "#eab308"
+    },
+    {
+      "id": "MOSI",
+      "start": {
+        "componentId": "esp",
+        "pinName": "5",
+        "x": 190,
+        "y": 160
+      },
+      "end": {
+        "componentId": "st25",
+        "pinName": "MOSI",
+        "x": 450,
+        "y": 160
+      },
+      "waypoints": [],
+      "color": "#22c55e"
+    },
+    {
+      "id": "MISO",
+      "start": {
+        "componentId": "esp",
+        "pinName": "6",
+        "x": 190,
+        "y": 160
+      },
+      "end": {
+        "componentId": "st25",
+        "pinName": "MISO",
+        "x": 450,
+        "y": 160
+      },
+      "waypoints": [],
+      "color": "#3b82f6"
+    },
+    {
+      "id": "BSS",
+      "start": {
+        "componentId": "esp",
+        "pinName": "7",
+        "x": 190,
+        "y": 160
+      },
+      "end": {
+        "componentId": "st25",
+        "pinName": "BSS",
+        "x": 450,
+        "y": 160
+      },
+      "waypoints": [],
+      "color": "#f97316"
+    },
+    {
+      "id": "cc-SCLK",
+      "start": {
+        "componentId": "esp",
+        "pinName": "4",
+        "x": 190,
+        "y": 160
+      },
+      "end": {
+        "componentId": "cc1101",
+        "pinName": "SCLK",
+        "x": 450,
+        "y": 360
+      },
+      "waypoints": [],
+      "color": "#eab308"
+    },
+    {
+      "id": "cc-MOSI",
+      "start": {
+        "componentId": "esp",
+        "pinName": "5",
+        "x": 190,
+        "y": 160
+      },
+      "end": {
+        "componentId": "cc1101",
+        "pinName": "MOSI",
+        "x": 450,
+        "y": 360
+      },
+      "waypoints": [],
+      "color": "#22c55e"
+    },
+    {
+      "id": "cc-MISO",
+      "start": {
+        "componentId": "esp",
+        "pinName": "6",
+        "x": 190,
+        "y": 160
+      },
+      "end": {
+        "componentId": "cc1101",
+        "pinName": "MISO",
+        "x": 450,
+        "y": 360
+      },
+      "waypoints": [],
+      "color": "#3b82f6"
+    },
+    {
+      "id": "cc-BSS",
+      "start": {
+        "componentId": "esp",
+        "pinName": "17",
+        "x": 190,
+        "y": 160
+      },
+      "end": {
+        "componentId": "cc1101",
+        "pinName": "CSN",
+        "x": 450,
+        "y": 360
+      },
+      "waypoints": [],
+      "color": "#f97316"
+    }
+  ],
+  "fileGroups": {
+    "group-esp": [
+      {
+        "name": "sketch.ino",
+        "content": "#include <SPI.h>\n\nconstexpr int nfcCs = 7;\nconstexpr int radioCs = 17;\nconstexpr int noCs = -1;\nSPISettings nfcSpi(1000000, MSBFIRST, SPI_MODE1);\nSPISettings radioSpi(1000000, MSBFIRST, SPI_MODE0);\n\nuint8_t readRegister(int cs, SPISettings settings, uint8_t command) {\n  SPI.beginTransaction(settings);\n  if (cs != noCs) digitalWrite(cs, LOW);\n  uint8_t bytes[] = {command, 0x00};\n  SPI.transfer(bytes, sizeof(bytes));\n  if (cs != noCs) digitalWrite(cs, HIGH);\n  SPI.endTransaction();\n  return bytes[1];\n}\n\nbool check(const char *label, uint8_t value, uint8_t expected, bool reject = false) {\n  if ((value == expected) != reject) return true;\n  Serial.printf(\"SCUD SHARED SPI FAIL %s got=0x%02X %s=0x%02X\\n\",\n                label, value, reject ? \"forbidden\" : \"expected\", expected);\n  return false;\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(nfcCs, OUTPUT);\n  pinMode(radioCs, OUTPUT);\n  digitalWrite(nfcCs, HIGH);\n  digitalWrite(radioCs, HIGH);\n  SPI.begin(4, 6, 5, -1);\n  delay(1000);\n\n  for (int attempt = 1; attempt <= 20; ++attempt) {\n    if (!check(\"ST ID\", readRegister(nfcCs, nfcSpi, 0x7F), 0x28) ||\n        !check(\"CC VERSION\", readRegister(radioCs, radioSpi, 0xF1), 0x14) ||\n        !check(\"CC PARTNUM\", readRegister(radioCs, radioSpi, 0xF0), 0x00) ||\n        !check(\"ST wrong CS\", readRegister(radioCs, nfcSpi, 0x7F), 0x28, true) ||\n        !check(\"CC wrong CS\", readRegister(nfcCs, radioSpi, 0xF1), 0x14, true) ||\n        !check(\"ST no CS\", readRegister(noCs, nfcSpi, 0x7F), 0x28, true) ||\n        !check(\"CC no CS\", readRegister(noCs, radioSpi, 0xF1), 0x14, true)) {\n      return;\n    }\n    Serial.printf(\"ROUND %d/20 OK: ST ID=28 CC PARTNUM=00 VERSION=14; CS isolation OK\\n\", attempt);\n    delay(20);\n  }\n  Serial.println(\"SCUD SHARED SPI PASS\");\n}\n\nvoid loop() {\n  delay(100);\n}\n"
+      }
+    ]
+  }
+}

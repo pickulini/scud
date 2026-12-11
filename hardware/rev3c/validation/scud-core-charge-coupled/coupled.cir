@@ -1,0 +1,57 @@
+SCUD Core rev3c - coupled USB PPTC and TP4056
+* SW5 controls the VSYS load only. Battery protection assumed conducting.
+* Four branches compare a smooth knee with a hysteretic transition.
+* All thermal constants and pass dropout slope are sensitivity assumptions.
+.subckt core usb bus bat temp charge en batt_i hot params: load=0 abrupt=0
+Rsource usb vbus_c 0.05
+Vsense vbus_c f1 0
+Bfuse f1 bus I={v(f1,bus)/(0.30+99.7*((1-abrupt)*0.5*(1+tanh((v(temp)-90)/1))+abrupt*v(hot)))}
+Vambient amb 0 20
+Rth temp amb 744.05
+Cth temp 0 13.44m ic=20
+Bheat 0 temp I={v(f1,bus)*i(Vsense)}
+Vone one 0 1
+Sptc one hot temp 0 ptc_transition off
+Rhot hot 0 1k
+.model ptc_transition sw(ron=0.01 roff=1e12 vt=82.5 vh=7.5)
+C10 bus 0 1u
+R13 bus therm 10k
+R14 therm 0 10k
+* Typical absolute UVLO 3.7 V rising / 3.5 V falling.
+Suv one uv bus 0 uvlo off
+Ruv uv 0 1k
+.model uvlo sw(ron=0.01 roff=1e12 vt=3.6 vh=0.1)
+* Typical VCC-BAT lockout: start at 100 mV, stop at 30 mV.
+Bhead head 0 V={v(bus,bat)}
+Rfilter head head_filtered 1k
+Cfilter head_filtered 0 0.5u
+Sdelta uv en head_filtered 0 delta off
+Ren en 0 1k
+.model delta sw(ron=0.01 roff=1e12 vt=0.065 vh=0.035)
+Rsoft en soft 1k
+Csoft soft 0 1u
+* Pass stage current falls with available headroom. CV logic included.
+* This experiment stays below the CV region so termination is not exercised.
+Bcharge charge 0 V={v(soft)*max(0,min(0.58,min(200*(4.2-v(bat)),4*v(head))))}
+Bpass bus bat I={v(charge)}
+Baux bus 0 I={55u+v(en)*min(0.003,max(0,(v(bus)-1.8)/1000))}
+C11 bat 0 10u
+Iload bat 0 {load}
+Vcell_i bat bcell 0
+Bbatt_i batt_i 0 V={i(Vcell_i)}
+Rcell bcell ocv 0.12
+Ccell ocv 0 2000 ic=3.9
+.ends
+Vusb usb 0 PWL(0 0 1m 5)
+Xa usb vba ba ta ia ena ca ha core
+Xb usb vbb bb tb ib enb cb hb core load=0.308
+Xc usb vbc bc tc icc enc cc hc core abrupt=1
+Xd usb vbd bd td idd endd cd hd core load=0.308 abrupt=1
+.tran 0.01 28 uic
+.control
+run
+set wr_vecnames
+set wr_singlescale
+wrdata coupled.tsv v(vba) v(ba) v(ta) v(ia) v(ena) v(ca) v(ha) v(vbb) v(bb) v(tb) v(ib) v(enb) v(cb) v(hb) v(vbc) v(bc) v(tc) v(icc) v(enc) v(cc) v(hc) v(vbd) v(bd) v(td) v(idd) v(endd) v(cd) v(hd)
+.endc
+.end

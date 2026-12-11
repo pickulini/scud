@@ -1,0 +1,62 @@
+{
+  "format": "velxio-project",
+  "version": 1,
+  "name": "SCUD LF decode from ngspice",
+  "boards": [
+    {
+      "id": "rp",
+      "name": "SCUD RP2040 GPIO4",
+      "boardKind": "raspberry-pi-pico",
+      "x": 90,
+      "y": 90,
+      "activeFileGroupId": "group-rp",
+      "languageMode": "arduino",
+      "serialBaudRate": 115200
+    },
+    {
+      "id": "source",
+      "name": "ngspice trace generator",
+      "boardKind": "raspberry-pi-pico",
+      "x": 390,
+      "y": 90,
+      "activeFileGroupId": "group-source",
+      "languageMode": "arduino",
+      "serialBaudRate": 115200
+    }
+  ],
+  "activeBoardId": "rp",
+  "components": [],
+  "wires": [
+    {
+      "id": "LF_COMPIN",
+      "start": {
+        "componentId": "source",
+        "pinName": "GP5",
+        "x": 390,
+        "y": 150
+      },
+      "end": {
+        "componentId": "rp",
+        "pinName": "GP4",
+        "x": 90,
+        "y": 150
+      },
+      "waypoints": [],
+      "color": "#a855f7"
+    }
+  ],
+  "fileGroups": {
+    "group-rp": [
+      {
+        "name": "sketch.ino",
+        "content": "#ifdef Serial\n#undef Serial\n#endif\n#include <Arduino.h>\n#include <cstring>\n\nconstexpr uint8_t inputPin = 4;\nconstexpr size_t bitsPerFrame = 12;\nconstexpr uint32_t interFrameGapUs = 2000;\nconstexpr uint32_t shortMinUs = 90;\nconstexpr uint32_t shortMaxUs = 245;\nconstexpr uint32_t longMinUs = 255;\nconstexpr uint32_t longMaxUs = 440;\nconstexpr char expected[] = \"101100100101\";\n\nstruct Pulse {\n  uint32_t widthUs;\n  uint32_t gapUs;\n};\nconstexpr uint8_t queueSize = 32;\nvolatile Pulse pulses[queueSize];\nvolatile uint8_t readIndex = 0;\nvolatile uint8_t writeIndex = 0;\nvolatile bool overflow = false;\nuint32_t riseUs = 0;\nuint32_t lastFallUs = 0;\nbool haveRise = false;\n\nvoid captureEdge() {\n  const uint32_t now = micros();\n  if (digitalRead(inputPin) == HIGH) {\n    riseUs = now;\n    haveRise = true;\n    return;\n  }\n  if (!haveRise) return;\n  haveRise = false;\n\n  const uint8_t next = (writeIndex + 1) % queueSize;\n  if (next == readIndex) {\n    overflow = true;\n    return;\n  }\n  pulses[writeIndex].widthUs = now - riseUs;\n  pulses[writeIndex].gapUs = riseUs - lastFallUs;\n  lastFallUs = now;\n  writeIndex = next;\n}\n\nchar classify(uint32_t widthUs) {\n  if (widthUs >= shortMinUs && widthUs <= shortMaxUs) return '0';\n  if (widthUs >= longMinUs && widthUs <= longMaxUs) return '1';\n  return '?';\n}\n\nchar decoded[bitsPerFrame + 1] = {};\nsize_t count = 0;\nunsigned frame = 0;\nbool finished = false;\n\nvoid fail(const char *reason) {\n  Serial1.printf(\"SCUD LF DECODE FAIL: %s\\n\", reason);\n  finished = true;\n}\n\nvoid setup() {\n  Serial1.setTX(0);\n  Serial1.setRX(1);\n  Serial1.begin(115200);\n  pinMode(inputPin, INPUT_PULLDOWN);\n  attachInterrupt(digitalPinToInterrupt(inputPin), captureEdge, CHANGE);\n  Serial1.println(\"SCUD LF GPIO4 READY\");\n}\n\nvoid loop() {\n  if (finished) {\n    delay(1);\n    return;\n  }\n  if (overflow || millis() > 2000) {\n    fail(overflow ? \"edge queue overflow\" : \"missing pulses\");\n    return;\n  }\n  noInterrupts();\n  const bool available = readIndex != writeIndex;\n  Pulse pulse = {};\n  if (available) {\n    pulse.widthUs = pulses[readIndex].widthUs;\n    pulse.gapUs = pulses[readIndex].gapUs;\n    readIndex = (readIndex + 1) % queueSize;\n  }\n  interrupts();\n  if (!available) {\n    delay(1);\n    return;\n  }\n\n  if (count && pulse.gapUs > interFrameGapUs) {\n    fail(\"incomplete frame\");\n    return;\n  }\n  if (frame && !count && pulse.gapUs <= interFrameGapUs) {\n    fail(\"missing inter-frame gap\");\n    return;\n  }\n  const char bit = classify(pulse.widthUs);\n  Serial1.printf(\"FRAME %u BIT %u WIDTH %lu us => %c\\n\", frame + 1,\n                 unsigned(count + 1), (unsigned long)pulse.widthUs, bit);\n  if (bit == '?') {\n    fail(\"pulse outside timing windows\");\n    return;\n  }\n  decoded[count++] = bit;\n  if (count == bitsPerFrame) {\n    Serial1.printf(\"FRAME %u DECODED %s\\n\", frame + 1, decoded);\n    if (std::strcmp(decoded, expected) != 0) {\n      fail(\"unexpected bit sequence\");\n      return;\n    }\n    count = 0;\n    ++frame;\n    if (frame == 2) {\n      Serial1.println(\"SCUD LF DECODE PASS 24/24 GPIO4\");\n      finished = true;\n    }\n  }\n}\n"
+      }
+    ],
+    "group-source": [
+      {
+        "name": "sketch.ino",
+        "content": "#ifdef Serial\n#undef Serial\n#endif\n#include <Arduino.h>\n#include \"hardware/gpio.h\"\n\n// Absolute event times in us, rounded from the recorded ngspice edges.\n// Each frame starts LOW and alternates rising and falling transitions.\nconstexpr uint32_t edges[] = {\n    250036, 250374, 250697, 250863, 251353, 251671,\n    252018, 252308, 252669, 252801, 253306, 253454,\n    253966, 254267, 254617, 254755, 255249, 255409,\n    255906, 256207, 256576, 256707, 257209, 257513,\n    280042, 280373, 280706, 280861, 281363, 281670,\n    282032, 282307, 282686, 282799, 283317, 283453,\n    283977, 284264, 284630, 284752, 285258, 285407,\n    285917, 286206, 286598, 286707, 287219, 287511\n};\n\nvoid setup() {\n  gpio_init(5);\n  gpio_set_dir(5, GPIO_OUT);\n  gpio_put(5, false);\n  const uint32_t epoch = micros();\n  for (size_t edge = 0; edge < sizeof(edges)/sizeof(edges[0]); ++edge) {\n    while (micros() - epoch < edges[edge]) {\n      tight_loop_contents();\n    }\n    gpio_put(5, edge % 2 == 0);\n  }\n  Serial1.setTX(0);\n  Serial1.setRX(1);\n  Serial1.begin(115200);\n  Serial1.println(\"NGSPICE REPLAY DONE 48 EDGES\");\n}\n\nvoid loop() { delay(1); }\n"
+      }
+    ]
+  }
+}

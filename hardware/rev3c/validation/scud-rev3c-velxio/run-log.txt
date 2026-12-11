@@ -1,0 +1,37 @@
+SCUD rev3c integration — Velxio
+Source topology: pickulini/scud commit 042956a, hardware/rev3c
+
+Observed ESP32-S3 Serial Monitor:
+
+SCUD UART PASS 20/20 GPIO38->29 GPIO28->39
+SCUD HF CC1101 PASS PARTNUM=0x00 VERSION=0x14 GDO0=1
+SCUD HF ST25R3916 BLOCKED REV3C ID=0xFF IRQ=0
+SCUD LCD PATTERN SENT
+SCUD SD PASS /scud-test.txt 34 bytes: SCUD rev3c: full integration test
+SCUD LCD POST-SD MARKER SENT
+SCUD INTEGRATION UART=PASS HF=EXPECTED SD=PASS
+SCUD BUTTON 1 GPIO11 PRESS
+SCUD BUTTON 2 GPIO12 PRESS
+SCUD BUTTON 3 GPIO13 PRESS
+SCUD BUTTON 4 GPIO14 PRESS
+
+Observed on canvas: four color rectangles with white post-SD marker.
+Observed on scope: periodic pulse train on RP2040 GPIO2 (XIAO D8).
+The RP2040 firmware configures PWM for 125 kHz; the scope was used to
+confirm activity, without a calibrated frequency measurement.
+
+Run in Velxio: Open project > SCUD-rev3c.vlx > Run all boards.
+Read the ESP32-S3 Serial Monitor. Click the four buttons to exercise them.
+
+The ESP32-S3 test firmware reuses one simulated SPI controller in sequence
+across the two physical pin groups. This checks both GPIO mappings and
+peripheral exchanges in one session, without exercising simultaneous
+transactions on independent SPI controllers.
+
+The display uses Velxio's 240x240 ST7789 model. The real 240x280 panel's
+TE and flex orientation are not represented. CC1101 and ST25R3916 are
+minimal digital register models. The LF custom part marks the harness only:
+it does not drive LF_COMPIN or LF_SENSE and does not model the analog chain
+of TC4427, detector, TLV7011, or coil. The rev3c TC4427 supply is 3.3 V.
+Power conversion, charging, USB, QSPI circuitry, SWD and external 1-Wire /
+Flipper devices are outside this run.

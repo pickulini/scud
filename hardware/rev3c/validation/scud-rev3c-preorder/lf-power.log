@@ -1,0 +1,371 @@
+stderr Warning: can't find the initialization file spinit.
+stdout ******
+stdout ** ngspice-45.2 shared library
+stdout ******
+RDRIVER 3
+stdout Note: No compatibility mode selected!
+stdout Circuit: scud lf rev3c schematic eco - 300 uh, 3 ohm, 4.7k load
+stdout Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+stdout Using SPARSE 1.3 as Direct Linear Solver
+stderr Note: Starting dynamic gmin stepping
+stderr Note: Dynamic gmin stepping completed
+stdout Initial Transient Solution
+stdout --------------------------
+stdout Node                                   Voltage
+stdout ----                                   -------
+stdout drv                                          0
+stdout drv_out                                      0
+stdout tank                                         0
+stdout winding                                      0
+stdout load_ctrl                                    0
+stdout load                                         0
+stdout env                                          0
+stdout filtered                                     0
+stdout vdd                                        3.3
+stdout sensed                                       0
+stdout xu1a.n                                       0
+stdout xu1a.state                         5.00099e-06
+stdout adc_drive                                 0.01
+stdout xu1a.ideal                                0.01
+stdout lf_sense                            0.00999999
+stdout fast1                                     0.01
+stdout fast2                                     0.01
+stdout xu1b.n                                    0.01
+stdout xu1b.state                          0.00980246
+stdout fast                                 0.0102025
+stdout xu1b.ideal                                0.01
+stdout baseline_rc                          0.0102025
+stdout xu1c.n                               0.0102025
+stdout xu1c.state                           0.0100051
+stdout baseline                             0.0102075
+stdout xu1c.ideal                           0.0100051
+stdout vmid_div                                  1.65
+stdout xu2.n                                     1.65
+stdout xu2.state                              1.65017
+stdout vmid                                      1.65
+stdout xu2.ideal                              1.65017
+stdout amp_minus                            0.0304553
+stdout amp_out                                1.65067
+stdout amp_plus                             0.0304519
+stdout xu1d.n                               0.0304519
+stdout xu1d.state                             1.65096
+stdout xu1d.ideal                             1.65096
+stdout cmp_minus                              1.68096
+stdout cmp_plus                                1.6427
+stdout cmp_out                             0.00804899
+stdout cmp_noisy                               1.6427
+stdout diff                                -0.0387602
+stdout cmp_state                              3.3e-08
+stdout cmp_raw                                      0
+stdout lf_compin                           0.00812407
+stdout p22                                          0
+stdout br1power#branch                              0
+stdout bdrive#branch                      8.04899e-06
+stdout bdiff#branch                                 0
+stdout b.xu1d.bout#branch                -2.82266e-05
+stdout b.xu2.bout#branch                 -1.71487e-05
+stdout b.xu1c.bout#branch                 2.02444e-05
+stdout b.xu1b.bout#branch                 2.02527e-05
+stdout b.xu1a.bout#branch                -9.99999e-11
+stdout lant#branch                                  0
+stdout vncmp#branch                                 0
+stdout v.xu1d.vnoise#branch                         0
+stdout v.xu2.vnoise#branch                          0
+stdout v.xu1c.vnoise#branch                         0
+stdout v.xu1b.vnoise#branch                         0
+stdout v.xu1a.vnoise#branch                         0
+stdout vnenv#branch                                 0
+stdout vdd#branch                        -0.000168196
+stdout vtest#branch                                 0
+stdout vdrv#branch                                  0
+ Reference value :  2.26000e-04
+ Reference value :  4.87180e-04
+ Reference value :  7.46002e-04
+ Reference value :  1.00627e-03
+ Reference value :  1.27376e-03
+ Reference value :  1.54322e-03
+ Reference value :  1.81251e-03
+ Reference value :  2.07816e-03
+ Reference value :  2.33310e-03
+ Reference value :  2.58600e-03
+ Reference value :  2.85276e-03
+ Reference value :  3.12164e-03
+ Reference value :  3.38572e-03
+ Reference value :  3.65407e-03
+ Reference value :  3.92160e-03
+ Reference value :  4.17342e-03
+ Reference value :  4.43800e-03
+ Reference value :  4.70746e-03
+ Reference value :  4.95829e-03
+ Reference value :  5.22300e-03
+ Reference value :  5.49420e-03
+ Reference value :  5.76607e-03
+ Reference value :  6.03334e-03
+ Reference value :  6.29500e-03
+ Reference value :  6.56205e-03
+ Reference value :  6.83218e-03
+ Reference value :  7.07918e-03
+ Reference value :  7.34803e-03
+ Reference value :  7.61688e-03
+ Reference value :  7.88601e-03
+ Reference value :  8.15700e-03
+ Reference value :  8.42768e-03
+ Reference value :  8.69910e-03
+ Reference value :  8.97099e-03
+ Reference value :  9.24200e-03
+ Reference value :  9.51000e-03
+ Reference value :  9.78280e-03
+ Reference value :  1.00575e-02
+ Reference value :  1.03281e-02
+stdout No. of Data Rows : 387994
+stdout Measurements for Transient Analysis
+stdout r1_avg_w            =  2.223524e-01 from=  8.000000e-03 to=  8.800004e-03
+stdout coil_dc_a           =  1.358766e-01 from=  8.000000e-03 to=  8.800004e-03
+stdout coil_rms_a          =   1.35951e-01 from=  8.00000e-03 to=  8.80000e-03
+stdout tank_max_v          =  1.728037e+00 at=  8.002760e-03
+stdout tank_min_v          =  -7.566529e-01 at=  8.006132e-03
+RDRIVER 7
+stdout Note: No compatibility mode selected!
+stdout Circuit: scud lf rev3c schematic eco - 300 uh, 3 ohm, 4.7k load
+stdout Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+stdout Using SPARSE 1.3 as Direct Linear Solver
+stderr Note: Starting dynamic gmin stepping
+stderr Note: Dynamic gmin stepping completed
+stdout Initial Transient Solution
+stdout --------------------------
+stdout Node                                   Voltage
+stdout ----                                   -------
+stdout drv                                          0
+stdout drv_out                                      0
+stdout tank                                         0
+stdout winding                                      0
+stdout load_ctrl                                    0
+stdout load                                         0
+stdout env                                          0
+stdout filtered                                     0
+stdout vdd                                        3.3
+stdout sensed                                       0
+stdout xu1a.n                                       0
+stdout xu1a.state                         5.00099e-06
+stdout adc_drive                                 0.01
+stdout xu1a.ideal                                0.01
+stdout lf_sense                            0.00999999
+stdout fast1                                     0.01
+stdout fast2                                     0.01
+stdout xu1b.n                                    0.01
+stdout xu1b.state                          0.00980246
+stdout fast                                 0.0102025
+stdout xu1b.ideal                                0.01
+stdout baseline_rc                          0.0102025
+stdout xu1c.n                               0.0102025
+stdout xu1c.state                           0.0100051
+stdout baseline                             0.0102075
+stdout xu1c.ideal                           0.0100051
+stdout vmid_div                                  1.65
+stdout xu2.n                                     1.65
+stdout xu2.state                              1.65017
+stdout vmid                                      1.65
+stdout xu2.ideal                              1.65017
+stdout amp_minus                            0.0304553
+stdout amp_out                                1.65067
+stdout amp_plus                             0.0304519
+stdout xu1d.n                               0.0304519
+stdout xu1d.state                             1.65096
+stdout xu1d.ideal                             1.65096
+stdout cmp_minus                              1.68096
+stdout cmp_plus                                1.6427
+stdout cmp_out                             0.00804899
+stdout cmp_noisy                               1.6427
+stdout diff                                -0.0387602
+stdout cmp_state                              3.3e-08
+stdout cmp_raw                                      0
+stdout lf_compin                           0.00812407
+stdout p22                                          0
+stdout br1power#branch                              0
+stdout bdrive#branch                      8.04899e-06
+stdout bdiff#branch                                 0
+stdout b.xu1d.bout#branch                -2.82266e-05
+stdout b.xu2.bout#branch                 -1.71487e-05
+stdout b.xu1c.bout#branch                 2.02444e-05
+stdout b.xu1b.bout#branch                 2.02527e-05
+stdout b.xu1a.bout#branch                -9.99999e-11
+stdout lant#branch                                  0
+stdout vncmp#branch                                 0
+stdout v.xu1d.vnoise#branch                         0
+stdout v.xu2.vnoise#branch                          0
+stdout v.xu1c.vnoise#branch                         0
+stdout v.xu1b.vnoise#branch                         0
+stdout v.xu1a.vnoise#branch                         0
+stdout vnenv#branch                                 0
+stdout vdd#branch                        -0.000168196
+stdout vtest#branch                                 0
+stdout vdrv#branch                                  0
+ Reference value :  1.89528e-04
+ Reference value :  4.50000e-04
+ Reference value :  7.04600e-04
+ Reference value :  9.66920e-04
+ Reference value :  1.22200e-03
+ Reference value :  1.48051e-03
+ Reference value :  1.74810e-03
+ Reference value :  2.01376e-03
+ Reference value :  2.27734e-03
+ Reference value :  2.53934e-03
+ Reference value :  2.80496e-03
+ Reference value :  3.07000e-03
+ Reference value :  3.33800e-03
+ Reference value :  3.60442e-03
+ Reference value :  3.86730e-03
+ Reference value :  4.12900e-03
+ Reference value :  4.39138e-03
+ Reference value :  4.64000e-03
+ Reference value :  4.89230e-03
+ Reference value :  5.14218e-03
+ Reference value :  5.38930e-03
+ Reference value :  5.63802e-03
+ Reference value :  5.90996e-03
+ Reference value :  6.18200e-03
+ Reference value :  6.45020e-03
+ Reference value :  6.71576e-03
+ Reference value :  6.96164e-03
+ Reference value :  7.22680e-03
+ Reference value :  7.49103e-03
+ Reference value :  7.74200e-03
+ Reference value :  8.01000e-03
+ Reference value :  8.27800e-03
+ Reference value :  8.54560e-03
+ Reference value :  8.81192e-03
+ Reference value :  9.07584e-03
+ Reference value :  9.34192e-03
+ Reference value :  9.60800e-03
+ Reference value :  9.87346e-03
+ Reference value :  1.01415e-02
+stdout No. of Data Rows : 388097
+stdout Measurements for Transient Analysis
+stdout r1_avg_w            =  1.743265e-01 from=  8.000000e-03 to=  8.800004e-03
+stdout coil_dc_a           =  1.203397e-01 from=  8.000000e-03 to=  8.800004e-03
+stdout coil_rms_a          =   1.20416e-01 from=  8.00000e-03 to=  8.80000e-03
+stdout tank_max_v          =  1.642298e+00 at=  8.002840e-03
+stdout tank_min_v          =  -7.559291e-01 at=  8.030132e-03
+RDRIVER 12
+stdout Note: No compatibility mode selected!
+stdout Circuit: scud lf rev3c schematic eco - 300 uh, 3 ohm, 4.7k load
+stdout Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+stdout Using SPARSE 1.3 as Direct Linear Solver
+stderr Note: Starting dynamic gmin stepping
+stderr Note: Dynamic gmin stepping completed
+stdout Initial Transient Solution
+stdout --------------------------
+stdout Node                                   Voltage
+stdout ----                                   -------
+stdout drv                                          0
+stdout drv_out                                      0
+stdout tank                                         0
+stdout winding                                      0
+stdout load_ctrl                                    0
+stdout load                                         0
+stdout env                                          0
+stdout filtered                                     0
+stdout vdd                                        3.3
+stdout sensed                                       0
+stdout xu1a.n                                       0
+stdout xu1a.state                         5.00099e-06
+stdout adc_drive                                 0.01
+stdout xu1a.ideal                                0.01
+stdout lf_sense                            0.00999999
+stdout fast1                                     0.01
+stdout fast2                                     0.01
+stdout xu1b.n                                    0.01
+stdout xu1b.state                          0.00980246
+stdout fast                                 0.0102025
+stdout xu1b.ideal                                0.01
+stdout baseline_rc                          0.0102025
+stdout xu1c.n                               0.0102025
+stdout xu1c.state                           0.0100051
+stdout baseline                             0.0102075
+stdout xu1c.ideal                           0.0100051
+stdout vmid_div                                  1.65
+stdout xu2.n                                     1.65
+stdout xu2.state                              1.65017
+stdout vmid                                      1.65
+stdout xu2.ideal                              1.65017
+stdout amp_minus                            0.0304553
+stdout amp_out                                1.65067
+stdout amp_plus                             0.0304519
+stdout xu1d.n                               0.0304519
+stdout xu1d.state                             1.65096
+stdout xu1d.ideal                             1.65096
+stdout cmp_minus                              1.68096
+stdout cmp_plus                                1.6427
+stdout cmp_out                             0.00804899
+stdout cmp_noisy                               1.6427
+stdout diff                                -0.0387602
+stdout cmp_state                              3.3e-08
+stdout cmp_raw                                      0
+stdout lf_compin                           0.00812407
+stdout p22                                          0
+stdout br1power#branch                              0
+stdout bdrive#branch                      8.04899e-06
+stdout bdiff#branch                                 0
+stdout b.xu1d.bout#branch                -2.82266e-05
+stdout b.xu2.bout#branch                 -1.71487e-05
+stdout b.xu1c.bout#branch                 2.02444e-05
+stdout b.xu1b.bout#branch                 2.02527e-05
+stdout b.xu1a.bout#branch                -9.99999e-11
+stdout lant#branch                                  0
+stdout vncmp#branch                                 0
+stdout v.xu1d.vnoise#branch                         0
+stdout v.xu2.vnoise#branch                          0
+stdout v.xu1c.vnoise#branch                         0
+stdout v.xu1b.vnoise#branch                         0
+stdout v.xu1a.vnoise#branch                         0
+stdout vnenv#branch                                 0
+stdout vdd#branch                        -0.000168196
+stdout vtest#branch                                 0
+stdout vdrv#branch                                  0
+ Reference value :  0.00000e+00
+ Reference value :  2.72500e-04
+ Reference value :  5.33340e-04
+ Reference value :  7.88880e-04
+ Reference value :  1.03900e-03
+ Reference value :  1.29542e-03
+ Reference value :  1.56153e-03
+ Reference value :  1.82384e-03
+ Reference value :  2.08200e-03
+ Reference value :  2.34251e-03
+ Reference value :  2.60801e-03
+ Reference value :  2.87800e-03
+ Reference value :  3.14942e-03
+ Reference value :  3.41800e-03
+ Reference value :  3.68806e-03
+ Reference value :  3.95413e-03
+ Reference value :  4.22223e-03
+ Reference value :  4.48992e-03
+ Reference value :  4.75556e-03
+ Reference value :  5.02460e-03
+ Reference value :  5.29400e-03
+ Reference value :  5.56551e-03
+ Reference value :  5.83819e-03
+ Reference value :  6.11172e-03
+ Reference value :  6.38530e-03
+ Reference value :  6.65714e-03
+ Reference value :  6.92484e-03
+ Reference value :  7.18300e-03
+ Reference value :  7.45000e-03
+ Reference value :  7.71417e-03
+ Reference value :  7.98038e-03
+ Reference value :  8.24851e-03
+ Reference value :  8.51496e-03
+ Reference value :  8.78572e-03
+ Reference value :  9.04934e-03
+ Reference value :  9.31301e-03
+ Reference value :  9.57480e-03
+ Reference value :  9.84000e-03
+ Reference value :  1.01053e-02
+ Reference value :  1.03681e-02
+stdout No. of Data Rows : 387614
+stdout Measurements for Transient Analysis
+stdout r1_avg_w            =  1.334608e-01 from=  8.000000e-03 to=  8.800004e-03
+stdout coil_dc_a           =  1.052757e-01 from=  8.000000e-03 to=  8.800004e-03
+stdout coil_rms_a          =   1.05356e-01 from=  8.00000e-03 to=  8.80000e-03
+stdout tank_max_v          =  1.560471e+00 at=  8.010880e-03
+stdout tank_min_v          =  -7.487673e-01 at=  8.726137e-03

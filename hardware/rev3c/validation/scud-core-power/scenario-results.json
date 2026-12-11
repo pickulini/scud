@@ -1,0 +1,938 @@
+{
+  "nominal": {
+    "battery_idle": {
+      "vsys": 3.55377,
+      "p3v3": 3.291,
+      "esp3v3": 3.275,
+      "p5v": 5.0495,
+      "vbus": 0.0,
+      "vbat": 3.6251,
+      "battery_i": 0.35666,
+      "switch_i": 0.35666,
+      "charge_i": 0.0,
+      "charger_w": 0.0
+    },
+    "battery_peak": {
+      "vsys": 3.0282,
+      "p3v3": 3.269,
+      "esp3v3": 3.165,
+      "p5v": 5.0215,
+      "vbus": 0.0,
+      "vbat": 3.35591,
+      "battery_i": 1.63854,
+      "switch_i": 1.63854,
+      "charge_i": 0.0,
+      "charger_w": 0.0
+    },
+    "usb_idle": {
+      "vsys": 3.68061,
+      "p3v3": 3.291,
+      "esp3v3": 3.275,
+      "p5v": 5.0495,
+      "vbus": 4.72149,
+      "vbat": 3.74948,
+      "battery_i": -0.23563,
+      "switch_i": 0.34437,
+      "charge_i": 0.58,
+      "charger_w": 0.56376
+    },
+    "usb_peak": {
+      "vsys": 3.18259,
+      "p3v3": 3.269,
+      "esp3v3": 3.165,
+      "p5v": 5.0215,
+      "vbus": 4.72149,
+      "vbat": 3.4944,
+      "battery_i": 0.97906,
+      "switch_i": 1.55906,
+      "charge_i": 0.58,
+      "charger_w": 0.71171
+    },
+    "after_usb_removed": {
+      "vsys": 3.55377,
+      "p3v3": 3.291,
+      "esp3v3": 3.275,
+      "p5v": 5.0495,
+      "vbus": 0.0,
+      "vbat": 3.6251,
+      "battery_i": 0.35666,
+      "switch_i": 0.35666,
+      "charge_i": 0.0,
+      "charger_w": 0.0
+    },
+    "bounds": {
+      "vsys": [
+        3.0282,
+        3.68061
+      ],
+      "p3v3": [
+        3.269,
+        3.291
+      ],
+      "esp3v3": [
+        3.165,
+        3.275
+      ],
+      "p5v": [
+        5.0215,
+        5.0495
+      ],
+      "vbus": [
+        0.0,
+        4.72173
+      ],
+      "vbat": [
+        3.35591,
+        3.74948
+      ],
+      "battery_i": [
+        -0.23563,
+        1.63854
+      ],
+      "switch_i": [
+        0.34437,
+        1.63854
+      ],
+      "charge_i": [
+        0.0,
+        0.58
+      ],
+      "charger_w": [
+        0.0,
+        0.71171
+      ]
+    }
+  },
+  "battery_only": {
+    "battery_idle": {
+      "vsys": 3.55377,
+      "p3v3": 3.291,
+      "esp3v3": 3.275,
+      "p5v": 5.0495,
+      "vbus": 0.0,
+      "vbat": 3.6251,
+      "battery_i": 0.35666,
+      "switch_i": 0.35666,
+      "charge_i": 0.0,
+      "charger_w": 0.0
+    },
+    "battery_peak": {
+      "vsys": 3.0282,
+      "p3v3": 3.269,
+      "esp3v3": 3.165,
+      "p5v": 5.0215,
+      "vbus": 0.0,
+      "vbat": 3.35591,
+      "battery_i": 1.63854,
+      "switch_i": 1.63854,
+      "charge_i": 0.0,
+      "charger_w": 0.0
+    },
+    "usb_idle": {
+      "vsys": 3.55377,
+      "p3v3": 3.291,
+      "esp3v3": 3.275,
+      "p5v": 5.0495,
+      "vbus": 0.0,
+      "vbat": 3.6251,
+      "battery_i": 0.35666,
+      "switch_i": 0.35666,
+      "charge_i": 0.0,
+      "charger_w": 0.0
+    },
+    "usb_peak": {
+      "vsys": 3.0282,
+      "p3v3": 3.269,
+      "esp3v3": 3.165,
+      "p5v": 5.0215,
+      "vbus": 0.0,
+      "vbat": 3.35591,
+      "battery_i": 1.63854,
+      "switch_i": 1.63854,
+      "charge_i": 0.0,
+      "charger_w": 0.0
+    },
+    "after_usb_removed": {
+      "vsys": 3.55377,
+      "p3v3": 3.291,
+      "esp3v3": 3.275,
+      "p5v": 5.0495,
+      "vbus": 0.0,
+      "vbat": 3.6251,
+      "battery_i": 0.35666,
+      "switch_i": 0.35666,
+      "charge_i": 0.0,
+      "charger_w": 0.0
+    },
+    "bounds": {
+      "vsys": [
+        3.0282,
+        3.55377
+      ],
+      "p3v3": [
+        3.269,
+        3.291
+      ],
+      "esp3v3": [
+        3.165,
+        3.275
+      ],
+      "p5v": [
+        5.0215,
+        5.0495
+      ],
+      "vbus": [
+        0.0,
+        0.0
+      ],
+      "vbat": [
+        3.35591,
+        3.6251
+      ],
+      "battery_i": [
+        0.35666,
+        1.63854
+      ],
+      "switch_i": [
+        0.35666,
+        1.63854
+      ],
+      "charge_i": [
+        0.0,
+        0.0
+      ],
+      "charger_w": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "low_battery_usb": {
+    "battery_idle": {
+      "vsys": 2.92217,
+      "p3v3": 3.291,
+      "esp3v3": 3.275,
+      "p5v": 5.0495,
+      "vbus": 0.0,
+      "vbat": 3.00892,
+      "battery_i": 0.43373,
+      "switch_i": 0.43373,
+      "charge_i": 0.0,
+      "charger_w": 0.0
+    },
+    "battery_peak": {
+      "vsys": 2.15677,
+      "p3v3": 3.269,
+      "esp3v3": 3.165,
+      "p5v": 5.0215,
+      "vbus": 0.0,
+      "vbat": 2.61688,
+      "battery_i": 2.30056,
+      "switch_i": 2.30056,
+      "charge_i": 0.0,
+      "charger_w": 0.0
+    },
+    "usb_idle": {
+      "vsys": 3.05151,
+      "p3v3": 3.291,
+      "esp3v3": 3.275,
+      "p5v": 5.0495,
+      "vbus": 4.72149,
+      "vbat": 3.13458,
+      "battery_i": -0.16465,
+      "switch_i": 0.41535,
+      "charge_i": 0.58,
+      "charger_w": 0.92041
+    },
+    "usb_peak": {
+      "vsys": 2.35967,
+      "p3v3": 3.269,
+      "esp3v3": 3.165,
+      "p5v": 5.0215,
+      "vbus": 4.72149,
+      "vbat": 2.78022,
+      "battery_i": 1.52275,
+      "switch_i": 2.10275,
+      "charge_i": 0.58,
+      "charger_w": 1.12593
+    },
+    "after_usb_removed": {
+      "vsys": 2.92217,
+      "p3v3": 3.291,
+      "esp3v3": 3.275,
+      "p5v": 5.0495,
+      "vbus": 0.0,
+      "vbat": 3.00892,
+      "battery_i": 0.43373,
+      "switch_i": 0.43373,
+      "charge_i": 0.0,
+      "charger_w": 0.0
+    },
+    "bounds": {
+      "vsys": [
+        2.15677,
+        3.05151
+      ],
+      "p3v3": [
+        3.269,
+        3.291
+      ],
+      "esp3v3": [
+        3.165,
+        3.275
+      ],
+      "p5v": [
+        5.0215,
+        5.0495
+      ],
+      "vbus": [
+        0.0,
+        4.72173
+      ],
+      "vbat": [
+        2.61688,
+        3.13458
+      ],
+      "battery_i": [
+        -0.16465,
+        2.30056
+      ],
+      "switch_i": [
+        0.41535,
+        2.30056
+      ],
+      "charge_i": [
+        0.0,
+        0.58
+      ],
+      "charger_w": [
+        0.0,
+        1.12593
+      ]
+    }
+  },
+  "near_full_usb": {
+    "battery_idle": {
+      "vsys": 4.05174,
+      "p3v3": 3.291,
+      "esp3v3": 3.275,
+      "p5v": 5.0495,
+      "vbus": 0.0,
+      "vbat": 4.11431,
+      "battery_i": 0.31283,
+      "switch_i": 0.31283,
+      "charge_i": 0.0,
+      "charger_w": 0.0
+    },
+    "battery_peak": {
+      "vsys": 3.61766,
+      "p3v3": 3.269,
+      "esp3v3": 3.165,
+      "p5v": 5.0215,
+      "vbus": 0.0,
+      "vbat": 3.89197,
+      "battery_i": 1.37157,
+      "switch_i": 1.37157,
+      "charge_i": 0.0,
+      "charger_w": 0.0
+    },
+    "usb_idle": {
+      "vsys": 4.11966,
+      "p3v3": 3.291,
+      "esp3v3": 3.275,
+      "p5v": 5.0495,
+      "vbus": 4.84946,
+      "vbat": 4.1812,
+      "battery_i": -0.0057,
+      "switch_i": 0.30767,
+      "charge_i": 0.31337,
+      "charger_w": 0.20942
+    },
+    "usb_peak": {
+      "vsys": 3.76087,
+      "p3v3": 3.269,
+      "esp3v3": 3.165,
+      "p5v": 5.0215,
+      "vbus": 4.72149,
+      "vbat": 4.02474,
+      "battery_i": 0.73934,
+      "switch_i": 1.31934,
+      "charge_i": 0.58,
+      "charger_w": 0.40411
+    },
+    "after_usb_removed": {
+      "vsys": 4.05174,
+      "p3v3": 3.291,
+      "esp3v3": 3.275,
+      "p5v": 5.0495,
+      "vbus": 0.0,
+      "vbat": 4.11431,
+      "battery_i": 0.31283,
+      "switch_i": 0.31283,
+      "charge_i": 0.0,
+      "charger_w": 0.0
+    },
+    "bounds": {
+      "vsys": [
+        3.61766,
+        4.11966
+      ],
+      "p3v3": [
+        3.269,
+        3.291
+      ],
+      "esp3v3": [
+        3.165,
+        3.275
+      ],
+      "p5v": [
+        5.0215,
+        5.0495
+      ],
+      "vbus": [
+        0.0,
+        4.84948
+      ],
+      "vbat": [
+        3.89197,
+        4.1812
+      ],
+      "battery_i": [
+        -0.0057,
+        1.37157
+      ],
+      "switch_i": [
+        0.30767,
+        1.37157
+      ],
+      "charge_i": [
+        0.0,
+        0.58
+      ],
+      "charger_w": [
+        0.0,
+        0.40411
+      ]
+    }
+  },
+  "boost_disabled": {
+    "battery_idle": {
+      "vsys": 3.62382,
+      "p3v3": 3.291,
+      "esp3v3": 3.275,
+      "p5v": 0.0,
+      "vbus": 0.0,
+      "vbat": 3.66098,
+      "battery_i": 0.18579,
+      "switch_i": 0.18579,
+      "charge_i": 0.0,
+      "charger_w": 0.0
+    },
+    "battery_peak": {
+      "vsys": 3.42422,
+      "p3v3": 3.269,
+      "esp3v3": 3.165,
+      "p5v": 0.0,
+      "vbus": 0.0,
+      "vbat": 3.55874,
+      "battery_i": 0.67264,
+      "switch_i": 0.67264,
+      "charge_i": 0.0,
+      "charger_w": 0.0
+    },
+    "usb_idle": {
+      "vsys": 3.74815,
+      "p3v3": 3.291,
+      "esp3v3": 3.275,
+      "p5v": 0.0,
+      "vbus": 4.72149,
+      "vbat": 3.78408,
+      "battery_i": -0.40037,
+      "switch_i": 0.17963,
+      "charge_i": 0.58,
+      "charger_w": 0.5437
+    },
+    "usb_peak": {
+      "vsys": 3.55626,
+      "p3v3": 3.269,
+      "esp3v3": 3.165,
+      "p5v": 0.0,
+      "vbus": 4.72149,
+      "vbat": 3.68579,
+      "battery_i": 0.06767,
+      "switch_i": 0.64767,
+      "charge_i": 0.58,
+      "charger_w": 0.6007
+    },
+    "after_usb_removed": {
+      "vsys": 3.62382,
+      "p3v3": 3.291,
+      "esp3v3": 3.275,
+      "p5v": 0.0,
+      "vbus": 0.0,
+      "vbat": 3.66098,
+      "battery_i": 0.18579,
+      "switch_i": 0.18579,
+      "charge_i": 0.0,
+      "charger_w": 0.0
+    },
+    "bounds": {
+      "vsys": [
+        3.42422,
+        3.74815
+      ],
+      "p3v3": [
+        3.269,
+        3.291
+      ],
+      "esp3v3": [
+        3.165,
+        3.275
+      ],
+      "p5v": [
+        0.0,
+        0.0
+      ],
+      "vbus": [
+        0.0,
+        4.72173
+      ],
+      "vbat": [
+        3.55874,
+        3.78408
+      ],
+      "battery_i": [
+        -0.40037,
+        0.67264
+      ],
+      "switch_i": [
+        0.17963,
+        0.67264
+      ],
+      "charge_i": [
+        0.0,
+        0.58
+      ],
+      "charger_w": [
+        0.0,
+        0.6007
+      ]
+    }
+  },
+  "switch_off": {
+    "battery_idle": {
+      "vsys": 0.0037,
+      "p3v3": 0.0,
+      "esp3v3": 0.0,
+      "p5v": 0.0,
+      "vbus": 0.0,
+      "vbat": 3.7,
+      "battery_i": 0.0,
+      "switch_i": 0.0,
+      "charge_i": 0.0,
+      "charger_w": 0.0
+    },
+    "battery_peak": {
+      "vsys": 0.0037,
+      "p3v3": 0.0,
+      "esp3v3": 0.0,
+      "p5v": 0.0,
+      "vbus": 0.0,
+      "vbat": 3.7,
+      "battery_i": 0.0,
+      "switch_i": 0.0,
+      "charge_i": 0.0,
+      "charger_w": 0.0
+    },
+    "usb_idle": {
+      "vsys": 0.0037,
+      "p3v3": 0.0,
+      "esp3v3": 0.0,
+      "p5v": 0.0,
+      "vbus": 4.72149,
+      "vbat": 3.8218,
+      "battery_i": -0.58,
+      "switch_i": 0.0,
+      "charge_i": 0.58,
+      "charger_w": 0.52182
+    },
+    "usb_peak": {
+      "vsys": 0.0037,
+      "p3v3": 0.0,
+      "esp3v3": 0.0,
+      "p5v": 0.0,
+      "vbus": 4.72149,
+      "vbat": 3.8218,
+      "battery_i": -0.58,
+      "switch_i": 0.0,
+      "charge_i": 0.58,
+      "charger_w": 0.52182
+    },
+    "after_usb_removed": {
+      "vsys": 0.0037,
+      "p3v3": 0.0,
+      "esp3v3": 0.0,
+      "p5v": 0.0,
+      "vbus": 0.0,
+      "vbat": 3.7,
+      "battery_i": 0.0,
+      "switch_i": 0.0,
+      "charge_i": 0.0,
+      "charger_w": 0.0
+    },
+    "bounds": {
+      "vsys": [
+        0.0037,
+        0.0037
+      ],
+      "p3v3": [
+        0.0,
+        0.0
+      ],
+      "esp3v3": [
+        0.0,
+        0.0
+      ],
+      "p5v": [
+        0.0,
+        0.0
+      ],
+      "vbus": [
+        0.0,
+        4.72173
+      ],
+      "vbat": [
+        3.7,
+        3.8236
+      ],
+      "battery_i": [
+        -0.58857,
+        0.0
+      ],
+      "switch_i": [
+        0.0,
+        0.0
+      ],
+      "charge_i": [
+        0.0,
+        0.58
+      ],
+      "charger_w": [
+        0.0,
+        0.52197
+      ]
+    }
+  },
+  "reduced_charge": {
+    "battery_idle": {
+      "vsys": 3.55377,
+      "p3v3": 3.291,
+      "esp3v3": 3.275,
+      "p5v": 5.0495,
+      "vbus": 0.0,
+      "vbat": 3.6251,
+      "battery_i": 0.35666,
+      "switch_i": 0.35666,
+      "charge_i": 0.0,
+      "charger_w": 0.0
+    },
+    "battery_peak": {
+      "vsys": 3.0282,
+      "p3v3": 3.269,
+      "esp3v3": 3.165,
+      "p5v": 5.0215,
+      "vbus": 0.0,
+      "vbat": 3.35591,
+      "battery_i": 1.63854,
+      "switch_i": 1.63854,
+      "charge_i": 0.0,
+      "charger_w": 0.0
+    },
+    "usb_idle": {
+      "vsys": 3.63036,
+      "p3v3": 3.291,
+      "esp3v3": 3.275,
+      "p5v": 5.0495,
+      "vbus": 4.83188,
+      "vbat": 3.70018,
+      "battery_i": -0.00087,
+      "switch_i": 0.34913,
+      "charge_i": 0.35,
+      "charger_w": 0.3961
+    },
+    "usb_peak": {
+      "vsys": 3.12185,
+      "p3v3": 3.269,
+      "esp3v3": 3.165,
+      "p5v": 5.0215,
+      "vbus": 4.83188,
+      "vbat": 3.43973,
+      "battery_i": 1.23939,
+      "switch_i": 1.58939,
+      "charge_i": 0.35,
+      "charger_w": 0.48725
+    },
+    "after_usb_removed": {
+      "vsys": 3.55377,
+      "p3v3": 3.291,
+      "esp3v3": 3.275,
+      "p5v": 5.0495,
+      "vbus": 0.0,
+      "vbat": 3.6251,
+      "battery_i": 0.35666,
+      "switch_i": 0.35666,
+      "charge_i": 0.0,
+      "charger_w": 0.0
+    },
+    "bounds": {
+      "vsys": [
+        3.0282,
+        3.63036
+      ],
+      "p3v3": [
+        3.269,
+        3.291
+      ],
+      "esp3v3": [
+        3.165,
+        3.275
+      ],
+      "p5v": [
+        5.0215,
+        5.0495
+      ],
+      "vbus": [
+        0.0,
+        4.83211
+      ],
+      "vbat": [
+        3.35591,
+        3.70018
+      ],
+      "battery_i": [
+        -0.00087,
+        1.63854
+      ],
+      "switch_i": [
+        0.34913,
+        1.63854
+      ],
+      "charge_i": [
+        0.0,
+        0.35
+      ],
+      "charger_w": [
+        0.0,
+        0.48725
+      ]
+    }
+  },
+  "trace_low": {
+    "battery_idle": {
+      "vsys": 3.55377,
+      "p3v3": 3.291,
+      "esp3v3": 3.279,
+      "p5v": 5.0495,
+      "vbus": 0.0,
+      "vbat": 3.6251,
+      "battery_i": 0.35666,
+      "switch_i": 0.35666,
+      "charge_i": 0.0,
+      "charger_w": 0.0
+    },
+    "battery_peak": {
+      "vsys": 3.0282,
+      "p3v3": 3.269,
+      "esp3v3": 3.191,
+      "p5v": 5.0215,
+      "vbus": 0.0,
+      "vbat": 3.35591,
+      "battery_i": 1.63854,
+      "switch_i": 1.63854,
+      "charge_i": 0.0,
+      "charger_w": 0.0
+    },
+    "usb_idle": {
+      "vsys": 3.68061,
+      "p3v3": 3.291,
+      "esp3v3": 3.279,
+      "p5v": 5.0495,
+      "vbus": 4.72149,
+      "vbat": 3.74948,
+      "battery_i": -0.23563,
+      "switch_i": 0.34437,
+      "charge_i": 0.58,
+      "charger_w": 0.56376
+    },
+    "usb_peak": {
+      "vsys": 3.18259,
+      "p3v3": 3.269,
+      "esp3v3": 3.191,
+      "p5v": 5.0215,
+      "vbus": 4.72149,
+      "vbat": 3.4944,
+      "battery_i": 0.97906,
+      "switch_i": 1.55906,
+      "charge_i": 0.58,
+      "charger_w": 0.71171
+    },
+    "after_usb_removed": {
+      "vsys": 3.55377,
+      "p3v3": 3.291,
+      "esp3v3": 3.279,
+      "p5v": 5.0495,
+      "vbus": 0.0,
+      "vbat": 3.6251,
+      "battery_i": 0.35666,
+      "switch_i": 0.35666,
+      "charge_i": 0.0,
+      "charger_w": 0.0
+    },
+    "bounds": {
+      "vsys": [
+        3.0282,
+        3.68061
+      ],
+      "p3v3": [
+        3.269,
+        3.291
+      ],
+      "esp3v3": [
+        3.191,
+        3.279
+      ],
+      "p5v": [
+        5.0215,
+        5.0495
+      ],
+      "vbus": [
+        0.0,
+        4.72173
+      ],
+      "vbat": [
+        3.35591,
+        3.74948
+      ],
+      "battery_i": [
+        -0.23563,
+        1.63854
+      ],
+      "switch_i": [
+        0.34437,
+        1.63854
+      ],
+      "charge_i": [
+        0.0,
+        0.58
+      ],
+      "charger_w": [
+        0.0,
+        0.71171
+      ]
+    }
+  },
+  "trace_high": {
+    "battery_idle": {
+      "vsys": 3.55377,
+      "p3v3": 3.291,
+      "esp3v3": 3.271,
+      "p5v": 5.0495,
+      "vbus": 0.0,
+      "vbat": 3.6251,
+      "battery_i": 0.35666,
+      "switch_i": 0.35666,
+      "charge_i": 0.0,
+      "charger_w": 0.0
+    },
+    "battery_peak": {
+      "vsys": 3.0282,
+      "p3v3": 3.269,
+      "esp3v3": 3.139,
+      "p5v": 5.0215,
+      "vbus": 0.0,
+      "vbat": 3.35591,
+      "battery_i": 1.63854,
+      "switch_i": 1.63854,
+      "charge_i": 0.0,
+      "charger_w": 0.0
+    },
+    "usb_idle": {
+      "vsys": 3.68061,
+      "p3v3": 3.291,
+      "esp3v3": 3.271,
+      "p5v": 5.0495,
+      "vbus": 4.72149,
+      "vbat": 3.74948,
+      "battery_i": -0.23563,
+      "switch_i": 0.34437,
+      "charge_i": 0.58,
+      "charger_w": 0.56376
+    },
+    "usb_peak": {
+      "vsys": 3.18259,
+      "p3v3": 3.269,
+      "esp3v3": 3.139,
+      "p5v": 5.0215,
+      "vbus": 4.72149,
+      "vbat": 3.4944,
+      "battery_i": 0.97906,
+      "switch_i": 1.55906,
+      "charge_i": 0.58,
+      "charger_w": 0.71171
+    },
+    "after_usb_removed": {
+      "vsys": 3.55377,
+      "p3v3": 3.291,
+      "esp3v3": 3.271,
+      "p5v": 5.0495,
+      "vbus": 0.0,
+      "vbat": 3.6251,
+      "battery_i": 0.35666,
+      "switch_i": 0.35666,
+      "charge_i": 0.0,
+      "charger_w": 0.0
+    },
+    "bounds": {
+      "vsys": [
+        3.0282,
+        3.68061
+      ],
+      "p3v3": [
+        3.269,
+        3.291
+      ],
+      "esp3v3": [
+        3.139,
+        3.271
+      ],
+      "p5v": [
+        5.0215,
+        5.0495
+      ],
+      "vbus": [
+        0.0,
+        4.72173
+      ],
+      "vbat": [
+        3.35591,
+        3.74948
+      ],
+      "battery_i": [
+        -0.23563,
+        1.63854
+      ],
+      "switch_i": [
+        0.34437,
+        1.63854
+      ],
+      "charge_i": [
+        0.0,
+        0.58
+      ],
+      "charger_w": [
+        0.0,
+        0.71171
+      ]
+    }
+  }
+}

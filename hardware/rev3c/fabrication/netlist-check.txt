@@ -1,0 +1,9 @@
+core3c_final 93 footprints 430 verified numbered pins
+hf3c_final 63 footprints 196 verified numbered pins
+lf3_final 45 footprints 123 verified numbered pins
+core-base SW33A 3.741 mm 6.148 mOhm (35 µm, all segments in series)
+core-base SW33B 12.843 mm 21.106 mOhm (35 µm, all segments in series)
+core-base SW5N 3.468 mm 5.699 mOhm (35 µm, all segments in series)
+core3c_final SW33A 3.741 mm 4.318 mOhm (35 µm, all segments in series)
+core3c_final SW33B 12.82 mm 18.977 mOhm (35 µm, all segments in series)
+core3c_final SW5N 3.467 mm 3.78 mOhm (35 µm, all segments in series)

@@ -1,0 +1,38 @@
+core3c_final width 0.18 Via (diameter/drill) Counter({('0.6', '0.3'): 368, ('0.65', '0.3'): 7, ('0.56', '0.3'): 3, ('0.62', '0.3'): 2})
+minimum rings 0.13000000000000003 stackup 0
+U1 ESP32-S3-WROOM-1-N8R2 
+U6 RP2040 
+U5 TPS61023 {'1': 'FB5', '2': 'EN5', '3': 'VBAT', '4': 'GND', '5': 'SW5N', '6': 'P5V'}
+R5 100k {'1': 'EN5', '2': 'GND'}
+U2 TPS63020 {'1': 'VBAT', '2': 'GND', '3': 'FB33', '4': 'P3V3', '5': 'P3V3', '6': 'SW33B', '7': 'SW33B', '8': 'SW33A', '9': 'SW33A', '10': 'VBAT', '11': 'VBAT', '12': 'EN33', '13': 'GND', '14': 'NC_PG', '15': 'GND'}
+L1 1.5uH 
+U3 TP4056 
+{'FB5': 19.51, 'ESP_EN': 7.39, 'USB_DN': 57.88, 'USB_DP': 48.33, 'ESP_IO0': 6.09, 'QSPI_SD3': 2.7, 'QSPI_SCLK': 6.54, 'QSPI_SD0': 2.35, 'QSPI_SD2': 7.62, 'QSPI_SD1': 9.32, 'QSPI_SS': 11.22, 'SW33B': 12.84, 'SW33A': 3.74}
+U1 ESP32-S3-WROOM-1-N8R2 {'3': 'ESP_EN', '13': 'USB_DN', '14': 'USB_DP', '16': 'EN5', '27': 'ESP_IO0'}
+U6 RP2040 {'7': 'OWIRE'}
+J3 TO_LF {'7': 'OWIRE'}
+U5 TPS61023 {'2': 'EN5'}
+R5 100k {'1': 'EN5'}
+R50 100R {'2': 'OWIRE'}
+J5 USB-C 16P {'A6': 'USB_DP', 'A7': 'USB_DN', 'B6': 'USB_DP', 'B7': 'USB_DN'}
+R7 10k {'2': 'ESP_IO0'}
+R6 10k {'2': 'ESP_EN'}
+C6 1uF {'1': 'ESP_EN'}
+U8 USBLC6-2SC6 {'1': 'USB_DN', '3': 'USB_DP', '4': 'USB_DP', '6': 'USB_DN'}
+hf3c_final width 0.16 Via (diameter/drill) Counter({('0.6', '0.3'): 83})
+minimum rings 0.15 stackup 0
+U1 ST25R3916 
+L1 180nH 
+U2 CC1101 {'1': 'SPI_SCK', '2': 'SPI_MISO', '3': 'RF_BAND', '4': 'P3V3', '5': 'CC_DCPL', '6': 'CC_GDO0', '7': 'CC_CS', '8': 'CC_XQ1', '9': 'P3V3', '10': 'CC_XQ2', '11': 'P3V3', '12': 'CC_RFP', '13': 'CC_RFN', '14': 'P3V3', '15': 'P3V3', '16': 'GND', '17': 'CC_RBIAS', '18': 'P3V3', '19': 'GND', '20': 'SPI_MOSI', '21': 'GND'}
+U3 74LVC1G04 
+{}
+lf3_final width 0.15 Via (diameter/drill) Counter({('0.58', '0.3'): 35, ('0.6', '0.3'): 32})
+minimum rings 0.13999999999999999 stackup 0
+U1 TC4427 
+U3 OPA4388IPWR 
+U2 TLV7011DBVR {'1': 'CMP_OUT', '2': 'GND', '3': 'CMP_IN', '4': 'CMP_REF', '5': 'P3V3'}
+R5 205k {'1': 'CMP_OUT', '2': 'CMP_IN'}
+{}
+J2 iButton {'1': 'OWIRE'}
+J3 HDR_1x8 {'7': 'OWIRE'}
+R2 4.7k {'2': 'OWIRE'}

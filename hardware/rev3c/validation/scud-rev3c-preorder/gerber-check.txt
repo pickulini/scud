@@ -1,0 +1,3 @@
+core3c_final 44.00 × 70.00 mm, 4 copper layers, 1 closed profile, PTH/NPTH coordinate records [406, 7]
+hf3c_final 40.00 × 64.00 mm, 4 copper layers, 1 closed profile, PTH/NPTH coordinate records [95, 2]
+lf3_final 17.00 × 20.00 mm, 4 copper layers, 1 closed profile, PTH/NPTH coordinate records [81, 0]

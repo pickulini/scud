@@ -1,0 +1,109 @@
+{
+  "format": "velxio-project",
+  "version": 1,
+  "name": "SCUD HF SPI \u2014 ST25R3916",
+  "boards": [
+    {
+      "id": "esp",
+      "name": "SCUD ESP32-S3",
+      "boardKind": "esp32-s3",
+      "x": 80,
+      "y": 80,
+      "activeFileGroupId": "group-esp",
+      "languageMode": "arduino",
+      "serialBaudRate": 115200
+    }
+  ],
+  "activeBoardId": "esp",
+  "components": [
+    {
+      "id": "st25",
+      "metadataId": "custom-chip",
+      "x": 450,
+      "y": 150,
+      "properties": {
+        "chipName": "ST25R3916 SPI identity model",
+        "chipJson": "{\"name\": \"ST25R3916 SPI identity model\", \"pins\": [\"SCLK\", \"MOSI\", \"MISO\", \"BSS\"]}",
+        "sourceC": "#include \"velxio-chip.h\"\n\nstatic vx_spi bus;\nstatic uint8_t exchange_buffer[2];\nstatic unsigned offset;\nstatic uint8_t command;\n\nstatic uint8_t exchange(void *context, uint8_t mosi) {\n  (void)context;\n  if (offset++ == 0) {\n    command = mosi;\n    return 0;\n  }\n  return offset == 2 && command == 0x7f ? 0x28 : 0;\n}\n\nstatic void select_changed(void *context, vx_pin pin, int high) {\n  (void)context;\n  (void)pin;\n  if (high) {\n    vx_spi_stop(bus);\n  } else {\n    offset = 0;\n    vx_spi_start(bus, exchange_buffer, sizeof(exchange_buffer));\n  }\n}\n\nvoid chip_setup(void) {\n  vx_pin select = vx_pin_register(\"BSS\", VX_INPUT_PULLUP);\n  vx_spi_config config = {\n    .sck = vx_pin_register(\"SCLK\", VX_INPUT),\n    .mosi = vx_pin_register(\"MOSI\", VX_INPUT),\n    .miso = vx_pin_register(\"MISO\", VX_INPUT),\n    .cs = select,\n    .mode = 1,\n    .on_exchange = exchange,\n  };\n  bus = vx_spi_attach(&config);\n  vx_pin_watch(select, VX_EDGE_BOTH, select_changed, 0);\n}\n"
+      }
+    }
+  ],
+  "wires": [
+    {
+      "id": "SCLK",
+      "start": {
+        "componentId": "esp",
+        "pinName": "4",
+        "x": 190,
+        "y": 160
+      },
+      "end": {
+        "componentId": "st25",
+        "pinName": "SCLK",
+        "x": 450,
+        "y": 160
+      },
+      "waypoints": [],
+      "color": "#eab308"
+    },
+    {
+      "id": "MOSI",
+      "start": {
+        "componentId": "esp",
+        "pinName": "5",
+        "x": 190,
+        "y": 160
+      },
+      "end": {
+        "componentId": "st25",
+        "pinName": "MOSI",
+        "x": 450,
+        "y": 160
+      },
+      "waypoints": [],
+      "color": "#22c55e"
+    },
+    {
+      "id": "MISO",
+      "start": {
+        "componentId": "esp",
+        "pinName": "6",
+        "x": 190,
+        "y": 160
+      },
+      "end": {
+        "componentId": "st25",
+        "pinName": "MISO",
+        "x": 450,
+        "y": 160
+      },
+      "waypoints": [],
+      "color": "#3b82f6"
+    },
+    {
+      "id": "BSS",
+      "start": {
+        "componentId": "esp",
+        "pinName": "7",
+        "x": 190,
+        "y": 160
+      },
+      "end": {
+        "componentId": "st25",
+        "pinName": "BSS",
+        "x": 450,
+        "y": 160
+      },
+      "waypoints": [],
+      "color": "#f97316"
+    }
+  ],
+  "fileGroups": {
+    "group-esp": [
+      {
+        "name": "sketch.ino",
+        "content": "#include <SPI.h>\n\nconstexpr int sckPin = 4;\nconstexpr int mosiPin = 5;\nconstexpr int misoPin = 6;\nconstexpr int nfcSelect = 7;\nconstexpr int ccSelect = 17;\nSPISettings settings(1000000, MSBFIRST, SPI_MODE1);\n\nuint8_t readIdentity() {\n  SPI.beginTransaction(settings);\n  digitalWrite(nfcSelect, LOW);\n  uint8_t frame[] = {0x7f, 0x00};\n  SPI.transfer(frame, sizeof(frame));\n  digitalWrite(nfcSelect, HIGH);\n  SPI.endTransaction();\n  return frame[1];\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(nfcSelect, OUTPUT);\n  digitalWrite(nfcSelect, HIGH);\n  pinMode(ccSelect, OUTPUT);\n  digitalWrite(ccSelect, HIGH);\n  SPI.begin(sckPin, misoPin, mosiPin, -1);\n  delay(1000);\n\n  for (int attempt = 1; attempt <= 20; ++attempt) {\n    const uint8_t identity = readIdentity();\n    if ((identity & 0xf8) != 0x28) {\n      Serial.printf(\"SCUD SPI FAIL %d/20 ID=0x%02X\\n\", attempt, identity);\n      return;\n    }\n    Serial.printf(\"PASS %d/20 ID=0x%02X\\n\", attempt, identity);\n    delay(20);\n  }\n  Serial.println(\"SCUD ST25 SPI PASS\");\n}\n\nvoid loop() {\n  delay(100);\n}\n"
+      }
+    ]
+  }
+}

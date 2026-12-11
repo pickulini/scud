@@ -1,0 +1,58 @@
+SCUD Core rev3c - Littelfuse 1206L110/16WR
+* Same charger, cell, supply impedance and SW5 load as coupled.cir.
+* Datasheet hold-current check uses ambient near the part, not die temperature.
+* In the holding region F1 is represented by resistance, with R1max
+* at 20 C as a reference and 2x R1max as a separate stress assumption.
+* The vendor does not specify R(T), so the doubled value is not a hot bound.
+* F1 current and its margin below the tabulated hold current are recorded.
+.subckt core usb bus bat charge en batt_i fuse_i margin params: load=0 r_fuse=0.21 i_hold=1.1
+Rsource usb vbus_c 0.05
+Vsense vbus_c f1 0
+Rf1 f1 bus {r_fuse}
+Bfuse_i fuse_i 0 V={i(Vsense)}
+Bmargin margin 0 V={i_hold-abs(i(Vsense))}
+Vone one 0 1
+C10 bus 0 1u
+R13 bus therm 10k
+R14 therm 0 10k
+* Typical absolute UVLO 3.7 V rising / 3.5 V falling.
+Suv one uv bus 0 uvlo off
+Ruv uv 0 1k
+.model uvlo sw(ron=0.01 roff=1e12 vt=3.6 vh=0.1)
+* Typical VCC-BAT lockout: start at 100 mV, stop at 30 mV.
+Bhead head 0 V={v(bus,bat)}
+Rfilter head head_filtered 1k
+Cfilter head_filtered 0 0.5u
+Sdelta uv en head_filtered 0 delta off
+Ren en 0 1k
+.model delta sw(ron=0.01 roff=1e12 vt=0.065 vh=0.035)
+Rsoft en soft 1k
+Csoft soft 0 1u
+* Pass stage current falls with available headroom. CV logic included.
+* This experiment stays below the CV region so termination is not exercised.
+Bcharge charge 0 V={v(soft)*max(0,min(0.58,min(200*(4.2-v(bat)),4*v(head))))}
+Bpass bus bat I={v(charge)}
+Baux bus 0 I={55u+v(en)*min(0.003,max(0,(v(bus)-1.8)/1000))}
+C11 bat 0 10u
+Iload bat 0 {load}
+Vcell_i bat bcell 0
+Bbatt_i batt_i 0 V={i(Vcell_i)}
+Rcell bcell ocv 0.12
+Ccell ocv 0 2000 ic=3.9
+.ends
+Vusb5 usb5 0 PWL(0 0 1m 5)
+Vusb475 usb475 0 PWL(0 0 1m 4.75)
+Xnominal_off usb5 nominal_off_bus nominal_off_bat nominal_off_charge nominal_off_en nominal_off_cell_i nominal_off_fuse_i nominal_off_margin core load=0 r_fuse=0.21 i_hold=1.1
+Xnominal_on usb5 nominal_on_bus nominal_on_bat nominal_on_charge nominal_on_en nominal_on_cell_i nominal_on_fuse_i nominal_on_margin core load=0.308 r_fuse=0.21 i_hold=1.1
+Xhot_off usb475 hot_off_bus hot_off_bat hot_off_charge hot_off_en hot_off_cell_i hot_off_fuse_i hot_off_margin core load=0 r_fuse=0.21 i_hold=0.65
+Xhot_on usb475 hot_on_bus hot_on_bat hot_on_charge hot_on_en hot_on_cell_i hot_on_fuse_i hot_on_margin core load=0.308 r_fuse=0.21 i_hold=0.65
+Xstress_off usb475 stress_off_bus stress_off_bat stress_off_charge stress_off_en stress_off_cell_i stress_off_fuse_i stress_off_margin core load=0 r_fuse=0.42 i_hold=0.65
+Xstress_on usb475 stress_on_bus stress_on_bat stress_on_charge stress_on_en stress_on_cell_i stress_on_fuse_i stress_on_margin core load=0.308 r_fuse=0.42 i_hold=0.65
+.tran 0.01 120 uic
+.control
+run
+set wr_vecnames
+set wr_singlescale
+wrdata results.tsv v(nominal_off_bus) v(nominal_off_bat) v(nominal_off_charge) v(nominal_off_en) v(nominal_off_cell_i) v(nominal_off_fuse_i) v(nominal_off_margin) v(nominal_on_bus) v(nominal_on_bat) v(nominal_on_charge) v(nominal_on_en) v(nominal_on_cell_i) v(nominal_on_fuse_i) v(nominal_on_margin) v(hot_off_bus) v(hot_off_bat) v(hot_off_charge) v(hot_off_en) v(hot_off_cell_i) v(hot_off_fuse_i) v(hot_off_margin) v(hot_on_bus) v(hot_on_bat) v(hot_on_charge) v(hot_on_en) v(hot_on_cell_i) v(hot_on_fuse_i) v(hot_on_margin) v(stress_off_bus) v(stress_off_bat) v(stress_off_charge) v(stress_off_en) v(stress_off_cell_i) v(stress_off_fuse_i) v(stress_off_margin) v(stress_on_bus) v(stress_on_bat) v(stress_on_charge) v(stress_on_en) v(stress_on_cell_i) v(stress_on_fuse_i) v(stress_on_margin)
+.endc
+.end

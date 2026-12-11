@@ -1,0 +1,1015 @@
+{
+  "format": "velxio-project",
+  "version": 1,
+  "name": "SCUD rev3c integration \u2014 Core / HF / LF",
+  "boards": [
+    {
+      "id": "esp",
+      "name": "SCUD ESP32-S3",
+      "boardKind": "esp32-s3",
+      "x": 80,
+      "y": 80,
+      "activeFileGroupId": "group-esp",
+      "languageMode": "arduino",
+      "serialBaudRate": 115200
+    },
+    {
+      "id": "rp",
+      "name": "SCUD RP2040",
+      "boardKind": "xiao-rp2040",
+      "x": 85,
+      "y": 510,
+      "activeFileGroupId": "group-rp",
+      "languageMode": "arduino",
+      "serialBaudRate": 115200
+    }
+  ],
+  "activeBoardId": "esp",
+  "components": [
+    {
+      "id": "lcd",
+      "metadataId": "pro-st7789",
+      "x": 390,
+      "y": 60,
+      "properties": {}
+    },
+    {
+      "id": "sd",
+      "metadataId": "microsd-card",
+      "x": 390,
+      "y": 380,
+      "properties": {}
+    },
+    {
+      "id": "st25",
+      "metadataId": "custom-chip",
+      "x": 690,
+      "y": 60,
+      "properties": {
+        "chipName": "ST25R3916 rev3c: BSS disconnected",
+        "chipJson": "{\"name\": \"ST25R3916 rev3c: BSS disconnected\", \"pins\": [\"SCLK\", \"MOSI\", \"MISO\", \"BSS\", \"IRQ\", \"CSI\", \"I2C_EN\"]}",
+        "sourceC": "#include \"velxio-chip.h\"\n\nstatic vx_spi bus;\nstatic vx_pin event_pin;\nstatic uint8_t exchange_buffer[2];\nstatic unsigned offset;\nstatic uint8_t command;\n\nstatic uint8_t exchange(void *context, uint8_t mosi) {\n  (void)context;\n  if (offset++ == 0) {\n    command = mosi;\n    return 0;\n  }\n  return offset == 2 && command == 0x7f ? 0x28 : 0;\n}\n\nstatic void select_changed(void *context, vx_pin pin, int high) {\n  (void)context;\n  (void)pin;\n  if (high) {\n    vx_spi_stop(bus);\n    // Test harness: inject an event after the selected ID read completes.\n    if (offset == 2 && command == 0x7f) vx_pin_write(event_pin, 1);\n  } else {\n    vx_pin_write(event_pin, 0);\n    offset = 0;\n    vx_spi_start(bus, exchange_buffer, sizeof(exchange_buffer));\n  }\n}\n\nvoid chip_setup(void) {\n  vx_pin_register(\"CSI\", VX_INPUT);\n  vx_pin_register(\"I2C_EN\", VX_INPUT);\n  event_pin = vx_pin_register(\"IRQ\", VX_OUTPUT_LOW);\n  vx_pin select = vx_pin_register(\"BSS\", VX_INPUT_PULLUP);\n  vx_spi_config config = {\n    .sck = vx_pin_register(\"SCLK\", VX_INPUT),\n    .mosi = vx_pin_register(\"MOSI\", VX_INPUT),\n    .miso = vx_pin_register(\"MISO\", VX_INPUT),\n    .cs = select,\n    .mode = 1,\n    .on_exchange = exchange,\n  };\n  bus = vx_spi_attach(&config);\n  vx_pin_watch(select, VX_EDGE_BOTH, select_changed, 0);\n}\n"
+      }
+    },
+    {
+      "id": "cc1101",
+      "metadataId": "custom-chip",
+      "x": 690,
+      "y": 245,
+      "properties": {
+        "chipName": "CC1101 status registers",
+        "chipJson": "{\"name\": \"CC1101 status registers\", \"pins\": [\"SCLK\", \"MOSI\", \"MISO\", \"CSN\", \"GDO0\"]}",
+        "sourceC": "#include \"velxio-chip.h\"\n\nstatic vx_spi bus;\nstatic vx_pin event_pin;\nstatic uint8_t exchange_buffer[2];\nstatic unsigned offset;\nstatic uint8_t command;\n\nstatic uint8_t exchange(void *context, uint8_t mosi) {\n  (void)context;\n  if (offset++ == 0) {\n    command = mosi;\n    return 0;\n  }\n  if (offset != 2) return 0;\n  switch (command) {\n    case 0xF0: return 0x00;  // PARTNUM\n    case 0xF1: return 0x14;  // VERSION, simulated revision\n    default: return 0;\n  }\n}\n\nstatic void select_changed(void *context, vx_pin pin, int high) {\n  (void)context;\n  (void)pin;\n  if (high) {\n    vx_spi_stop(bus);\n    // Test harness: inject an event after the selected ID read completes.\n    if (offset == 2 && command == 0xF1) vx_pin_write(event_pin, 1);\n  } else {\n    vx_pin_write(event_pin, 0);\n    offset = 0;\n    vx_spi_start(bus, exchange_buffer, sizeof(exchange_buffer));\n  }\n}\n\nvoid chip_setup(void) {\n  event_pin = vx_pin_register(\"GDO0\", VX_OUTPUT_LOW);\n  vx_pin select = vx_pin_register(\"CSN\", VX_INPUT_PULLUP);\n  vx_spi_config config = {\n    .sck = vx_pin_register(\"SCLK\", VX_INPUT),\n    .mosi = vx_pin_register(\"MOSI\", VX_INPUT),\n    .miso = vx_pin_register(\"MISO\", VX_INPUT),\n    .cs = select,\n    .mode = 0,\n    .on_exchange = exchange,\n  };\n  bus = vx_spi_attach(&config);\n  vx_pin_watch(select, VX_EDGE_BOTH, select_changed, 0);\n}\n"
+      }
+    },
+    {
+      "id": "lf",
+      "metadataId": "custom-chip",
+      "x": 390,
+      "y": 550,
+      "properties": {
+        "chipName": "LF rev3c harness (TC4427 at 3.3 V)",
+        "chipJson": "{\"name\": \"LF rev3c harness (TC4427 at 3.3 V)\", \"pins\": [\"P3V3\", \"GND\", \"LF_CARRIER\", \"LF_LOADMOD\", \"LF_COMPIN\", \"LF_SENSE\"]}",
+        "sourceC": "#include \"velxio-chip.h\"\nvoid chip_setup(void) {\n  vx_pin_register(\"P3V3\", VX_INPUT);\n  vx_pin_register(\"GND\", VX_INPUT);\n  vx_pin_register(\"LF_CARRIER\", VX_INPUT);\n  vx_pin_register(\"LF_LOADMOD\", VX_INPUT);\n  vx_pin_register(\"LF_COMPIN\", VX_INPUT);\n  vx_pin_register(\"LF_SENSE\", VX_INPUT);\n}\n"
+      }
+    },
+    {
+      "id": "btn1",
+      "metadataId": "pushbutton",
+      "x": 115,
+      "y": 390,
+      "properties": {
+        "color": "yellow"
+      }
+    },
+    {
+      "id": "pull1",
+      "metadataId": "resistor",
+      "x": 115,
+      "y": 315,
+      "properties": {
+        "value": "10k"
+      }
+    },
+    {
+      "id": "btn2",
+      "metadataId": "pushbutton",
+      "x": 215,
+      "y": 390,
+      "properties": {
+        "color": "yellow"
+      }
+    },
+    {
+      "id": "pull2",
+      "metadataId": "resistor",
+      "x": 215,
+      "y": 315,
+      "properties": {
+        "value": "10k"
+      }
+    },
+    {
+      "id": "btn3",
+      "metadataId": "pushbutton",
+      "x": 315,
+      "y": 390,
+      "properties": {
+        "color": "yellow"
+      }
+    },
+    {
+      "id": "pull3",
+      "metadataId": "resistor",
+      "x": 315,
+      "y": 315,
+      "properties": {
+        "value": "10k"
+      }
+    },
+    {
+      "id": "btn4",
+      "metadataId": "pushbutton",
+      "x": 415,
+      "y": 390,
+      "properties": {
+        "color": "yellow"
+      }
+    },
+    {
+      "id": "pull4",
+      "metadataId": "resistor",
+      "x": 415,
+      "y": 315,
+      "properties": {
+        "value": "10k"
+      }
+    }
+  ],
+  "wires": [
+    {
+      "id": "lcd-SCL",
+      "start": {
+        "componentId": "esp",
+        "pinName": "1",
+        "x": 190,
+        "y": 160
+      },
+      "end": {
+        "componentId": "lcd",
+        "pinName": "SCL",
+        "x": 390,
+        "y": 60
+      },
+      "waypoints": [],
+      "color": "#eab308"
+    },
+    {
+      "id": "lcd-SDA",
+      "start": {
+        "componentId": "esp",
+        "pinName": "42",
+        "x": 190,
+        "y": 160
+      },
+      "end": {
+        "componentId": "lcd",
+        "pinName": "SDA",
+        "x": 390,
+        "y": 60
+      },
+      "waypoints": [],
+      "color": "#22c55e"
+    },
+    {
+      "id": "lcd-CS",
+      "start": {
+        "componentId": "esp",
+        "pinName": "3",
+        "x": 190,
+        "y": 160
+      },
+      "end": {
+        "componentId": "lcd",
+        "pinName": "CS",
+        "x": 390,
+        "y": 60
+      },
+      "waypoints": [],
+      "color": "#a855f7"
+    },
+    {
+      "id": "lcd-DC",
+      "start": {
+        "componentId": "esp",
+        "pinName": "45",
+        "x": 190,
+        "y": 160
+      },
+      "end": {
+        "componentId": "lcd",
+        "pinName": "DC",
+        "x": 390,
+        "y": 60
+      },
+      "waypoints": [],
+      "color": "#a855f7"
+    },
+    {
+      "id": "lcd-RES",
+      "start": {
+        "componentId": "esp",
+        "pinName": "9",
+        "x": 190,
+        "y": 160
+      },
+      "end": {
+        "componentId": "lcd",
+        "pinName": "RES",
+        "x": 390,
+        "y": 60
+      },
+      "waypoints": [],
+      "color": "#a855f7"
+    },
+    {
+      "id": "lcd-BLK",
+      "start": {
+        "componentId": "esp",
+        "pinName": "10",
+        "x": 190,
+        "y": 160
+      },
+      "end": {
+        "componentId": "lcd",
+        "pinName": "BLK",
+        "x": 390,
+        "y": 60
+      },
+      "waypoints": [],
+      "color": "#a855f7"
+    },
+    {
+      "id": "lcd-VCC",
+      "start": {
+        "componentId": "esp",
+        "pinName": "3V3",
+        "x": 190,
+        "y": 160
+      },
+      "end": {
+        "componentId": "lcd",
+        "pinName": "VCC",
+        "x": 390,
+        "y": 60
+      },
+      "waypoints": [],
+      "color": "#ef4444"
+    },
+    {
+      "id": "lcd-GND",
+      "start": {
+        "componentId": "esp",
+        "pinName": "GND.1",
+        "x": 190,
+        "y": 160
+      },
+      "end": {
+        "componentId": "lcd",
+        "pinName": "GND",
+        "x": 390,
+        "y": 60
+      },
+      "waypoints": [],
+      "color": "#374151"
+    },
+    {
+      "id": "sd-SCK",
+      "start": {
+        "componentId": "esp",
+        "pinName": "1",
+        "x": 190,
+        "y": 160
+      },
+      "end": {
+        "componentId": "sd",
+        "pinName": "SCK",
+        "x": 390,
+        "y": 380
+      },
+      "waypoints": [],
+      "color": "#eab308"
+    },
+    {
+      "id": "sd-DI",
+      "start": {
+        "componentId": "esp",
+        "pinName": "42",
+        "x": 190,
+        "y": 160
+      },
+      "end": {
+        "componentId": "sd",
+        "pinName": "DI",
+        "x": 390,
+        "y": 380
+      },
+      "waypoints": [],
+      "color": "#22c55e"
+    },
+    {
+      "id": "sd-DO",
+      "start": {
+        "componentId": "esp",
+        "pinName": "41",
+        "x": 190,
+        "y": 160
+      },
+      "end": {
+        "componentId": "sd",
+        "pinName": "DO",
+        "x": 390,
+        "y": 380
+      },
+      "waypoints": [],
+      "color": "#3b82f6"
+    },
+    {
+      "id": "sd-CS",
+      "start": {
+        "componentId": "esp",
+        "pinName": "40",
+        "x": 190,
+        "y": 160
+      },
+      "end": {
+        "componentId": "sd",
+        "pinName": "CS",
+        "x": 390,
+        "y": 380
+      },
+      "waypoints": [],
+      "color": "#a855f7"
+    },
+    {
+      "id": "sd-VCC",
+      "start": {
+        "componentId": "esp",
+        "pinName": "3V3",
+        "x": 190,
+        "y": 160
+      },
+      "end": {
+        "componentId": "sd",
+        "pinName": "VCC",
+        "x": 390,
+        "y": 380
+      },
+      "waypoints": [],
+      "color": "#ef4444"
+    },
+    {
+      "id": "sd-GND",
+      "start": {
+        "componentId": "esp",
+        "pinName": "GND.1",
+        "x": 190,
+        "y": 160
+      },
+      "end": {
+        "componentId": "sd",
+        "pinName": "GND",
+        "x": 390,
+        "y": 380
+      },
+      "waypoints": [],
+      "color": "#374151"
+    },
+    {
+      "id": "UART_E2R",
+      "start": {
+        "componentId": "esp",
+        "pinName": "38",
+        "x": 200,
+        "y": 180
+      },
+      "end": {
+        "componentId": "rp",
+        "pinName": "D3",
+        "x": 460,
+        "y": 180
+      },
+      "waypoints": [],
+      "color": "#22c55e"
+    },
+    {
+      "id": "UART_R2E",
+      "start": {
+        "componentId": "esp",
+        "pinName": "39",
+        "x": 200,
+        "y": 180
+      },
+      "end": {
+        "componentId": "rp",
+        "pinName": "D2",
+        "x": 460,
+        "y": 180
+      },
+      "waypoints": [],
+      "color": "#f97316"
+    },
+    {
+      "id": "GND",
+      "start": {
+        "componentId": "esp",
+        "pinName": "GND.1",
+        "x": 200,
+        "y": 180
+      },
+      "end": {
+        "componentId": "rp",
+        "pinName": "GND",
+        "x": 460,
+        "y": 180
+      },
+      "waypoints": [],
+      "color": "#333333"
+    },
+    {
+      "id": "SCLK",
+      "start": {
+        "componentId": "esp",
+        "pinName": "4",
+        "x": 80,
+        "y": 80
+      },
+      "end": {
+        "componentId": "st25",
+        "pinName": "SCLK",
+        "x": 690,
+        "y": 60
+      },
+      "waypoints": [],
+      "color": "#eab308"
+    },
+    {
+      "id": "MOSI",
+      "start": {
+        "componentId": "esp",
+        "pinName": "5",
+        "x": 80,
+        "y": 80
+      },
+      "end": {
+        "componentId": "st25",
+        "pinName": "MOSI",
+        "x": 690,
+        "y": 60
+      },
+      "waypoints": [],
+      "color": "#22c55e"
+    },
+    {
+      "id": "MISO",
+      "start": {
+        "componentId": "esp",
+        "pinName": "6",
+        "x": 80,
+        "y": 80
+      },
+      "end": {
+        "componentId": "st25",
+        "pinName": "MISO",
+        "x": 690,
+        "y": 60
+      },
+      "waypoints": [],
+      "color": "#3b82f6"
+    },
+    {
+      "id": "cc-SCLK",
+      "start": {
+        "componentId": "esp",
+        "pinName": "4",
+        "x": 80,
+        "y": 80
+      },
+      "end": {
+        "componentId": "cc1101",
+        "pinName": "SCLK",
+        "x": 690,
+        "y": 245
+      },
+      "waypoints": [],
+      "color": "#eab308"
+    },
+    {
+      "id": "cc-MOSI",
+      "start": {
+        "componentId": "esp",
+        "pinName": "5",
+        "x": 80,
+        "y": 80
+      },
+      "end": {
+        "componentId": "cc1101",
+        "pinName": "MOSI",
+        "x": 690,
+        "y": 245
+      },
+      "waypoints": [],
+      "color": "#22c55e"
+    },
+    {
+      "id": "cc-MISO",
+      "start": {
+        "componentId": "esp",
+        "pinName": "6",
+        "x": 80,
+        "y": 80
+      },
+      "end": {
+        "componentId": "cc1101",
+        "pinName": "MISO",
+        "x": 690,
+        "y": 245
+      },
+      "waypoints": [],
+      "color": "#3b82f6"
+    },
+    {
+      "id": "cc-BSS",
+      "start": {
+        "componentId": "esp",
+        "pinName": "17",
+        "x": 80,
+        "y": 80
+      },
+      "end": {
+        "componentId": "cc1101",
+        "pinName": "CSN",
+        "x": 690,
+        "y": 245
+      },
+      "waypoints": [],
+      "color": "#f97316"
+    },
+    {
+      "id": "IRQ",
+      "start": {
+        "componentId": "esp",
+        "pinName": "15",
+        "x": 80,
+        "y": 80
+      },
+      "end": {
+        "componentId": "st25",
+        "pinName": "IRQ",
+        "x": 690,
+        "y": 60
+      },
+      "waypoints": [],
+      "color": "#a855f7"
+    },
+    {
+      "id": "GDO0",
+      "start": {
+        "componentId": "esp",
+        "pinName": "18",
+        "x": 80,
+        "y": 80
+      },
+      "end": {
+        "componentId": "cc1101",
+        "pinName": "GDO0",
+        "x": 690,
+        "y": 245
+      },
+      "waypoints": [],
+      "color": "#a855f7"
+    },
+    {
+      "id": "RF_CS-to-CSI",
+      "start": {
+        "componentId": "esp",
+        "pinName": "7",
+        "x": 80,
+        "y": 80
+      },
+      "end": {
+        "componentId": "st25",
+        "pinName": "CSI",
+        "x": 690,
+        "y": 60
+      },
+      "waypoints": [],
+      "color": "#8b5cf6"
+    },
+    {
+      "id": "RF_EN",
+      "start": {
+        "componentId": "esp",
+        "pinName": "16",
+        "x": 80,
+        "y": 80
+      },
+      "end": {
+        "componentId": "st25",
+        "pinName": "I2C_EN",
+        "x": 690,
+        "y": 60
+      },
+      "waypoints": [],
+      "color": "#8b5cf6"
+    },
+    {
+      "id": "P3V3",
+      "start": {
+        "componentId": "esp",
+        "pinName": "3V3",
+        "x": 80,
+        "y": 80
+      },
+      "end": {
+        "componentId": "lf",
+        "pinName": "P3V3",
+        "x": 390,
+        "y": 550
+      },
+      "waypoints": [],
+      "color": "#8b5cf6"
+    },
+    {
+      "id": "GND",
+      "start": {
+        "componentId": "esp",
+        "pinName": "GND.1",
+        "x": 80,
+        "y": 80
+      },
+      "end": {
+        "componentId": "lf",
+        "pinName": "GND",
+        "x": 390,
+        "y": 550
+      },
+      "waypoints": [],
+      "color": "#8b5cf6"
+    },
+    {
+      "id": "LF_CARRIER",
+      "start": {
+        "componentId": "rp",
+        "pinName": "D8",
+        "x": 85,
+        "y": 510
+      },
+      "end": {
+        "componentId": "lf",
+        "pinName": "LF_CARRIER",
+        "x": 390,
+        "y": 550
+      },
+      "waypoints": [],
+      "color": "#8b5cf6"
+    },
+    {
+      "id": "LF_LOADMOD",
+      "start": {
+        "componentId": "rp",
+        "pinName": "D10",
+        "x": 85,
+        "y": 510
+      },
+      "end": {
+        "componentId": "lf",
+        "pinName": "LF_LOADMOD",
+        "x": 390,
+        "y": 550
+      },
+      "waypoints": [],
+      "color": "#8b5cf6"
+    },
+    {
+      "id": "LF_COMPIN",
+      "start": {
+        "componentId": "rp",
+        "pinName": "D9",
+        "x": 85,
+        "y": 510
+      },
+      "end": {
+        "componentId": "lf",
+        "pinName": "LF_COMPIN",
+        "x": 390,
+        "y": 550
+      },
+      "waypoints": [],
+      "color": "#8b5cf6"
+    },
+    {
+      "id": "LF_SENSE",
+      "start": {
+        "componentId": "rp",
+        "pinName": "D0",
+        "x": 85,
+        "y": 510
+      },
+      "end": {
+        "componentId": "lf",
+        "pinName": "LF_SENSE",
+        "x": 390,
+        "y": 550
+      },
+      "waypoints": [],
+      "color": "#8b5cf6"
+    },
+    {
+      "id": "btn1-signal",
+      "start": {
+        "componentId": "esp",
+        "pinName": "11",
+        "x": 80,
+        "y": 80
+      },
+      "end": {
+        "componentId": "btn1",
+        "pinName": "1.l",
+        "x": 115,
+        "y": 390
+      },
+      "waypoints": [],
+      "color": "#8b5cf6"
+    },
+    {
+      "id": "btn1-ground",
+      "start": {
+        "componentId": "esp",
+        "pinName": "GND.1",
+        "x": 80,
+        "y": 80
+      },
+      "end": {
+        "componentId": "btn1",
+        "pinName": "2.l",
+        "x": 115,
+        "y": 390
+      },
+      "waypoints": [],
+      "color": "#374151"
+    },
+    {
+      "id": "btn1-pull",
+      "start": {
+        "componentId": "btn1",
+        "pinName": "1.l",
+        "x": 115,
+        "y": 390
+      },
+      "end": {
+        "componentId": "pull1",
+        "pinName": "1",
+        "x": 115,
+        "y": 315
+      },
+      "waypoints": [],
+      "color": "#8b5cf6"
+    },
+    {
+      "id": "btn1-power",
+      "start": {
+        "componentId": "pull1",
+        "pinName": "2",
+        "x": 115,
+        "y": 315
+      },
+      "end": {
+        "componentId": "esp",
+        "pinName": "3V3",
+        "x": 80,
+        "y": 80
+      },
+      "waypoints": [],
+      "color": "#ef4444"
+    },
+    {
+      "id": "btn2-signal",
+      "start": {
+        "componentId": "esp",
+        "pinName": "12",
+        "x": 80,
+        "y": 80
+      },
+      "end": {
+        "componentId": "btn2",
+        "pinName": "1.l",
+        "x": 215,
+        "y": 390
+      },
+      "waypoints": [],
+      "color": "#8b5cf6"
+    },
+    {
+      "id": "btn2-ground",
+      "start": {
+        "componentId": "esp",
+        "pinName": "GND.1",
+        "x": 80,
+        "y": 80
+      },
+      "end": {
+        "componentId": "btn2",
+        "pinName": "2.l",
+        "x": 215,
+        "y": 390
+      },
+      "waypoints": [],
+      "color": "#374151"
+    },
+    {
+      "id": "btn2-pull",
+      "start": {
+        "componentId": "btn2",
+        "pinName": "1.l",
+        "x": 215,
+        "y": 390
+      },
+      "end": {
+        "componentId": "pull2",
+        "pinName": "1",
+        "x": 215,
+        "y": 315
+      },
+      "waypoints": [],
+      "color": "#8b5cf6"
+    },
+    {
+      "id": "btn2-power",
+      "start": {
+        "componentId": "pull2",
+        "pinName": "2",
+        "x": 215,
+        "y": 315
+      },
+      "end": {
+        "componentId": "esp",
+        "pinName": "3V3",
+        "x": 80,
+        "y": 80
+      },
+      "waypoints": [],
+      "color": "#ef4444"
+    },
+    {
+      "id": "btn3-signal",
+      "start": {
+        "componentId": "esp",
+        "pinName": "13",
+        "x": 80,
+        "y": 80
+      },
+      "end": {
+        "componentId": "btn3",
+        "pinName": "1.l",
+        "x": 315,
+        "y": 390
+      },
+      "waypoints": [],
+      "color": "#8b5cf6"
+    },
+    {
+      "id": "btn3-ground",
+      "start": {
+        "componentId": "esp",
+        "pinName": "GND.1",
+        "x": 80,
+        "y": 80
+      },
+      "end": {
+        "componentId": "btn3",
+        "pinName": "2.l",
+        "x": 315,
+        "y": 390
+      },
+      "waypoints": [],
+      "color": "#374151"
+    },
+    {
+      "id": "btn3-pull",
+      "start": {
+        "componentId": "btn3",
+        "pinName": "1.l",
+        "x": 315,
+        "y": 390
+      },
+      "end": {
+        "componentId": "pull3",
+        "pinName": "1",
+        "x": 315,
+        "y": 315
+      },
+      "waypoints": [],
+      "color": "#8b5cf6"
+    },
+    {
+      "id": "btn3-power",
+      "start": {
+        "componentId": "pull3",
+        "pinName": "2",
+        "x": 315,
+        "y": 315
+      },
+      "end": {
+        "componentId": "esp",
+        "pinName": "3V3",
+        "x": 80,
+        "y": 80
+      },
+      "waypoints": [],
+      "color": "#ef4444"
+    },
+    {
+      "id": "btn4-signal",
+      "start": {
+        "componentId": "esp",
+        "pinName": "14",
+        "x": 80,
+        "y": 80
+      },
+      "end": {
+        "componentId": "btn4",
+        "pinName": "1.l",
+        "x": 415,
+        "y": 390
+      },
+      "waypoints": [],
+      "color": "#8b5cf6"
+    },
+    {
+      "id": "btn4-ground",
+      "start": {
+        "componentId": "esp",
+        "pinName": "GND.1",
+        "x": 80,
+        "y": 80
+      },
+      "end": {
+        "componentId": "btn4",
+        "pinName": "2.l",
+        "x": 415,
+        "y": 390
+      },
+      "waypoints": [],
+      "color": "#374151"
+    },
+    {
+      "id": "btn4-pull",
+      "start": {
+        "componentId": "btn4",
+        "pinName": "1.l",
+        "x": 415,
+        "y": 390
+      },
+      "end": {
+        "componentId": "pull4",
+        "pinName": "1",
+        "x": 415,
+        "y": 315
+      },
+      "waypoints": [],
+      "color": "#8b5cf6"
+    },
+    {
+      "id": "btn4-power",
+      "start": {
+        "componentId": "pull4",
+        "pinName": "2",
+        "x": 415,
+        "y": 315
+      },
+      "end": {
+        "componentId": "esp",
+        "pinName": "3V3",
+        "x": 80,
+        "y": 80
+      },
+      "waypoints": [],
+      "color": "#ef4444"
+    }
+  ],
+  "fileGroups": {
+    "group-esp": [
+      {
+        "name": "sketch.ino",
+        "content": "#include <SPI.h>\n#include <SD.h>\n\nconstexpr int lcdCs = 3;\nconstexpr int lcdDc = 45;\nconstexpr int lcdReset = 9;\nconstexpr int lcdBacklight = 10;\nconstexpr int sdCs = 40;\nconstexpr int sck = 1;\nconstexpr int mosi = 42;\nconstexpr int miso = 41;\nSPISettings lcdSpi(4000000, MSBFIRST, SPI_MODE0);\n\nvoid lcdWrite(uint8_t command, const uint8_t *data = nullptr, size_t count = 0) {\n  SPI.beginTransaction(lcdSpi);\n  digitalWrite(lcdCs, LOW);\n  digitalWrite(lcdDc, LOW);\n  SPI.transfer(command);\n  digitalWrite(lcdDc, HIGH);\n  for (size_t i = 0; i < count; ++i) SPI.transfer(data[i]);\n  digitalWrite(lcdCs, HIGH);\n  SPI.endTransaction();\n}\n\nvoid box(int x, int y, int width, int height, uint16_t color) {\n  const int right = x + width - 1;\n  const int bottom = y + height - 1;\n  const uint8_t columns[] = {0, uint8_t(x), 0, uint8_t(right)};\n  const uint8_t rows[] = {uint8_t(y >> 8), uint8_t(y), uint8_t(bottom >> 8), uint8_t(bottom)};\n  lcdWrite(0x2A, columns, sizeof(columns));\n  lcdWrite(0x2B, rows, sizeof(rows));\n  SPI.beginTransaction(lcdSpi);\n  digitalWrite(lcdCs, LOW);\n  digitalWrite(lcdDc, LOW);\n  SPI.transfer(0x2C);\n  digitalWrite(lcdDc, HIGH);\n  uint8_t pixels[240];\n  for (int column = 0; column < width; ++column) {\n    pixels[2 * column] = color >> 8;\n    pixels[2 * column + 1] = color & 0xFF;\n  }\n  for (int row = 0; row < height; ++row) SPI.writeBytes(pixels, 2 * width);\n  digitalWrite(lcdCs, HIGH);\n  SPI.endTransaction();\n}\n\nvoid drawPattern() {\n  const uint8_t rgb565 = 0x55;\n  const uint8_t orientation = 0x00;\n  lcdWrite(0x11); // Sleep out\n  delay(120);\n  lcdWrite(0x3A, &rgb565, 1);\n  lcdWrite(0x36, &orientation, 1);\n  lcdWrite(0x21); // Inversion required by the simulated IPS module\n  lcdWrite(0x29); // Display on\n  box(24, 50, 96, 80, 0xF800);\n  box(120, 50, 96, 80, 0x07E0);\n  box(24, 130, 96, 80, 0x001F);\n  box(120, 130, 96, 80, 0xFFE0);\n  Serial.println(\"SCUD LCD PATTERN SENT\");\n}\n\nbool verifySd() {\n  constexpr char path[] = \"/scud-test.txt\";\n  constexpr char expected[] = \"SCUD rev3c: full integration test\\n\";\n  if (!SD.begin(sdCs, SPI, 4000000)) {\n    Serial.println(\"SCUD SD FAIL mount\");\n    return false;\n  }\n  if (SD.exists(path)) SD.remove(path);\n  File file = SD.open(path, FILE_WRITE);\n  if (!file) {\n    Serial.println(\"SCUD SD FAIL open for write\");\n    return false;\n  }\n  size_t written = file.write(reinterpret_cast<const uint8_t *>(expected), sizeof(expected) - 1);\n  file.close();\n  file = SD.open(path, FILE_READ);\n  char received[sizeof(expected)] = {};\n  if (!file || written != sizeof(expected) - 1 || file.size() != written ||\n      file.read(reinterpret_cast<uint8_t *>(received), written) != written ||\n      memcmp(expected, received, written) != 0) {\n    Serial.println(\"SCUD SD FAIL compare\");\n    return false;\n  }\n  file.close();\n  Serial.printf(\"SCUD SD PASS %s %u bytes: %s\", path, (unsigned)written, received);\n  return true;\n}\n\nHardwareSerial rpLink(1);\nconstexpr int stCs = 7;    // rev3c: RF_CS reaches CSI, not BSS.\nconstexpr int ccCs = 17;\nconstexpr int stMode = 16; // original RF_EN to I2C_EN.\nvolatile uint32_t ccEvents = 0;\nvolatile uint32_t stEvents = 0;\nconstexpr uint8_t buttons[] = {11, 12, 13, 14};\nbool previousButton[4] = {true, true, true, true};\n\nvoid ARDUINO_ISR_ATTR ccIsr() { ++ccEvents; }\nvoid ARDUINO_ISR_ATTR stIsr() { ++stEvents; }\n\nuint8_t readHf(int cs, uint8_t mode, uint8_t header) {\n  SPI.beginTransaction(SPISettings(1000000, MSBFIRST, mode));\n  digitalWrite(cs, LOW);\n  uint8_t wire[] = {header, 0};\n  SPI.transfer(wire, sizeof(wire));\n  digitalWrite(cs, HIGH);\n  SPI.endTransaction();\n  return wire[1];\n}\n\nbool testUart() {\n  for (int i = 0; i < 20; ++i) {\n    const uint8_t n = 0x40 + i;\n    rpLink.write(n);\n    const uint32_t started = millis();\n    while (!rpLink.available() && millis() - started < 350) delay(1);\n    const int reply = rpLink.read();\n    if (reply != (n ^ 0xA5)) {\n      Serial.printf(\"SCUD UART FAIL trial=%d reply=%d\\n\", i+1, reply);\n      return false;\n    }\n  }\n  Serial.println(\"SCUD UART PASS 20/20 GPIO38->29 GPIO28->39\");\n  return true;\n}\n\nbool testHf() {\n  // QEMU ESP32-S3 exposes one of the two general-purpose SPI controllers.\n  // Remap that controller between the two physical SCUD buses.\n  SPI.begin(4, 6, 5, -1);\n  delay(40);\n  const uint32_t ccBefore = ccEvents;\n  const uint32_t stBefore = stEvents;\n  const uint8_t version = readHf(ccCs, SPI_MODE0, 0xF1);\n  const uint8_t part = readHf(ccCs, SPI_MODE0, 0xF0);\n  const uint8_t stId = readHf(stCs, SPI_MODE1, 0x7F);\n  delay(40);\n  const bool radioOK = version == 0x14 && part == 0 && ccEvents - ccBefore == 1;\n  const bool stBlocked = (stId & 0xF8) != 0x28 && stEvents == stBefore;\n  Serial.printf(\"SCUD HF CC1101 %s PARTNUM=0x%02X VERSION=0x%02X GDO0=%lu\\n\",\n                radioOK ? \"PASS\" : \"FAIL\", part, version, (unsigned long)(ccEvents - ccBefore));\n  Serial.printf(\"SCUD HF ST25R3916 %s ID=0x%02X IRQ=%lu\\n\",\n                stBlocked ? \"BLOCKED REV3C\" : \"UNEXPECTED\",\n                stId, (unsigned long)(stEvents - stBefore));\n  SPI.end();\n  return radioOK && stBlocked;\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  rpLink.begin(115200, SERIAL_8N1, 39, 38);\n  pinMode(ccCs, OUTPUT);\n  pinMode(stCs, OUTPUT);\n  pinMode(stMode, OUTPUT);\n  digitalWrite(ccCs, HIGH);\n  digitalWrite(stCs, HIGH);\n  digitalWrite(stMode, LOW);\n  pinMode(18, INPUT_PULLDOWN);\n  pinMode(15, INPUT_PULLDOWN);\n  attachInterrupt(digitalPinToInterrupt(18), ccIsr, RISING);\n  attachInterrupt(digitalPinToInterrupt(15), stIsr, RISING);\n  for (uint8_t button : buttons) pinMode(button, INPUT);\n\n  pinMode(lcdCs, OUTPUT);\n  pinMode(sdCs, OUTPUT);\n  pinMode(lcdDc, OUTPUT);\n  pinMode(lcdReset, OUTPUT);\n  pinMode(lcdBacklight, OUTPUT);\n  digitalWrite(lcdCs, HIGH);\n  digitalWrite(sdCs, HIGH);\n  digitalWrite(lcdBacklight, HIGH);\n  delay(1500);\n\n  const bool uart = testUart();\n  const bool hf = testHf();\n\n  digitalWrite(lcdReset, LOW);\n  delay(20);\n  digitalWrite(lcdReset, HIGH);\n  delay(120);\n  SPI.begin(sck, miso, mosi, -1);\n  delay(40);\n  drawPattern();\n  const bool sd = verifySd();\n  if (sd) {\n    box(105, 115, 30, 30, 0xFFFF);\n    Serial.println(\"SCUD LCD POST-SD MARKER SENT\");\n  }\n  Serial.printf(\"SCUD INTEGRATION UART=%s HF=%s SD=%s\\n\",\n                uart ? \"PASS\" : \"FAIL\", hf ? \"EXPECTED\" : \"FAIL\", sd ? \"PASS\" : \"FAIL\");\n}\n\nvoid loop() {\n  for (unsigned i=0; i<4; ++i) {\n    const bool high = digitalRead(buttons[i]);\n    if (high != previousButton[i]) {\n      previousButton[i] = high;\n      if (!high) Serial.printf(\"SCUD BUTTON %u GPIO%u PRESS\\n\", i+1, buttons[i]);\n    }\n  }\n  delay(10);\n}\n"
+      }
+    ],
+    "group-rp": [
+      {
+        "name": "sketch.ino",
+        "content": "#ifdef Serial\n#undef Serial\n#endif\n#include <Arduino.h>\n#include \"hardware/clocks.h\"\n#include \"hardware/pwm.h\"\n#include \"hardware/gpio.h\"\n\nconstexpr uint8_t carrier = 2;\nconstexpr uint8_t loadmod = 3;\nconstexpr uint8_t compin = 4;\nconstexpr uint8_t sense = 26;\n\nvoid setup() {\n  Serial1.setTX(28);\n  Serial1.setRX(29);\n  Serial1.begin(115200);\n  pinMode(loadmod, OUTPUT);\n  digitalWrite(loadmod, LOW);\n  pinMode(compin, INPUT);\n  pinMode(sense, INPUT);\n\n  // The RP2040 owns the carrier generation in rev3c.\n  const unsigned slice = pwm_gpio_to_slice_num(carrier);\n  const uint32_t cycles = clock_get_hz(clk_sys) / 125000;\n  gpio_set_function(carrier, GPIO_FUNC_PWM);\n  pwm_set_wrap(slice, cycles - 1);\n  pwm_set_gpio_level(carrier, cycles / 2);\n  pwm_set_enabled(slice, true);\n}\n\nvoid loop() {\n  while (Serial1.available()) {\n    const int request = Serial1.read();\n    if (request >= 0x40 && request < 0x54) {\n      Serial1.write(static_cast<uint8_t>(request ^ 0xA5));\n    }\n  }\n  delay(1);\n}\n"
+      }
+    ]
+  }
+}

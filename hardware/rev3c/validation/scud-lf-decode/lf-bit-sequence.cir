@@ -1,0 +1,90 @@
+SCUD LF 300 uH / 3 ohm, OPA4388 difference amplifier and TLV7011
+.param DRIVE=5 LCOIL=300u CTANK=5.4n RCOIL=3 RDRIVER=7 CINPUT=5p RTEST=4.7k RDIS=47k CDET=1n
+* Carrier from RP2040; output stage approximated by a 0..DRIVE source.
+VDRV drv 0 PULSE(0 {DRIVE} 50u 20n 20n 3.98u 8u)
+RDRV drv drv_out {RDRIVER}
+R1 drv_out tank 22
+C7 tank 0 {CTANK}
+LANT tank winding {LCOIL}
+RANT winding 0 {RCOIL}
+* AO3400 off; retain its approximate body diode.
+DBODY 0 tank BODY
+.model BODY D(IS=1n N=1.5 RS=0.15)
+* Synthetic load step, a proxy for a change in reflected antenna load.
+VTEST load_ctrl 0 PWL(0 0 9000u 0 9000.05u 1 9320u 1 9320.05u 0 9650u 0 9650.05u 1 9810u 1 9810.05u 0 10300u 0 10300.05u 1 10620u 1 10620.05u 0 10950u 0 10950.05u 1 11270u 1 11270.05u 0 11600u 0 11600.05u 1 11760u 1 11760.05u 0 12250u 0 12250.05u 1 12410u 1 12410.05u 0 12900u 0 12900.05u 1 13220u 1 13220.05u 0 13550u 0 13550.05u 1 13710u 1 13710.05u 0 14200u 0 14200.05u 1 14360u 1 14360.05u 0 14850u 0 14850.05u 1 15170u 1 15170.05u 0 15500u 0 15500.05u 1 15660u 1 15660.05u 0 16150u 0 16150.05u 1 16470u 1 16470.05u 0)
+SLOAD tank load load_ctrl 0 LOADSW
+RLOAD load 0 {RTEST}
+.model LOADSW SW(RON=1 ROFF=1e12 VT=0.5 VH=0.1)
+* Proposed detector: direct peak detector with discharge to ground.
+D1 tank env BAT
+.model BAT D(IS=100n N=1.1 RS=2 CJ0=7p)
+RDIS env 0 {RDIS}
+CDET env 0 {CDET}
+* Divider and carrier-ripple low pass, nominal gain 0.6.
+RTOP env filtered 22k
+RBOTTOM filtered 0 33k
+CFILTER filtered 0 4.7n
+* Amplifiers: U1 = OPA4388 (four channels), U2 = OPA388, both at 3.3 V.
+* Dissimilar ratios below let resistor tolerances be swept independently.
+.param EPS=0 OSGN=1 AOS=5u CVOS=0.5m HYS=4.2m
+.param NAMP=10u NENV=20u NCMP=250u NSTEP=500n
+VDD vdd 0 3.3
+CDEC1 vdd 0 100n
+CDEC2 vdd 0 100n
+* Transient noise: explicitly stated per-source RMS sample amplitudes.
+* NAMP includes op-amp white noise and a resistor noise allowance.
+* NENV and NCMP are assumed interference/noise stresses, not TI specs.
+VNENV sensed filtered TRNOISE({NENV} {NSTEP} 0 0)
+XU1A sensed adc_drive adc_drive vdd OP388
+ROUT adc_drive lf_sense 100
+CIN lf_sense 0 {CINPUT}
+RIN lf_sense 0 100Meg
+RFAST1 adc_drive fast1 1k
+CFAST1 fast1 0 15n
+RFAST2 fast1 fast2 10k
+CFAST2 fast2 0 1.5n
+XU1B fast2 fast fast vdd OP388
+RSLOW fast baseline_rc 100k
+CSLOW baseline_rc 0 8.2n
+XU1C baseline_rc baseline baseline vdd OP388
+RVM1 vdd vmid_div 10k
+RVM2 vmid_div 0 10k
+CVM vmid_div 0 1u
+XU2 vmid_div vmid vmid vdd OP388
+* Vout = Vmid + (80k/1k)*(baseline-fast), for matched ratios.
+RINPUT fast amp_minus {1k*(1+EPS)}
+RFEEDBACK amp_out amp_minus {80k*(1-EPS)}
+RBASE baseline amp_plus {1k*(1-EPS)}
+RBIAS amp_plus vmid {80k*(1+EPS)}
+XU1D amp_plus amp_minus amp_out vdd OP388
+* Real threshold divider and positive feedback on the comparator.
+RTH_LOW vmid cmp_minus 10k
+RTH_HIGH vdd cmp_minus 523k
+RSIG amp_out cmp_plus 1k
+RHYST cmp_out cmp_plus 205k
+VNCMP cmp_noisy cmp_plus TRNOISE({NCMP} {NSTEP} 0 0)
+BDIFF diff 0 V=v(cmp_noisy)-v(cmp_minus)-{CVOS}
+SCMP vdd cmp_raw diff 0 TLV
+.model TLV SW(RON=10 ROFF=1e12 VT=0 VH={HYS/2})
+RPULL cmp_raw 0 10k
+RDELAY cmp_raw cmp_out 1k
+CDELAY cmp_out 0 260p
+R6 cmp_out lf_compin 1k
+DLO 0 lf_compin BAT
+DHI lf_compin vdd BAT
+CGPIO lf_compin 0 5p
+RGPIO lf_compin 0 100Meg
+* Datasheet-based OPA388 model. Aol 120 dB, GBW 10 MHz,
+* slew 5 V/us, limited output swing and 5 uV input-offset stress.
+* Compact independent model, not the TI PSpice macro.
+.subckt OP388 inp inn out supply
+VNOISE n inp TRNOISE({NAMP} {NSTEP} 0 0)
+BGM 0 state I=max(-0.0795,min(0.0795,v(n)-v(inn)+{OSGN*AOS}))
+RDOM state 0 1Meg
+CDOM state 0 15.915n
+BSTOP state 0 I=max(0,v(state)-v(supply)+0.01)+min(0,v(state)-0.01)
+BOUT ideal 0 V=max(0.01,min(v(supply)-0.01,v(state)))
+RISO ideal out 10
+.ends OP388
+.tran 80n 17200u 0 80n
+.end

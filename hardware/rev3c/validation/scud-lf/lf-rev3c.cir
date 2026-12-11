@@ -1,0 +1,40 @@
+SCUD LF rev3c - illustrative transient model
+.param DRIVE=5 LCOIL=345u RCOIL=10 RDRIVER=7 CINPUT=5p
+* Carrier from RP2040; output stage approximated by a 0..DRIVE source.
+VDRV drv 0 PULSE(0 {DRIVE} 0 20n 20n 3.98u 8u)
+RDRV drv drv_out {RDRIVER}
+R1 drv_out tank 22
+C7 tank 0 4.7n
+LANT tank winding {LCOIL}
+RANT winding 0 {RCOIL}
+* AO3400 off; retain its approximate body diode.
+DBODY 0 tank BODY
+.model BODY D(IS=1n N=1.5 RS=0.15)
+* Synthetic load step, a proxy for a change in reflected antenna load.
+VTEST load_ctrl 0 PULSE(0 1 800u 50n 50n 160u 1m)
+SLOAD tank load load_ctrl 0 LOADSW
+RLOAD load 0 1k
+.model LOADSW SW(RON=1 ROFF=1e12 VT=0.5 VH=0.1)
+VDD vdd 0 3.3
+D1 tank env BAT
+.model BAT D(IS=100n N=1.1 RS=2 CJ0=7p)
+R8 vdd env 10k
+C1 env 0 1n
+C6 env cmp_in 100n
+R3 vdd cmp_ref 100k
+R4 cmp_ref 0 100k
+R5 cmp_out cmp_in 2.2Meg
+* Approximate TLV7011 as a steep transfer function plus response time.
+BCOMP cmp_raw 0 V=1.65*(1+tanh((v(cmp_in)-v(cmp_ref))/0.005))
+RCOMP cmp_raw cmp_out 100
+CCOMP cmp_out 0 2.6n
+R6 cmp_out lf_compin 1k
+DLO 0 lf_compin BAT
+DHI lf_compin vdd BAT
+* RP2040 pad modeled as high impedance plus assumed capacitance.
+* Internal protection and switched ADC sampling are not modeled.
+R7 tank lf_sense 100k
+CIN lf_sense 0 {CINPUT}
+RIN lf_sense 0 100Meg
+.tran 40n 1.15m 0 20n
+.end

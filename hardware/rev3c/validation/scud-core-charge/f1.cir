@@ -1,0 +1,31 @@
+SCUD rev3c F1 - electrothermal sensitivity under forced 0.58 A
+* Temperature in degC, power in W. Each branch has a separate current source.
+* Illustrative low-state resistance and thermal parameters, no vendor R(T).
+* Thermal resistance chosen to give transition currents of 0.56 or 0.70 A
+* at 20 C. Both are within the representative part's unspecified interval.
+* Transition temperature and time constant are sensitivity assumptions.
+.subckt ptc p t params: ambient=20 crossing=0.56
+.param r0=0.30 ttransition=90
+.param rthermal={(ttransition-20)/(crossing*crossing*r0)}
+.param cthermal={10/rthermal}
+Vambient amb 0 {ambient}
+Vramp ramp 0 PWL(0 0 1m 0.58)
+Btest 0 p I={v(ramp)*min(1,max(0,(0.8-v(p))/0.4))}
+Bsense p 0 I={v(p)/(r0+99.7*0.5*(1+tanh((v(t)-ttransition)/1)))}
+Bheat 0 t I={v(p)*i(Bsense)}
+Rthermal t amb {rthermal}
+Cthermal t 0 {cthermal} ic={ambient}
+* Source folds back as voltage lost across F1 consumes charger headroom.
+.ends
+X20early p20e t20e ptc
+X20late p20l t20l ptc crossing=0.70
+X50late p50l t50l ptc ambient=50 crossing=0.70
+.tran 0.02 90 uic
+.control
+save all @b.x20early.bsense[i] @b.x20late.bsense[i] @b.x50late.bsense[i]
+run
+set wr_vecnames
+set wr_singlescale
+wrdata f1.tsv v(t20e) v(t20l) v(t50l) v(p20e) v(p20l) v(p50l) @b.x20early.bsense[i] @b.x20late.bsense[i] @b.x50late.bsense[i]
+.endc
+.end

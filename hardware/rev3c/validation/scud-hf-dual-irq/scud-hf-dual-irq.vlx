@@ -1,0 +1,256 @@
+{
+  "format": "velxio-project",
+  "version": 1,
+  "name": "SCUD HF simultaneous interrupts",
+  "boards": [
+    {
+      "id": "esp",
+      "name": "SCUD ESP32-S3",
+      "boardKind": "esp32-s3",
+      "x": 80,
+      "y": 80,
+      "activeFileGroupId": "group-esp",
+      "languageMode": "arduino",
+      "serialBaudRate": 115200
+    }
+  ],
+  "activeBoardId": "esp",
+  "components": [
+    {
+      "id": "st25",
+      "metadataId": "custom-chip",
+      "x": 450,
+      "y": 150,
+      "properties": {
+        "chipName": "ST25R3916 SPI identity model",
+        "chipJson": "{\"name\": \"ST25R3916 SPI identity model\", \"pins\": [\"SCLK\", \"MOSI\", \"MISO\", \"BSS\", \"IRQ\", \"INJECT\"]}",
+        "sourceC": "#include \"velxio-chip.h\"\n#include <stdbool.h>\n\nstatic vx_spi bus;\nstatic vx_pin event_pin;\nstatic bool pending;\nstatic uint8_t exchange_buffer[2];\nstatic unsigned offset;\nstatic uint8_t command;\n\nstatic uint8_t exchange(void *context, uint8_t mosi) {\n  (void)context;\n  if (offset++ == 0) {\n    command = mosi;\n    return 0;\n  }\n  if (offset != 2) return 0;\n  if (command == 0x7F) return 0x28;\n  if (command == 0x5A && pending) {\n    pending = false;\n    vx_pin_write(event_pin, 0);\n    return 0x10;  // I_rxe\n  }\n  return 0;\n}\n\nstatic void select_changed(void *context, vx_pin pin, int high) {\n  (void)context;\n  (void)pin;\n  if (high) {\n    vx_spi_stop(bus);\n  } else {\n    offset = 0;\n    vx_spi_start(bus, exchange_buffer, sizeof(exchange_buffer));\n  }\n}\n\nstatic void inject(void *context, vx_pin pin, int high) {\n  (void)context;\n  (void)pin;\n  if (high) {\n    pending = true;\n    vx_pin_write(event_pin, 1);\n  }\n}\n\nvoid chip_setup(void) {\n  vx_pin trigger = vx_pin_register(\"INJECT\", VX_INPUT_PULLDOWN);\n  vx_pin_watch(trigger, VX_EDGE_RISING, inject, 0);\n  event_pin = vx_pin_register(\"IRQ\", VX_OUTPUT_LOW);\n  vx_pin select = vx_pin_register(\"BSS\", VX_INPUT_PULLUP);\n  vx_spi_config config = {\n    .sck = vx_pin_register(\"SCLK\", VX_INPUT),\n    .mosi = vx_pin_register(\"MOSI\", VX_INPUT),\n    .miso = vx_pin_register(\"MISO\", VX_INPUT),\n    .cs = select,\n    .mode = 1,\n    .on_exchange = exchange,\n  };\n  bus = vx_spi_attach(&config);\n  vx_pin_watch(select, VX_EDGE_BOTH, select_changed, 0);\n}\n"
+      }
+    },
+    {
+      "id": "cc1101",
+      "metadataId": "custom-chip",
+      "x": 450,
+      "y": 360,
+      "properties": {
+        "chipName": "CC1101 status registers",
+        "chipJson": "{\"name\": \"CC1101 status registers\", \"pins\": [\"SCLK\", \"MOSI\", \"MISO\", \"CSN\", \"GDO0\", \"INJECT\"]}",
+        "sourceC": "#include \"velxio-chip.h\"\n#include <stdbool.h>\n\nstatic vx_spi bus;\nstatic vx_pin event_pin;\nstatic bool pending;\nstatic uint8_t exchange_buffer[2];\nstatic unsigned offset;\nstatic uint8_t command;\n\nstatic uint8_t exchange(void *context, uint8_t mosi) {\n  (void)context;\n  if (offset++ == 0) {\n    command = mosi;\n    return 0;\n  }\n  if (offset != 2) return 0;\n  switch (command) {\n    case 0xF0: return 0x00;\n    case 0xF1: return 0x14;\n    case 0xFB: return pending ? 1 : 0;  // RXBYTES\n    case 0xBF:\n      if (!pending) return 0;\n      pending = false;\n      vx_pin_write(event_pin, 0);\n      return 0xA6;  // Synthetic RX FIFO byte\n    default: return 0;\n  }\n}\n\nstatic void select_changed(void *context, vx_pin pin, int high) {\n  (void)context;\n  (void)pin;\n  if (high) {\n    vx_spi_stop(bus);\n  } else {\n    offset = 0;\n    vx_spi_start(bus, exchange_buffer, sizeof(exchange_buffer));\n  }\n}\n\nstatic void inject(void *context, vx_pin pin, int high) {\n  (void)context;\n  (void)pin;\n  if (high) {\n    pending = true;\n    vx_pin_write(event_pin, 1);\n  }\n}\n\nvoid chip_setup(void) {\n  vx_pin trigger = vx_pin_register(\"INJECT\", VX_INPUT_PULLDOWN);\n  vx_pin_watch(trigger, VX_EDGE_RISING, inject, 0);\n  event_pin = vx_pin_register(\"GDO0\", VX_OUTPUT_LOW);\n  vx_pin select = vx_pin_register(\"CSN\", VX_INPUT_PULLUP);\n  vx_spi_config config = {\n    .sck = vx_pin_register(\"SCLK\", VX_INPUT),\n    .mosi = vx_pin_register(\"MOSI\", VX_INPUT),\n    .miso = vx_pin_register(\"MISO\", VX_INPUT),\n    .cs = select,\n    .mode = 0,\n    .on_exchange = exchange,\n  };\n  bus = vx_spi_attach(&config);\n  vx_pin_watch(select, VX_EDGE_BOTH, select_changed, 0);\n}\n"
+      }
+    }
+  ],
+  "wires": [
+    {
+      "id": "SCLK",
+      "start": {
+        "componentId": "esp",
+        "pinName": "4",
+        "x": 190,
+        "y": 160
+      },
+      "end": {
+        "componentId": "st25",
+        "pinName": "SCLK",
+        "x": 450,
+        "y": 160
+      },
+      "waypoints": [],
+      "color": "#eab308"
+    },
+    {
+      "id": "MOSI",
+      "start": {
+        "componentId": "esp",
+        "pinName": "5",
+        "x": 190,
+        "y": 160
+      },
+      "end": {
+        "componentId": "st25",
+        "pinName": "MOSI",
+        "x": 450,
+        "y": 160
+      },
+      "waypoints": [],
+      "color": "#22c55e"
+    },
+    {
+      "id": "MISO",
+      "start": {
+        "componentId": "esp",
+        "pinName": "6",
+        "x": 190,
+        "y": 160
+      },
+      "end": {
+        "componentId": "st25",
+        "pinName": "MISO",
+        "x": 450,
+        "y": 160
+      },
+      "waypoints": [],
+      "color": "#3b82f6"
+    },
+    {
+      "id": "BSS",
+      "start": {
+        "componentId": "esp",
+        "pinName": "7",
+        "x": 190,
+        "y": 160
+      },
+      "end": {
+        "componentId": "st25",
+        "pinName": "BSS",
+        "x": 450,
+        "y": 160
+      },
+      "waypoints": [],
+      "color": "#f97316"
+    },
+    {
+      "id": "cc-SCLK",
+      "start": {
+        "componentId": "esp",
+        "pinName": "4",
+        "x": 190,
+        "y": 160
+      },
+      "end": {
+        "componentId": "cc1101",
+        "pinName": "SCLK",
+        "x": 450,
+        "y": 360
+      },
+      "waypoints": [],
+      "color": "#eab308"
+    },
+    {
+      "id": "cc-MOSI",
+      "start": {
+        "componentId": "esp",
+        "pinName": "5",
+        "x": 190,
+        "y": 160
+      },
+      "end": {
+        "componentId": "cc1101",
+        "pinName": "MOSI",
+        "x": 450,
+        "y": 360
+      },
+      "waypoints": [],
+      "color": "#22c55e"
+    },
+    {
+      "id": "cc-MISO",
+      "start": {
+        "componentId": "esp",
+        "pinName": "6",
+        "x": 190,
+        "y": 160
+      },
+      "end": {
+        "componentId": "cc1101",
+        "pinName": "MISO",
+        "x": 450,
+        "y": 360
+      },
+      "waypoints": [],
+      "color": "#3b82f6"
+    },
+    {
+      "id": "cc-BSS",
+      "start": {
+        "componentId": "esp",
+        "pinName": "17",
+        "x": 190,
+        "y": 160
+      },
+      "end": {
+        "componentId": "cc1101",
+        "pinName": "CSN",
+        "x": 450,
+        "y": 360
+      },
+      "waypoints": [],
+      "color": "#f97316"
+    },
+    {
+      "id": "IRQ",
+      "start": {
+        "componentId": "esp",
+        "pinName": "15",
+        "x": 190,
+        "y": 150
+      },
+      "end": {
+        "componentId": "st25",
+        "pinName": "IRQ",
+        "x": 450,
+        "y": 150
+      },
+      "waypoints": [],
+      "color": "#a855f7"
+    },
+    {
+      "id": "GDO0",
+      "start": {
+        "componentId": "esp",
+        "pinName": "18",
+        "x": 190,
+        "y": 360
+      },
+      "end": {
+        "componentId": "cc1101",
+        "pinName": "GDO0",
+        "x": 450,
+        "y": 360
+      },
+      "waypoints": [],
+      "color": "#a855f7"
+    },
+    {
+      "id": "inject-st25",
+      "start": {
+        "componentId": "esp",
+        "pinName": "2",
+        "x": 190,
+        "y": 230
+      },
+      "end": {
+        "componentId": "st25",
+        "pinName": "INJECT",
+        "x": 450,
+        "y": 150
+      },
+      "waypoints": [],
+      "color": "#ec4899"
+    },
+    {
+      "id": "inject-cc1101",
+      "start": {
+        "componentId": "esp",
+        "pinName": "2",
+        "x": 190,
+        "y": 230
+      },
+      "end": {
+        "componentId": "cc1101",
+        "pinName": "INJECT",
+        "x": 450,
+        "y": 360
+      },
+      "waypoints": [],
+      "color": "#ec4899"
+    }
+  ],
+  "fileGroups": {
+    "group-esp": [
+      {
+        "name": "sketch.ino",
+        "content": "#include <SPI.h>\n\nconstexpr int stCs = 7;\nconstexpr int ccCs = 17;\nconstexpr int stIrq = 15;\nconstexpr int ccGdo0 = 18;\nconstexpr int injectBoth = 2;  // Test fixture only, outside SCUD's HF interface\n\nvolatile uint32_t stEdges = 0;\nvolatile uint32_t ccEdges = 0;\nvoid ARDUINO_ISR_ATTR stIsr() { ++stEdges; }\nvoid ARDUINO_ISR_ATTR ccIsr() { ++ccEdges; }\n\nuint8_t readSpi(int cs, uint8_t mode, uint8_t header) {\n  SPI.beginTransaction(SPISettings(1000000, MSBFIRST, mode));\n  digitalWrite(cs, LOW);\n  uint8_t frame[] = {header, 0};\n  SPI.transfer(frame, sizeof(frame));\n  digitalWrite(cs, HIGH);\n  SPI.endTransaction();\n  return frame[1];\n}\n\nbool serviceSt() {\n  const uint8_t status = readSpi(stCs, SPI_MODE1, 0x5A);\n  delay(5);\n  return status == 0x10 && digitalRead(stIrq) == LOW &&\n         readSpi(stCs, SPI_MODE1, 0x5A) == 0;\n}\n\nbool serviceCc() {\n  const uint8_t rxBytes = readSpi(ccCs, SPI_MODE0, 0xFB);\n  const uint8_t payload = readSpi(ccCs, SPI_MODE0, 0xBF);\n  delay(5);\n  return rxBytes == 1 && payload == 0xA6 && digitalRead(ccGdo0) == LOW &&\n         readSpi(ccCs, SPI_MODE0, 0xFB) == 0;\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(stCs, OUTPUT);\n  pinMode(ccCs, OUTPUT);\n  pinMode(injectBoth, OUTPUT);\n  digitalWrite(stCs, HIGH);\n  digitalWrite(ccCs, HIGH);\n  digitalWrite(injectBoth, LOW);\n  pinMode(stIrq, INPUT_PULLDOWN);\n  pinMode(ccGdo0, INPUT_PULLDOWN);\n  SPI.begin(4, 6, 5, -1);\n  delay(1000);\n  attachInterrupt(digitalPinToInterrupt(stIrq), stIsr, RISING);\n  attachInterrupt(digitalPinToInterrupt(ccGdo0), ccIsr, RISING);\n\n  for (uint32_t round = 1; round <= 20; ++round) {\n    digitalWrite(injectBoth, HIGH);\n    delay(25);\n    if (stEdges != round || ccEdges != round ||\n        !digitalRead(stIrq) || !digitalRead(ccGdo0)) {\n      Serial.printf(\"DUAL IRQ FAIL round %lu before SPI: ST=%lu CC=%lu pins=%d/%d\\n\",\n                    (unsigned long)round, (unsigned long)stEdges, (unsigned long)ccEdges,\n                    digitalRead(stIrq), digitalRead(ccGdo0));\n      return;\n    }\n\n    const bool stFirst = (round & 1) != 0;\n    const bool serviced = stFirst\n        ? serviceSt() && digitalRead(ccGdo0) && serviceCc()\n        : serviceCc() && digitalRead(stIrq) && serviceSt();\n    digitalWrite(injectBoth, LOW);\n    delay(10);\n    if (!serviced || stEdges != round || ccEdges != round ||\n        digitalRead(stIrq) || digitalRead(ccGdo0)) {\n      Serial.printf(\"DUAL IRQ FAIL round %lu during SPI service (%s first)\\n\",\n                    (unsigned long)round, stFirst ? \"ST\" : \"CC\");\n      return;\n    }\n    Serial.printf(\"DUAL IRQ %lu/20 OK: ST=0x10 CC RXBYTES=1 FIFO=0xA6 (%s first)\\n\",\n                  (unsigned long)round, stFirst ? \"ST\" : \"CC\");\n  }\n  Serial.println(\"SCUD DUAL IRQ PASS ST=20 CC=20\");\n}\n\nvoid loop() { delay(100); }\n"
+      }
+    ]
+  }
+}

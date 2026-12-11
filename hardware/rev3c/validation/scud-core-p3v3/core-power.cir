@@ -1,0 +1,77 @@
+SCUD Core rev3c - battery, USB-C and two load-step tests, averaged models
+* Board: 042956a / core3c_final.kicad_pcb. External Flipper supplies absent.
+.param CELL=3.7 RBAT=0.15 RPROT=0.06 RTRACKBAT=0.13 RCONTACT=0.07
+.param USB=1 SWON=1 EN5MODE=1 ICHGMAX=0.58 RUSB_CABLE=0.18 RPTC=0.21
+.param R33TRACE=0.20 I33REST=0.10 I33ESP=0.08 I33PULSE=0.44
+.param I5BASE=0.10 I5PEAK=0.45 EFF33=0.88 EFF5=0.85
+* Positive i(VBAT_SENSE) means cell discharge.
+VCELL cell_src bm {CELL}
+RBAT cell_src cell_r {RBAT}
+VBAT_SENSE cell_r vbat 0
+RPROT bm 0 {RPROT+0.009-0.002*NEW}
+C11 vbat 0 10u
+VSW_SENSE vbat sw_start 0
+* Point-to-point trace budgets at 35 um with shared feed estimate.
+* Prior total to VIN33 125 mOhm, to VIN5 214 mOhm, including 70 mOhm SW5.
+* New totals 39 and 82 mOhm, without SW5 in series.
+.param NEW=1
+RFEED sw_start sw_in {0.005*NEW+0.030*(1-NEW)}
+VSW_CTRL sw_on 0 {SWON}
+BINPUT_CONNECT input_connect 0 V=max(v(sw_on),NEW)
+SSW_POWER sw_in vsys input_connect 0 SWREV
+.model SWREV SW(RON={0.0001*NEW+0.07*(1-NEW)} ROFF=1e9 VT=0.5 VH=0.1)
+SSW_LOGIC vbat en33 sw_on 0 SWLOGIC
+.model SWLOGIC SW(RON=0.07 ROFF=1e9 VT=0.5 VH=0.1)
+R18 en33 0 100k
+RBR33 vsys vin33 {0.034*NEW+0.025*(1-NEW)}
+RBR5 vsys vin5 {0.077*NEW+0.114*(1-NEW)}
+C1 vin33 0 10u
+C3 vin5 0 10u
+RVSLEAK vsys 0 1Meg
+
+* USB-C VBUS_C -> F1 -> VBUS -> TP4056 -> VBAT.
+* F1 is its assumed cold resistance only, not a thermal trip model.
+VUSB usb_src 0 PWL(0 0 20m 0 20.1m {5*USB} 70m {5*USB} 70.1m 0)
+RCABLE usb_src vbus_c {RUSB_CABLE}
+RF1 vbus_c vbus {RPTC}
+C10 vbus 0 1u
+R13 vbus temp 10k
+R14 temp 0 10k
+* Charger: current limit, 4.2 V CV region and headroom approximation.
+* No C/10 latch, thermal feedback or deep discharge phase is simulated.
+BCHARGE vbus chg I=max(0,min(ICHGMAX,min((4.2-v(vbat))/0.06,(v(vbus)-v(vbat)-0.07)/0.28)))*min(1,max(0,(v(vbus)-3.8)/0.2))
+VCHG_SENSE chg vbat 0
+BHEAT heat 0 V=max(0,(v(vbus)-v(vbat))*i(VCHG_SENSE))
+
+* TPS63020. DC reference 0.5 V, R1/R2 = 560k/100k.
+* Power balance uses assumed averaged efficiency and output impedance.
+B33_ENABLE on33 0 V=min(1,max(0,(v(vin33)-1.8)/0.15))*(1-NEW+NEW*min(1,max(0,(v(en33)-0.4)/0.8)))
+B33_OUT 0 p3v3 I=v(on33)*max(0,min(1.6,(0.5-v(fb33))*(1+560k/100k)/0.05))
+B33_IN vin33 0 I=max(0,v(on33)*v(p3v3)*max(0,min(1.6,(0.5-v(fb33))*(1+560k/100k)/0.05))/(EFF33*max(1.5,v(vin33))))+25u*v(on33)
+R1 p3v3 fb33 560k
+R2 fb33 0 100k
+C2 p3v3 0 22u
+C13 p3v3 0 22u
+RPATH33 p3v3 esp3v3 {R33TRACE}
+C9 esp3v3 0 10u
+BREST p3v3 0 I=I33REST*min(1,max(0,v(p3v3)/0.5))
+VESPPULSE esp_test 0 PWL(0 0 8m 0 8.02m 1 11m 1 11.02m 0 30m 0 30.02m 1 33m 1 33.02m 0 56m 0 56.02m 1 59m 1 59.02m 0 76m 0 76.02m 1 79m 1 79.02m 0)
+BESP esp3v3 0 I=(I33ESP+I33PULSE*v(esp_test))*min(1,max(0,v(esp3v3)/0.5))
+
+* TPS61023. EN5 is pulled low in rev3c and asserted by test firmware.
+* Typical PWM FB reference 0.595 V, R3/R4 = 750k/100k.
+VEN_COMMAND en_command 0 PWL(0 0 3m 0 3.02m {3.3*EN5MODE})
+BEN5 en5 0 V=min(v(en_command),max(0,v(esp3v3)))
+R5 en5 0 100k
+B5_ENABLE on5 0 V=min(1,max(0,(v(vin5)-1.8)/0.15))*min(1,max(0,(v(en5)-0.4)/0.8))
+B5_OUT 0 p5v I=v(on5)*max(0,min(1,(0.595-v(fb5))*(1+750k/100k)/0.08))
+B5_IN vin5 0 I=max(0,v(on5)*v(p5v)*max(0,min(1,(0.595-v(fb5))*(1+750k/100k)/0.08))/(EFF5*max(1.5,v(vin5))))+20u*v(on5)
+R3 p5v fb5 750k
+R4 fb5 0 100k
+C4 p5v 0 22u
+C5 p5v 0 22u
+RLOADDIS p5v 0 1Meg
+V5STEP five_test 0 PWL(0 0 7m 0 7.02m 1 13m 1 13.02m 0 29m 0 29.02m 1 35m 1 35.02m 0 55m 0 55.02m 1 61m 1 61.02m 0 75m 0 75.02m 1 81m 1 81.02m 0)
+BLOAD5 p5v 0 I=(I5BASE+(I5PEAK-I5BASE)*v(five_test))*min(1,max(0,v(p5v)/0.5))
+.tran 10u 85m 0 5u
+.end

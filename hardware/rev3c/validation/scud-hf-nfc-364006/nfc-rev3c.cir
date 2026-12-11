@@ -1,0 +1,70 @@
+SCUD HF rev3c - assembly sensitivity
+* Geometry-derived estimate, not measured: L=0.94uH, R=1.6 ohm at RF, C=8pF.
+* ANT coil 36 x 32 mm centerline outer turn, four turns, 0.8 mm conductor.
+* RFO model: complementary 0..3.3 V square waves, 2.7 ohm per output.
+* AC source magnitude per output is the square-wave fundamental peak.
+* AGDC bias is a fixed 1.5 V; each RFI is modeled as 12k and 3pF.
+.subckt antenna txp txn portp portn antp antn rxp rxn params: coil_l=940n coil_r=1.6 coil_c=8p current_pcb=0
+Rrfo1 txp portp 2.7
+Rrfo2 txn portn 2.7
+Vtest1 portp inp 0
+Vtest2 portn inn 0
+Remc1 inp l_in_p 0.35
+Remc2 inn l_in_n 0.35
+Lemc1 l_in_p ep 180n
+Lemc2 l_in_n en 180n
+Cemc1 ep 0 {180p*(1-current_pcb)+1e-18}
+Cemc2 en 0 {180p*(1-current_pcb)+1e-18}
+Cseries1 ep antp 100p
+Cseries2 en antn 100p
+* In the routed baseline there is no series capacitor or separate EMC shunt.
+Bbypass1 ep antp I={current_pcb*v(ep,antp)/0.001}
+Bbypass2 en antn I={current_pcb*v(en,antn)/0.001}
+Cmatch1 antp 0 150p
+Cmatch2 antn 0 150p
+Rdamp antp antn {2200+1e12*current_pcb}
+Lcoil antp loss {coil_l}
+Rcoil loss antn {coil_r}
+Ccoil antp antn {coil_c}
+Rdc1 antp 0 1G
+Rdc2 antn 0 1G
+Ctop1 antp rxp 15p
+Ctop2 antn rxn 15p
+Cbottom1 rxp 0 {180p*(1-current_pcb)+3p}
+Cbottom2 rxn 0 {180p*(1-current_pcb)+3p}
+Vagd agd 0 1.5
+Rrfi1 rxp agd 12k
+Rrfi2 rxn agd 12k
+.ends
+Vtxp txp 0 dc 0 ac 2.10084525 0 pulse(0 3.3 0 1n 1n 35.873156n 73.746313n)
+Vtxn txn 0 dc 3.3 ac 2.10084525 180 pulse(3.3 0 0 1n 1n 35.873156n 73.746313n)
+
+Xbare txp txn bare_pp bare_pn bare_ap bare_an bare_rp bare_rn antenna coil_l=0.94u coil_r=1.6 coil_c=8p
+Xmetal_no_ferrite txp txn metal_no_ferrite_pp metal_no_ferrite_pn metal_no_ferrite_ap metal_no_ferrite_an metal_no_ferrite_rp metal_no_ferrite_rn antenna coil_l=0.811524313041203u coil_r=1.692961611893987 coil_c=8p
+XWE364006_k30_coverage0p5 txp txn WE364006_k30_coverage0p5_pp WE364006_k30_coverage0p5_pn WE364006_k30_coverage0p5_ap WE364006_k30_coverage0p5_an WE364006_k30_coverage0p5_rp WE364006_k30_coverage0p5_rn antenna coil_l=0.9142037110228594u coil_r=1.7383080283748271 coil_c=8p
+XWE364006_k30_coverage1 txp txn WE364006_k30_coverage1_pp WE364006_k30_coverage1_pn WE364006_k30_coverage1_ap WE364006_k30_coverage1_an WE364006_k30_coverage1_rp WE364006_k30_coverage1_rn antenna coil_l=1.0168831090045156u coil_r=1.7836544448556673 coil_c=8p
+XWE364006_k60_coverage0p5 txp txn WE364006_k60_coverage0p5_pp WE364006_k60_coverage0p5_pn WE364006_k60_coverage0p5_ap WE364006_k60_coverage0p5_an WE364006_k60_coverage0p5_rp WE364006_k60_coverage0p5_rn antenna coil_l=0.9588067101179173u coil_r=1.7380162152599916 coil_c=8p
+XWE364006_k60_coverage1 txp txn WE364006_k60_coverage1_pp WE364006_k60_coverage1_pn WE364006_k60_coverage1_ap WE364006_k60_coverage1_an WE364006_k60_coverage1_rp WE364006_k60_coverage1_rn antenna coil_l=1.1060891071946317u coil_r=1.7830708186259963 coil_c=8p
+XWE364006_k120_coverage0p5 txp txn WE364006_k120_coverage0p5_pp WE364006_k120_coverage0p5_pn WE364006_k120_coverage0p5_ap WE364006_k120_coverage0p5_an WE364006_k120_coverage0p5_rp WE364006_k120_coverage0p5_rn antenna coil_l=0.9992951153414585u coil_r=1.7239373149486104 coil_c=8p
+XWE364006_k120_coverage1 txp txn WE364006_k120_coverage1_pp WE364006_k120_coverage1_pn WE364006_k120_coverage1_ap WE364006_k120_coverage1_an WE364006_k120_coverage1_rp WE364006_k120_coverage1_rn antenna coil_l=1.1870659176417142u coil_r=1.7549130180032335 coil_c=8p
+XWE364006_k180_coverage0p5 txp txn WE364006_k180_coverage0p5_pp WE364006_k180_coverage0p5_pn WE364006_k180_coverage0p5_ap WE364006_k180_coverage0p5_an WE364006_k180_coverage0p5_rp WE364006_k180_coverage0p5_rn antenna coil_l=1.018072826629837u coil_r=1.7120619690954393 coil_c=8p
+XWE364006_k180_coverage1 txp txn WE364006_k180_coverage1_pp WE364006_k180_coverage1_pn WE364006_k180_coverage1_ap WE364006_k180_coverage1_an WE364006_k180_coverage1_rp WE364006_k180_coverage1_rn antenna coil_l=1.224621340218471u coil_r=1.7311623262968916 coil_c=8p
+.control
+set wr_vecnames
+set wr_singlescale
+ac lin 4501 8Meg 26Meg
+let z_bare=(v(bare_pp)-v(bare_pn))/i(v.xbare.vtest1)
+let z_metal_no_ferrite=(v(metal_no_ferrite_pp)-v(metal_no_ferrite_pn))/i(v.xmetal_no_ferrite.vtest1)
+let z_WE364006_k30_coverage0p5=(v(WE364006_k30_coverage0p5_pp)-v(WE364006_k30_coverage0p5_pn))/i(v.xWE364006_k30_coverage0p5.vtest1)
+let z_WE364006_k30_coverage1=(v(WE364006_k30_coverage1_pp)-v(WE364006_k30_coverage1_pn))/i(v.xWE364006_k30_coverage1.vtest1)
+let z_WE364006_k60_coverage0p5=(v(WE364006_k60_coverage0p5_pp)-v(WE364006_k60_coverage0p5_pn))/i(v.xWE364006_k60_coverage0p5.vtest1)
+let z_WE364006_k60_coverage1=(v(WE364006_k60_coverage1_pp)-v(WE364006_k60_coverage1_pn))/i(v.xWE364006_k60_coverage1.vtest1)
+let z_WE364006_k120_coverage0p5=(v(WE364006_k120_coverage0p5_pp)-v(WE364006_k120_coverage0p5_pn))/i(v.xWE364006_k120_coverage0p5.vtest1)
+let z_WE364006_k120_coverage1=(v(WE364006_k120_coverage1_pp)-v(WE364006_k120_coverage1_pn))/i(v.xWE364006_k120_coverage1.vtest1)
+let z_WE364006_k180_coverage0p5=(v(WE364006_k180_coverage0p5_pp)-v(WE364006_k180_coverage0p5_pn))/i(v.xWE364006_k180_coverage0p5.vtest1)
+let z_WE364006_k180_coverage1=(v(WE364006_k180_coverage1_pp)-v(WE364006_k180_coverage1_pn))/i(v.xWE364006_k180_coverage1.vtest1)
+wrdata ac.tsv real(z_bare) imag(z_bare) real(z_metal_no_ferrite) imag(z_metal_no_ferrite) real(z_WE364006_k30_coverage0p5) imag(z_WE364006_k30_coverage0p5) real(z_WE364006_k30_coverage1) imag(z_WE364006_k30_coverage1) real(z_WE364006_k60_coverage0p5) imag(z_WE364006_k60_coverage0p5) real(z_WE364006_k60_coverage1) imag(z_WE364006_k60_coverage1) real(z_WE364006_k120_coverage0p5) imag(z_WE364006_k120_coverage0p5) real(z_WE364006_k120_coverage1) imag(z_WE364006_k120_coverage1) real(z_WE364006_k180_coverage0p5) imag(z_WE364006_k180_coverage0p5) real(z_WE364006_k180_coverage1) imag(z_WE364006_k180_coverage1)
+tran 0.7n 4u 3u 0.7n
+wrdata tran.tsv v(bare_rp) v(bare_rn) v(metal_no_ferrite_rp) v(metal_no_ferrite_rn) v(WE364006_k30_coverage0p5_rp) v(WE364006_k30_coverage0p5_rn) v(WE364006_k30_coverage1_rp) v(WE364006_k30_coverage1_rn) v(WE364006_k60_coverage0p5_rp) v(WE364006_k60_coverage0p5_rn) v(WE364006_k60_coverage1_rp) v(WE364006_k60_coverage1_rn) v(WE364006_k120_coverage0p5_rp) v(WE364006_k120_coverage0p5_rn) v(WE364006_k120_coverage1_rp) v(WE364006_k120_coverage1_rn) v(WE364006_k180_coverage0p5_rp) v(WE364006_k180_coverage0p5_rn) v(WE364006_k180_coverage1_rp) v(WE364006_k180_coverage1_rn)
+.endc
+.end

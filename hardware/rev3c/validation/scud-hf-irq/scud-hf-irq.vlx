@@ -1,0 +1,222 @@
+{
+  "format": "velxio-project",
+  "version": 1,
+  "name": "SCUD HF interrupts and SPI",
+  "boards": [
+    {
+      "id": "esp",
+      "name": "SCUD ESP32-S3",
+      "boardKind": "esp32-s3",
+      "x": 80,
+      "y": 80,
+      "activeFileGroupId": "group-esp",
+      "languageMode": "arduino",
+      "serialBaudRate": 115200
+    }
+  ],
+  "activeBoardId": "esp",
+  "components": [
+    {
+      "id": "st25",
+      "metadataId": "custom-chip",
+      "x": 450,
+      "y": 150,
+      "properties": {
+        "chipName": "ST25R3916 SPI identity model",
+        "chipJson": "{\"name\": \"ST25R3916 SPI identity model\", \"pins\": [\"SCLK\", \"MOSI\", \"MISO\", \"BSS\", \"IRQ\"]}",
+        "sourceC": "#include \"velxio-chip.h\"\n\nstatic vx_spi bus;\nstatic vx_pin event_pin;\nstatic uint8_t exchange_buffer[2];\nstatic unsigned offset;\nstatic uint8_t command;\n\nstatic uint8_t exchange(void *context, uint8_t mosi) {\n  (void)context;\n  if (offset++ == 0) {\n    command = mosi;\n    return 0;\n  }\n  return offset == 2 && command == 0x7f ? 0x28 : 0;\n}\n\nstatic void select_changed(void *context, vx_pin pin, int high) {\n  (void)context;\n  (void)pin;\n  if (high) {\n    vx_spi_stop(bus);\n    // Test harness: inject an event after the selected ID read completes.\n    if (offset == 2 && command == 0x7f) vx_pin_write(event_pin, 1);\n  } else {\n    vx_pin_write(event_pin, 0);\n    offset = 0;\n    vx_spi_start(bus, exchange_buffer, sizeof(exchange_buffer));\n  }\n}\n\nvoid chip_setup(void) {\n  event_pin = vx_pin_register(\"IRQ\", VX_OUTPUT_LOW);\n  vx_pin select = vx_pin_register(\"BSS\", VX_INPUT_PULLUP);\n  vx_spi_config config = {\n    .sck = vx_pin_register(\"SCLK\", VX_INPUT),\n    .mosi = vx_pin_register(\"MOSI\", VX_INPUT),\n    .miso = vx_pin_register(\"MISO\", VX_INPUT),\n    .cs = select,\n    .mode = 1,\n    .on_exchange = exchange,\n  };\n  bus = vx_spi_attach(&config);\n  vx_pin_watch(select, VX_EDGE_BOTH, select_changed, 0);\n}\n"
+      }
+    },
+    {
+      "id": "cc1101",
+      "metadataId": "custom-chip",
+      "x": 450,
+      "y": 360,
+      "properties": {
+        "chipName": "CC1101 status registers",
+        "chipJson": "{\"name\": \"CC1101 status registers\", \"pins\": [\"SCLK\", \"MOSI\", \"MISO\", \"CSN\", \"GDO0\"]}",
+        "sourceC": "#include \"velxio-chip.h\"\n\nstatic vx_spi bus;\nstatic vx_pin event_pin;\nstatic uint8_t exchange_buffer[2];\nstatic unsigned offset;\nstatic uint8_t command;\n\nstatic uint8_t exchange(void *context, uint8_t mosi) {\n  (void)context;\n  if (offset++ == 0) {\n    command = mosi;\n    return 0;\n  }\n  if (offset != 2) return 0;\n  switch (command) {\n    case 0xF0: return 0x00;  // PARTNUM\n    case 0xF1: return 0x14;  // VERSION, simulated revision\n    default: return 0;\n  }\n}\n\nstatic void select_changed(void *context, vx_pin pin, int high) {\n  (void)context;\n  (void)pin;\n  if (high) {\n    vx_spi_stop(bus);\n    // Test harness: inject an event after the selected ID read completes.\n    if (offset == 2 && command == 0xF1) vx_pin_write(event_pin, 1);\n  } else {\n    vx_pin_write(event_pin, 0);\n    offset = 0;\n    vx_spi_start(bus, exchange_buffer, sizeof(exchange_buffer));\n  }\n}\n\nvoid chip_setup(void) {\n  event_pin = vx_pin_register(\"GDO0\", VX_OUTPUT_LOW);\n  vx_pin select = vx_pin_register(\"CSN\", VX_INPUT_PULLUP);\n  vx_spi_config config = {\n    .sck = vx_pin_register(\"SCLK\", VX_INPUT),\n    .mosi = vx_pin_register(\"MOSI\", VX_INPUT),\n    .miso = vx_pin_register(\"MISO\", VX_INPUT),\n    .cs = select,\n    .mode = 0,\n    .on_exchange = exchange,\n  };\n  bus = vx_spi_attach(&config);\n  vx_pin_watch(select, VX_EDGE_BOTH, select_changed, 0);\n}\n"
+      }
+    }
+  ],
+  "wires": [
+    {
+      "id": "SCLK",
+      "start": {
+        "componentId": "esp",
+        "pinName": "4",
+        "x": 190,
+        "y": 160
+      },
+      "end": {
+        "componentId": "st25",
+        "pinName": "SCLK",
+        "x": 450,
+        "y": 160
+      },
+      "waypoints": [],
+      "color": "#eab308"
+    },
+    {
+      "id": "MOSI",
+      "start": {
+        "componentId": "esp",
+        "pinName": "5",
+        "x": 190,
+        "y": 160
+      },
+      "end": {
+        "componentId": "st25",
+        "pinName": "MOSI",
+        "x": 450,
+        "y": 160
+      },
+      "waypoints": [],
+      "color": "#22c55e"
+    },
+    {
+      "id": "MISO",
+      "start": {
+        "componentId": "esp",
+        "pinName": "6",
+        "x": 190,
+        "y": 160
+      },
+      "end": {
+        "componentId": "st25",
+        "pinName": "MISO",
+        "x": 450,
+        "y": 160
+      },
+      "waypoints": [],
+      "color": "#3b82f6"
+    },
+    {
+      "id": "BSS",
+      "start": {
+        "componentId": "esp",
+        "pinName": "7",
+        "x": 190,
+        "y": 160
+      },
+      "end": {
+        "componentId": "st25",
+        "pinName": "BSS",
+        "x": 450,
+        "y": 160
+      },
+      "waypoints": [],
+      "color": "#f97316"
+    },
+    {
+      "id": "cc-SCLK",
+      "start": {
+        "componentId": "esp",
+        "pinName": "4",
+        "x": 190,
+        "y": 160
+      },
+      "end": {
+        "componentId": "cc1101",
+        "pinName": "SCLK",
+        "x": 450,
+        "y": 360
+      },
+      "waypoints": [],
+      "color": "#eab308"
+    },
+    {
+      "id": "cc-MOSI",
+      "start": {
+        "componentId": "esp",
+        "pinName": "5",
+        "x": 190,
+        "y": 160
+      },
+      "end": {
+        "componentId": "cc1101",
+        "pinName": "MOSI",
+        "x": 450,
+        "y": 360
+      },
+      "waypoints": [],
+      "color": "#22c55e"
+    },
+    {
+      "id": "cc-MISO",
+      "start": {
+        "componentId": "esp",
+        "pinName": "6",
+        "x": 190,
+        "y": 160
+      },
+      "end": {
+        "componentId": "cc1101",
+        "pinName": "MISO",
+        "x": 450,
+        "y": 360
+      },
+      "waypoints": [],
+      "color": "#3b82f6"
+    },
+    {
+      "id": "cc-BSS",
+      "start": {
+        "componentId": "esp",
+        "pinName": "17",
+        "x": 190,
+        "y": 160
+      },
+      "end": {
+        "componentId": "cc1101",
+        "pinName": "CSN",
+        "x": 450,
+        "y": 360
+      },
+      "waypoints": [],
+      "color": "#f97316"
+    },
+    {
+      "id": "IRQ",
+      "start": {
+        "componentId": "esp",
+        "pinName": "15",
+        "x": 190,
+        "y": 150
+      },
+      "end": {
+        "componentId": "st25",
+        "pinName": "IRQ",
+        "x": 450,
+        "y": 150
+      },
+      "waypoints": [],
+      "color": "#a855f7"
+    },
+    {
+      "id": "GDO0",
+      "start": {
+        "componentId": "esp",
+        "pinName": "18",
+        "x": 190,
+        "y": 360
+      },
+      "end": {
+        "componentId": "cc1101",
+        "pinName": "GDO0",
+        "x": 450,
+        "y": 360
+      },
+      "waypoints": [],
+      "color": "#a855f7"
+    }
+  ],
+  "fileGroups": {
+    "group-esp": [
+      {
+        "name": "sketch.ino",
+        "content": "#include <SPI.h>\n\nconstexpr int stCs = 7;\nconstexpr int ccCs = 17;\nconstexpr int stIrq = 15;\nconstexpr int ccGdo0 = 18;\n\nvolatile uint32_t stEvents = 0;\nvolatile uint32_t ccEvents = 0;\n\nvoid ARDUINO_ISR_ATTR onStInterrupt() { ++stEvents; }\nvoid ARDUINO_ISR_ATTR onCcInterrupt() { ++ccEvents; }\n\nuint8_t triggerEvent(int cs, uint8_t mode, uint8_t command) {\n  SPI.beginTransaction(SPISettings(1000000, MSBFIRST, mode));\n  digitalWrite(cs, LOW);\n  uint8_t bytes[] = {command, 0x00};\n  SPI.transfer(bytes, sizeof(bytes));\n  digitalWrite(cs, HIGH);\n  SPI.endTransaction();\n  return bytes[1];\n}\n\nbool checkEvent(bool fromSt, int round) {\n  const uint32_t beforeSt = stEvents;\n  const uint32_t beforeCc = ccEvents;\n  const uint8_t reply = fromSt ? triggerEvent(stCs, SPI_MODE1, 0x7F)\n                               : triggerEvent(ccCs, SPI_MODE0, 0xF1);\n  delay(40);\n  const uint32_t stDelta = stEvents - beforeSt;\n  const uint32_t ccDelta = ccEvents - beforeCc;\n  const bool correct = reply == (fromSt ? 0x28 : 0x14) &&\n                       stDelta == (fromSt ? 1u : 0u) &&\n                       ccDelta == (fromSt ? 0u : 1u);\n  Serial.printf(\"%s round %d source=%s reply=0x%02X GPIO15 +%lu GPIO18 +%lu\\n\",\n                correct ? \"OK\" : \"FAIL\", round, fromSt ? \"ST\" : \"CC\",\n                reply, (unsigned long)stDelta, (unsigned long)ccDelta);\n  return correct;\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(stCs, OUTPUT);\n  pinMode(ccCs, OUTPUT);\n  digitalWrite(stCs, HIGH);\n  digitalWrite(ccCs, HIGH);\n  pinMode(stIrq, INPUT_PULLDOWN);\n  pinMode(ccGdo0, INPUT_PULLDOWN);\n  SPI.begin(4, 6, 5, -1);\n  delay(1000);\n\n  attachInterrupt(digitalPinToInterrupt(stIrq), onStInterrupt, RISING);\n  attachInterrupt(digitalPinToInterrupt(ccGdo0), onCcInterrupt, RISING);\n  delay(40);\n  if (stEvents != 0 || ccEvents != 0) {\n    Serial.println(\"SCUD HF IRQ FAIL during idle\");\n    return;\n  }\n\n  for (int round = 1; round <= 20; ++round) {\n    const bool stFirst = (round % 2) != 0;\n    if (!checkEvent(stFirst, round) || !checkEvent(!stFirst, round)) {\n      Serial.println(\"SCUD HF IRQ FAIL\");\n      return;\n    }\n  }\n  delay(40);\n  if (stEvents != 20 || ccEvents != 20) {\n    Serial.println(\"SCUD HF IRQ FAIL unexpected extra event\");\n    return;\n  }\n  Serial.println(\"SCUD HF IRQ PASS GPIO15=20 GPIO18=20\");\n}\n\nvoid loop() { delay(100); }\n"
+      }
+    ]
+  }
+}

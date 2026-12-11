@@ -1,0 +1,96 @@
+{
+  "format": "velxio-project",
+  "version": 1,
+  "name": "SCUD rev3c UART",
+  "boards": [
+    {
+      "id": "esp",
+      "name": "SCUD ESP32-S3",
+      "boardKind": "esp32-s3",
+      "x": 80,
+      "y": 100,
+      "activeFileGroupId": "group-esp",
+      "languageMode": "arduino",
+      "serialBaudRate": 115200
+    },
+    {
+      "id": "rp",
+      "name": "SCUD RP2040",
+      "boardKind": "xiao-rp2040",
+      "x": 460,
+      "y": 100,
+      "activeFileGroupId": "group-rp",
+      "languageMode": "arduino",
+      "serialBaudRate": 115200
+    }
+  ],
+  "activeBoardId": "esp",
+  "components": [],
+  "wires": [
+    {
+      "id": "UART_E2R",
+      "start": {
+        "componentId": "esp",
+        "pinName": "38",
+        "x": 200,
+        "y": 180
+      },
+      "end": {
+        "componentId": "rp",
+        "pinName": "D3",
+        "x": 460,
+        "y": 180
+      },
+      "waypoints": [],
+      "color": "#22c55e"
+    },
+    {
+      "id": "UART_R2E",
+      "start": {
+        "componentId": "esp",
+        "pinName": "39",
+        "x": 200,
+        "y": 180
+      },
+      "end": {
+        "componentId": "rp",
+        "pinName": "D2",
+        "x": 460,
+        "y": 180
+      },
+      "waypoints": [],
+      "color": "#f97316"
+    },
+    {
+      "id": "GND",
+      "start": {
+        "componentId": "esp",
+        "pinName": "GND.1",
+        "x": 200,
+        "y": 180
+      },
+      "end": {
+        "componentId": "rp",
+        "pinName": "GND",
+        "x": 460,
+        "y": 180
+      },
+      "waypoints": [],
+      "color": "#333333"
+    }
+  ],
+  "fileGroups": {
+    "group-esp": [
+      {
+        "name": "sketch.ino",
+        "content": "#include <Arduino.h>\n\nHardwareSerial scudLink(1);\n#define SCUD_WOKWI_BENCH 0\n#if SCUD_WOKWI_BENCH\nHardwareSerial virtualPeer(2);\n#endif\n\nconstexpr int trials = 20;\nint sequence = 0;\nbool failed = false;\n\nvoid setup() {\n  Serial.begin(115200);\n  delay(2000);\n  scudLink.begin(115200, SERIAL_8N1, 39, 38);\n#if SCUD_WOKWI_BENCH\n  virtualPeer.begin(115200, SERIAL_8N1, 18, 17);\n#endif\n}\n\nvoid loop() {\n  if (failed || sequence == trials) {\n    delay(100);\n    return;\n  }\n\n  const uint8_t request = 0x40 + sequence;\n  const uint32_t started = millis();\n  bool requestSeen = !SCUD_WOKWI_BENCH;\n  scudLink.write(request);\n\n  while (millis() - started < 250) {\n#if SCUD_WOKWI_BENCH\n    if (virtualPeer.available()) {\n      if (requestSeen || virtualPeer.read() != request) {\n        break;\n      }\n      requestSeen = true;\n      virtualPeer.write(request ^ 0xA5);\n    }\n#endif\n    if (scudLink.available()) {\n      if (!requestSeen || scudLink.read() != (request ^ 0xA5)) {\n        break;\n      }\n      ++sequence;\n      Serial.printf(\"PASS %d/%d\\n\", sequence, trials);\n      if (sequence == trials) {\n        Serial.println(\"SCUD EXACT UART PASS\");\n      }\n      delay(20);\n      return;\n    }\n    delay(1);\n  }\n\n  failed = true;\n  Serial.printf(\"FAIL trial %d: %s\\n\", sequence + 1,\n                requestSeen ? \"return path\" : \"request path\");\n}\n"
+      }
+    ],
+    "group-rp": [
+      {
+        "name": "sketch.ino",
+        "content": "#ifdef Serial\n#undef Serial\n#endif\n// Arduino-Pico core (Earle Philhower). Target: SCUD's bare RP2040.\n#include <Arduino.h>\n\nvoid setup() {\n  Serial1.setTX(28);\n  Serial1.setRX(29);\n  Serial1.begin(115200);\n}\n\nvoid loop() {\n  while (Serial1.available()) {\n    const int request = Serial1.read();\n    if (request >= 0x40 && request < 0x54) {\n      Serial1.write(static_cast<uint8_t>(request ^ 0xA5));\n    }\n  }\n  delay(1);\n}\n"
+      }
+    ]
+  }
+}

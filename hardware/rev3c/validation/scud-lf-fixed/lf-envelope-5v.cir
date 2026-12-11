@@ -1,0 +1,39 @@
+SCUD LF - revised envelope detector and GPIO26, 5 V driver
+.param DRIVE=5 LCOIL=345u RCOIL=10 RDRIVER=7 CINPUT=5p RTEST=1k RDIS=47k CDET=1n
+* Carrier from RP2040; output stage approximated by a 0..DRIVE source.
+VDRV drv 0 PULSE(0 {DRIVE} 50u 20n 20n 3.98u 8u)
+RDRV drv drv_out {RDRIVER}
+R1 drv_out tank 22
+C7 tank 0 4.7n
+LANT tank winding {LCOIL}
+RANT winding 0 {RCOIL}
+* AO3400 off; retain its approximate body diode.
+DBODY 0 tank BODY
+.model BODY D(IS=1n N=1.5 RS=0.15)
+* Synthetic load step, a proxy for a change in reflected antenna load.
+VTEST load_ctrl 0 PULSE(0 1 800u 50n 50n 160u 1m)
+SLOAD tank load load_ctrl 0 LOADSW
+RLOAD load 0 {RTEST}
+.model LOADSW SW(RON=1 ROFF=1e12 VT=0.5 VH=0.1)
+* Proposed detector: direct peak detector with discharge to ground.
+D1 tank env BAT
+.model BAT D(IS=100n N=1.1 RS=2 CJ0=7p)
+RDIS env 0 {RDIS}
+CDET env 0 {CDET}
+* Divider and carrier-ripple low pass, nominal gain 0.6.
+RTOP env filtered 22k
+RBOTTOM filtered 0 33k
+CFILTER filtered 0 4.7n
+* Behavioral unity buffer powered by an ideal 3.3 V rail.
+* Approximate bandwidth; no particular op-amp macromodel is assumed.
+VDD vdd 0 3.3
+BBUFFER target 0 V=max(0,min(v(vdd),v(filtered)))
+RBW target buffered 1k
+CBW buffered 0 160p
+EBUFFER output 0 buffered 0 1
+ROUT output lf_sense 100
+CIN lf_sense 0 {CINPUT}
+RIN lf_sense 0 100Meg
+* The previous comparator branch is omitted from this ADC-only proposal.
+.tran 40n 1.15m 0 20n
+.end

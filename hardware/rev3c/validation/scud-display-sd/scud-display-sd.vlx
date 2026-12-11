@@ -1,0 +1,282 @@
+{
+  "format": "velxio-project",
+  "version": 1,
+  "name": "SCUD rev3c ST7789 and microSD",
+  "boards": [
+    {
+      "id": "esp",
+      "name": "SCUD ESP32-S3",
+      "boardKind": "esp32-s3",
+      "x": 80,
+      "y": 80,
+      "activeFileGroupId": "group-esp",
+      "languageMode": "arduino",
+      "serialBaudRate": 115200
+    }
+  ],
+  "activeBoardId": "esp",
+  "components": [
+    {
+      "id": "lcd",
+      "metadataId": "pro-st7789",
+      "x": 390,
+      "y": 60,
+      "properties": {}
+    },
+    {
+      "id": "sd",
+      "metadataId": "microsd-card",
+      "x": 390,
+      "y": 380,
+      "properties": {}
+    }
+  ],
+  "wires": [
+    {
+      "id": "lcd-SCL",
+      "start": {
+        "componentId": "esp",
+        "pinName": "1",
+        "x": 190,
+        "y": 160
+      },
+      "end": {
+        "componentId": "lcd",
+        "pinName": "SCL",
+        "x": 390,
+        "y": 60
+      },
+      "waypoints": [],
+      "color": "#eab308"
+    },
+    {
+      "id": "lcd-SDA",
+      "start": {
+        "componentId": "esp",
+        "pinName": "42",
+        "x": 190,
+        "y": 160
+      },
+      "end": {
+        "componentId": "lcd",
+        "pinName": "SDA",
+        "x": 390,
+        "y": 60
+      },
+      "waypoints": [],
+      "color": "#22c55e"
+    },
+    {
+      "id": "lcd-CS",
+      "start": {
+        "componentId": "esp",
+        "pinName": "3",
+        "x": 190,
+        "y": 160
+      },
+      "end": {
+        "componentId": "lcd",
+        "pinName": "CS",
+        "x": 390,
+        "y": 60
+      },
+      "waypoints": [],
+      "color": "#a855f7"
+    },
+    {
+      "id": "lcd-DC",
+      "start": {
+        "componentId": "esp",
+        "pinName": "45",
+        "x": 190,
+        "y": 160
+      },
+      "end": {
+        "componentId": "lcd",
+        "pinName": "DC",
+        "x": 390,
+        "y": 60
+      },
+      "waypoints": [],
+      "color": "#a855f7"
+    },
+    {
+      "id": "lcd-RES",
+      "start": {
+        "componentId": "esp",
+        "pinName": "9",
+        "x": 190,
+        "y": 160
+      },
+      "end": {
+        "componentId": "lcd",
+        "pinName": "RES",
+        "x": 390,
+        "y": 60
+      },
+      "waypoints": [],
+      "color": "#a855f7"
+    },
+    {
+      "id": "lcd-BLK",
+      "start": {
+        "componentId": "esp",
+        "pinName": "10",
+        "x": 190,
+        "y": 160
+      },
+      "end": {
+        "componentId": "lcd",
+        "pinName": "BLK",
+        "x": 390,
+        "y": 60
+      },
+      "waypoints": [],
+      "color": "#a855f7"
+    },
+    {
+      "id": "lcd-VCC",
+      "start": {
+        "componentId": "esp",
+        "pinName": "3V3",
+        "x": 190,
+        "y": 160
+      },
+      "end": {
+        "componentId": "lcd",
+        "pinName": "VCC",
+        "x": 390,
+        "y": 60
+      },
+      "waypoints": [],
+      "color": "#ef4444"
+    },
+    {
+      "id": "lcd-GND",
+      "start": {
+        "componentId": "esp",
+        "pinName": "GND.1",
+        "x": 190,
+        "y": 160
+      },
+      "end": {
+        "componentId": "lcd",
+        "pinName": "GND",
+        "x": 390,
+        "y": 60
+      },
+      "waypoints": [],
+      "color": "#374151"
+    },
+    {
+      "id": "sd-SCK",
+      "start": {
+        "componentId": "esp",
+        "pinName": "1",
+        "x": 190,
+        "y": 160
+      },
+      "end": {
+        "componentId": "sd",
+        "pinName": "SCK",
+        "x": 390,
+        "y": 380
+      },
+      "waypoints": [],
+      "color": "#eab308"
+    },
+    {
+      "id": "sd-DI",
+      "start": {
+        "componentId": "esp",
+        "pinName": "42",
+        "x": 190,
+        "y": 160
+      },
+      "end": {
+        "componentId": "sd",
+        "pinName": "DI",
+        "x": 390,
+        "y": 380
+      },
+      "waypoints": [],
+      "color": "#22c55e"
+    },
+    {
+      "id": "sd-DO",
+      "start": {
+        "componentId": "esp",
+        "pinName": "41",
+        "x": 190,
+        "y": 160
+      },
+      "end": {
+        "componentId": "sd",
+        "pinName": "DO",
+        "x": 390,
+        "y": 380
+      },
+      "waypoints": [],
+      "color": "#3b82f6"
+    },
+    {
+      "id": "sd-CS",
+      "start": {
+        "componentId": "esp",
+        "pinName": "40",
+        "x": 190,
+        "y": 160
+      },
+      "end": {
+        "componentId": "sd",
+        "pinName": "CS",
+        "x": 390,
+        "y": 380
+      },
+      "waypoints": [],
+      "color": "#a855f7"
+    },
+    {
+      "id": "sd-VCC",
+      "start": {
+        "componentId": "esp",
+        "pinName": "3V3",
+        "x": 190,
+        "y": 160
+      },
+      "end": {
+        "componentId": "sd",
+        "pinName": "VCC",
+        "x": 390,
+        "y": 380
+      },
+      "waypoints": [],
+      "color": "#ef4444"
+    },
+    {
+      "id": "sd-GND",
+      "start": {
+        "componentId": "esp",
+        "pinName": "GND.1",
+        "x": 190,
+        "y": 160
+      },
+      "end": {
+        "componentId": "sd",
+        "pinName": "GND",
+        "x": 390,
+        "y": 380
+      },
+      "waypoints": [],
+      "color": "#374151"
+    }
+  ],
+  "fileGroups": {
+    "group-esp": [
+      {
+        "name": "sketch.ino",
+        "content": "#include <SPI.h>\n#include <SD.h>\n\nconstexpr int lcdCs = 3;\nconstexpr int lcdDc = 45;\nconstexpr int lcdReset = 9;\nconstexpr int lcdBacklight = 10;\nconstexpr int sdCs = 40;\nconstexpr int sck = 1;\nconstexpr int mosi = 42;\nconstexpr int miso = 41;\nSPISettings lcdSpi(4000000, MSBFIRST, SPI_MODE0);\n\nvoid lcdWrite(uint8_t command, const uint8_t *data = nullptr, size_t count = 0) {\n  SPI.beginTransaction(lcdSpi);\n  digitalWrite(lcdCs, LOW);\n  digitalWrite(lcdDc, LOW);\n  SPI.transfer(command);\n  digitalWrite(lcdDc, HIGH);\n  for (size_t i = 0; i < count; ++i) SPI.transfer(data[i]);\n  digitalWrite(lcdCs, HIGH);\n  SPI.endTransaction();\n}\n\nvoid box(int x, int y, int width, int height, uint16_t color) {\n  const int right = x + width - 1;\n  const int bottom = y + height - 1;\n  const uint8_t columns[] = {0, uint8_t(x), 0, uint8_t(right)};\n  const uint8_t rows[] = {uint8_t(y >> 8), uint8_t(y), uint8_t(bottom >> 8), uint8_t(bottom)};\n  lcdWrite(0x2A, columns, sizeof(columns));\n  lcdWrite(0x2B, rows, sizeof(rows));\n  SPI.beginTransaction(lcdSpi);\n  digitalWrite(lcdCs, LOW);\n  digitalWrite(lcdDc, LOW);\n  SPI.transfer(0x2C);\n  digitalWrite(lcdDc, HIGH);\n  uint8_t pixels[240];\n  for (int column = 0; column < width; ++column) {\n    pixels[2 * column] = color >> 8;\n    pixels[2 * column + 1] = color & 0xFF;\n  }\n  for (int row = 0; row < height; ++row) SPI.writeBytes(pixels, 2 * width);\n  digitalWrite(lcdCs, HIGH);\n  SPI.endTransaction();\n}\n\nvoid drawPattern() {\n  const uint8_t rgb565 = 0x55;\n  const uint8_t orientation = 0x00;\n  lcdWrite(0x11); // Sleep out\n  delay(120);\n  lcdWrite(0x3A, &rgb565, 1);\n  lcdWrite(0x36, &orientation, 1);\n  lcdWrite(0x21); // Inversion required by the simulated IPS module\n  lcdWrite(0x29); // Display on\n  box(24, 50, 96, 80, 0xF800);\n  box(120, 50, 96, 80, 0x07E0);\n  box(24, 130, 96, 80, 0x001F);\n  box(120, 130, 96, 80, 0xFFE0);\n  Serial.println(\"SCUD LCD PATTERN SENT\");\n}\n\nbool verifySd() {\n  constexpr char path[] = \"/scud-test.txt\";\n  constexpr char expected[] = \"SCUD rev3c: shared SPI file test\\n\";\n  if (!SD.begin(sdCs, SPI, 4000000)) {\n    Serial.println(\"SCUD SD FAIL mount\");\n    return false;\n  }\n  File file = SD.open(path, FILE_WRITE);\n  if (!file) {\n    Serial.println(\"SCUD SD FAIL open for write\");\n    return false;\n  }\n  size_t written = file.write(reinterpret_cast<const uint8_t *>(expected), sizeof(expected) - 1);\n  file.close();\n  file = SD.open(path, FILE_READ);\n  char received[sizeof(expected)] = {};\n  if (!file || written != sizeof(expected) - 1 || file.size() != written ||\n      file.read(reinterpret_cast<uint8_t *>(received), written) != written ||\n      memcmp(expected, received, written) != 0) {\n    Serial.println(\"SCUD SD FAIL compare\");\n    return false;\n  }\n  file.close();\n  Serial.printf(\"SCUD SD PASS %s %u bytes: %s\", path, (unsigned)written, received);\n  return true;\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(lcdCs, OUTPUT);\n  pinMode(sdCs, OUTPUT);\n  pinMode(lcdDc, OUTPUT);\n  pinMode(lcdReset, OUTPUT);\n  pinMode(lcdBacklight, OUTPUT);\n  digitalWrite(lcdCs, HIGH);\n  digitalWrite(sdCs, HIGH);\n  digitalWrite(lcdBacklight, HIGH);\n  digitalWrite(lcdReset, LOW);\n  delay(20);\n  digitalWrite(lcdReset, HIGH);\n  delay(120);\n  SPI.begin(sck, miso, mosi, -1);\n\n  drawPattern();\n  if (verifySd()) {\n    box(105, 115, 30, 30, 0xFFFF);\n    Serial.println(\"SCUD LCD POST-SD MARKER SENT\");\n  }\n}\n\nvoid loop() { delay(100); }\n"
+      }
+    ]
+  }
+}

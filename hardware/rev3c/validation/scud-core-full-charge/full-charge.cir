@@ -1,0 +1,72 @@
+SCUD Core rev3c - full charge with Littelfuse 1206L110/16WR
+* Same charger, cell, supply impedance and SW5 load as coupled.cir.
+* Datasheet hold-current check uses ambient near the part, not die temperature.
+* In the holding region F1 is represented by resistance, with R1max
+* at 20 C as a reference and 2x R1max as a separate stress assumption.
+* The vendor does not specify R(T), so the doubled value is not a hot bound.
+* F1 current and its margin below the tabulated hold current are recorded.
+.subckt core usb bus bat charge en batt_i fuse_i margin standby ocv tj params: load=0 r_fuse=0.21 i_hold=1.1 initial=3.1 ambient=20 theta_ja=80
+Rsource usb vbus_c 0.05
+Vsense vbus_c f1 0
+Rf1 f1 bus {r_fuse}
+Bfuse_i fuse_i 0 V={i(Vsense)}
+Bmargin margin 0 V={i_hold-abs(i(Vsense))}
+Vone one 0 1
+C10 bus 0 1u
+R13 bus therm 10k
+R14 therm 0 10k
+* Typical absolute UVLO 3.7 V rising / 3.5 V falling.
+Suv one uv bus 0 uvlo off
+Ruv uv 0 1k
+.model uvlo sw(ron=0.01 roff=1e12 vt=3.6 vh=0.1)
+* Typical VCC-BAT lockout: start at 100 mV, stop at 30 mV.
+Bhead head 0 V={v(bus,bat)}
+Rfilter head head_filtered 1k
+Cfilter head_filtered 0 0.5u
+Sdelta uv en head_filtered 0 delta off
+Ren en 0 1k
+.model delta sw(ron=0.01 roff=1e12 vt=0.065 vh=0.035)
+Rsoft en soft 1k
+Csoft soft 0 1u
+* Cell surrogate: 3000 F effective near-linear OCV and 0.12 ohm series.
+* Precharge threshold uses the datasheet typical 2.9 V with 80 mV hysteresis.
+Sfast one fast bat 0 trickle off
+Rfast fast 0 1k
+.model trickle sw(ron=0.01 roff=1e12 vt=2.86 vh=0.04)
+Bcc cc 0 V={0.058+0.522*v(fast)}
+Bcv cv 0 V={max(0,200*(4.2-v(bat)))}
+* Quasi-static thermal foldback at 145 C. Board theta_ja is assumed.
+Bthermal thermal 0 V={(145-ambient)/(theta_ja*max(0.01,v(head)))}
+Bjunction tj 0 V={ambient+theta_ja*max(0,v(head))*v(charge)}
+Bavailable available 0 V={max(0,min(v(cc),min(v(cv),min(v(thermal),v(head)/0.65))))}
+* Qualify completion in CV, exclude UVLO and precharge.
+* Retain standby until BAT drops below 4.05 V or the input is lost.
+Btermination detector 0 V={u(v(en)-0.5)*max(u(v(standby)-0.5)*u(v(bat)-4.05),u(v(fast)-0.5)*u(0.058-v(cv))*u(0.058-v(available)))}
+Rtermination detector standby 2.597k
+Ctermination standby 0 1u
+Bcharge charge 0 V={v(soft)*v(available)*(1-u(v(standby)-0.5))}
+Bpass bus bat I={v(charge)}
+Baux bus 0 I={55u+v(en)*min(0.003,max(0,(v(bus)-1.8)/1000))}
+C11 bat 0 10u
+Iload bat 0 {load}
+Vcell_i bat bcell 0
+Bbatt_i batt_i 0 V={i(Vcell_i)}
+Rcell bcell ocv 0.12
+Ccell ocv 0 3000 ic={initial}
+.ends
+
+Vusb5 usb5 0 PWL(0 0 1m 5)
+Vusb475 usb475 0 PWL(0 0 1m 4.75)
+Xnominal_off usb5 nominal_off_bus nominal_off_bat nominal_off_charge nominal_off_en nominal_off_cell_i nominal_off_fuse_i nominal_off_margin nominal_off_standby nominal_off_ocv nominal_off_tj core 
+Xnominal_on usb5 nominal_on_bus nominal_on_bat nominal_on_charge nominal_on_en nominal_on_cell_i nominal_on_fuse_i nominal_on_margin nominal_on_standby nominal_on_ocv nominal_on_tj core load=0.308
+Xhot_off usb475 hot_off_bus hot_off_bat hot_off_charge hot_off_en hot_off_cell_i hot_off_fuse_i hot_off_margin hot_off_standby hot_off_ocv hot_off_tj core r_fuse=0.42 i_hold=0.65 ambient=70
+Xhot_on usb475 hot_on_bus hot_on_bat hot_on_charge hot_on_en hot_on_cell_i hot_on_fuse_i hot_on_margin hot_on_standby hot_on_ocv hot_on_tj core load=0.308 r_fuse=0.42 i_hold=0.65 ambient=70
+Xdeep_off usb5 deep_off_bus deep_off_bat deep_off_charge deep_off_en deep_off_cell_i deep_off_fuse_i deep_off_margin deep_off_standby deep_off_ocv deep_off_tj core initial=2.8
+.tran 1 28800 uic
+.control
+run
+set wr_vecnames
+set wr_singlescale
+wrdata results.tsv v(nominal_off_bus) v(nominal_off_bat) v(nominal_off_charge) v(nominal_off_en) v(nominal_off_cell_i) v(nominal_off_fuse_i) v(nominal_off_margin) v(nominal_off_standby) v(nominal_off_ocv) v(nominal_off_tj) v(nominal_on_bus) v(nominal_on_bat) v(nominal_on_charge) v(nominal_on_en) v(nominal_on_cell_i) v(nominal_on_fuse_i) v(nominal_on_margin) v(nominal_on_standby) v(nominal_on_ocv) v(nominal_on_tj) v(hot_off_bus) v(hot_off_bat) v(hot_off_charge) v(hot_off_en) v(hot_off_cell_i) v(hot_off_fuse_i) v(hot_off_margin) v(hot_off_standby) v(hot_off_ocv) v(hot_off_tj) v(hot_on_bus) v(hot_on_bat) v(hot_on_charge) v(hot_on_en) v(hot_on_cell_i) v(hot_on_fuse_i) v(hot_on_margin) v(hot_on_standby) v(hot_on_ocv) v(hot_on_tj) v(deep_off_bus) v(deep_off_bat) v(deep_off_charge) v(deep_off_en) v(deep_off_cell_i) v(deep_off_fuse_i) v(deep_off_margin) v(deep_off_standby) v(deep_off_ocv) v(deep_off_tj)
+.endc
+.end

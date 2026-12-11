@@ -1,0 +1,66 @@
+SCUD HF rev3c - assembly sensitivity
+* Geometry-derived estimate, not measured: L=0.94uH, R=1.6 ohm at RF, C=8pF.
+* ANT coil 36 x 32 mm centerline outer turn, four turns, 0.8 mm conductor.
+* RFO model: complementary 0..3.3 V square waves, 2.7 ohm per output.
+* AC source magnitude per output is the square-wave fundamental peak.
+* AGDC bias is a fixed 1.5 V; each RFI is modeled as 12k and 3pF.
+.subckt antenna txp txn portp portn antp antn rxp rxn params: coil_l=940n coil_r=1.6 coil_c=8p current_pcb=0
+Rrfo1 txp portp 2.7
+Rrfo2 txn portn 2.7
+Vtest1 portp inp 0
+Vtest2 portn inn 0
+Remc1 inp l_in_p 0.35
+Remc2 inn l_in_n 0.35
+Lemc1 l_in_p ep 180n
+Lemc2 l_in_n en 180n
+Cemc1 ep 0 {180p*(1-current_pcb)+1e-18}
+Cemc2 en 0 {180p*(1-current_pcb)+1e-18}
+Cseries1 ep antp 100p
+Cseries2 en antn 100p
+* In the routed baseline there is no series capacitor or separate EMC shunt.
+Bbypass1 ep antp I={current_pcb*v(ep,antp)/0.001}
+Bbypass2 en antn I={current_pcb*v(en,antn)/0.001}
+Cmatch1 antp 0 150p
+Cmatch2 antn 0 150p
+Rdamp antp antn {2200+1e12*current_pcb}
+Lcoil antp loss {coil_l}
+Rcoil loss antn {coil_r}
+Ccoil antp antn {coil_c}
+Rdc1 antp 0 1G
+Rdc2 antn 0 1G
+Ctop1 antp rxp 15p
+Ctop2 antn rxn 15p
+Cbottom1 rxp 0 {180p*(1-current_pcb)+3p}
+Cbottom2 rxn 0 {180p*(1-current_pcb)+3p}
+Vagd agd 0 1.5
+Rrfi1 rxp agd 12k
+Rrfi2 rxn agd 12k
+.ends
+Vtxp txp 0 dc 0 ac 2.10084525 0 pulse(0 3.3 0 1n 1n 35.873156n 73.746313n)
+Vtxn txn 0 dc 3.3 ac 2.10084525 180 pulse(3.3 0 0 1n 1n 35.873156n 73.746313n)
+
+Xbare txp txn bare_pp bare_pn bare_ap bare_an bare_rp bare_rn antenna coil_l=0.94u coil_r=1.6 coil_c=8p
+Xbattery_only txp txn battery_only_pp battery_only_pn battery_only_ap battery_only_an battery_only_rp battery_only_rn antenna coil_l=0.8498852000415751u coil_r=1.6633757647976275 coil_c=8p
+Xmetal_no_ferrite txp txn metal_no_ferrite_pp metal_no_ferrite_pn metal_no_ferrite_ap metal_no_ferrite_an metal_no_ferrite_rp metal_no_ferrite_rn antenna coil_l=0.8100075791888379u coil_r=1.6941126179279626 coil_c=8p
+Xmetal_no_ferrite_lf_short txp txn metal_no_ferrite_lf_short_pp metal_no_ferrite_lf_short_pn metal_no_ferrite_lf_short_ap metal_no_ferrite_lf_short_an metal_no_ferrite_lf_short_rp metal_no_ferrite_lf_short_rn antenna coil_l=0.3181474735075267u coil_r=2.1173423543184313 coil_c=8p
+Xshielded_low_L txp txn shielded_low_L_pp shielded_low_L_pn shielded_low_L_ap shielded_low_L_an shielded_low_L_rp shielded_low_L_rn antenna coil_l=0.9336051591534991u coil_r=1.6402432178499793 coil_c=8p
+Xshielded_mid_L txp txn shielded_mid_L_pp shielded_mid_L_pn shielded_mid_L_ap shielded_mid_L_an shielded_mid_L_rp shielded_mid_L_rn antenna coil_l=1.027605159153499u coil_r=1.6402432178499793 coil_c=8p
+Xshielded_high_L txp txn shielded_high_L_pp shielded_high_L_pn shielded_high_L_ap shielded_high_L_an shielded_high_L_rp shielded_high_L_rn antenna coil_l=1.1216051591534988u coil_r=1.6402432178499793 coil_c=8p
+Xshielded_mid_L_plus_C txp txn shielded_mid_L_plus_C_pp shielded_mid_L_plus_C_pn shielded_mid_L_plus_C_ap shielded_mid_L_plus_C_an shielded_mid_L_plus_C_rp shielded_mid_L_plus_C_rn antenna coil_l=1.027605159153499u coil_r=1.6402432178499793 coil_c=12p
+.control
+set wr_vecnames
+set wr_singlescale
+ac lin 4501 8Meg 26Meg
+let z_bare=(v(bare_pp)-v(bare_pn))/i(v.xbare.vtest1)
+let z_battery_only=(v(battery_only_pp)-v(battery_only_pn))/i(v.xbattery_only.vtest1)
+let z_metal_no_ferrite=(v(metal_no_ferrite_pp)-v(metal_no_ferrite_pn))/i(v.xmetal_no_ferrite.vtest1)
+let z_metal_no_ferrite_lf_short=(v(metal_no_ferrite_lf_short_pp)-v(metal_no_ferrite_lf_short_pn))/i(v.xmetal_no_ferrite_lf_short.vtest1)
+let z_shielded_low_L=(v(shielded_low_L_pp)-v(shielded_low_L_pn))/i(v.xshielded_low_L.vtest1)
+let z_shielded_mid_L=(v(shielded_mid_L_pp)-v(shielded_mid_L_pn))/i(v.xshielded_mid_L.vtest1)
+let z_shielded_high_L=(v(shielded_high_L_pp)-v(shielded_high_L_pn))/i(v.xshielded_high_L.vtest1)
+let z_shielded_mid_L_plus_C=(v(shielded_mid_L_plus_C_pp)-v(shielded_mid_L_plus_C_pn))/i(v.xshielded_mid_L_plus_C.vtest1)
+wrdata ac.tsv real(z_bare) imag(z_bare) real(z_battery_only) imag(z_battery_only) real(z_metal_no_ferrite) imag(z_metal_no_ferrite) real(z_metal_no_ferrite_lf_short) imag(z_metal_no_ferrite_lf_short) real(z_shielded_low_L) imag(z_shielded_low_L) real(z_shielded_mid_L) imag(z_shielded_mid_L) real(z_shielded_high_L) imag(z_shielded_high_L) real(z_shielded_mid_L_plus_C) imag(z_shielded_mid_L_plus_C)
+tran 0.7n 4u 3u 0.7n
+wrdata tran.tsv v(bare_rp) v(bare_rn) v(battery_only_rp) v(battery_only_rn) v(metal_no_ferrite_rp) v(metal_no_ferrite_rn) v(metal_no_ferrite_lf_short_rp) v(metal_no_ferrite_lf_short_rn) v(shielded_low_L_rp) v(shielded_low_L_rn) v(shielded_mid_L_rp) v(shielded_mid_L_rn) v(shielded_high_L_rp) v(shielded_high_L_rn) v(shielded_mid_L_plus_C_rp) v(shielded_mid_L_plus_C_rn)
+.endc
+.end

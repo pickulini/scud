@@ -1,0 +1,166 @@
+SCUD HF rev3c - differential NFC antenna and RFI circuits
+* Geometry-derived estimate, not measured: L=0.94uH, R=1.6 ohm at RF, C=8pF.
+* ANT coil 36 x 32 mm centerline outer turn, four turns, 0.8 mm conductor.
+* RFO model: complementary 0..3.3 V square waves, 2.7 ohm per output.
+* AC source magnitude per output is the square-wave fundamental peak.
+* AGDC bias is a fixed 1.5 V; each RFI is modeled as 12k and 3pF.
+.subckt antenna txp txn portp portn antp antn rxp rxn params: coil_l=940n coil_r=1.6 coil_c=8p current_pcb=0
+Rrfo1 txp portp 2.7
+Rrfo2 txn portn 2.7
+Vtest1 portp inp 0
+Vtest2 portn inn 0
+Remc1 inp l_in_p 0.35
+Remc2 inn l_in_n 0.35
+Lemc1 l_in_p ep 180n
+Lemc2 l_in_n en 180n
+Cemc1 ep 0 {180p*(1-current_pcb)+1e-18}
+Cemc2 en 0 {180p*(1-current_pcb)+1e-18}
+Cseries1 ep antp 100p
+Cseries2 en antn 100p
+* In the routed baseline there is no series capacitor or separate EMC shunt.
+Bbypass1 ep antp I={current_pcb*v(ep,antp)/0.001}
+Bbypass2 en antn I={current_pcb*v(en,antn)/0.001}
+Cmatch1 antp 0 150p
+Cmatch2 antn 0 150p
+Rdamp antp antn {2200+1e12*current_pcb}
+Lcoil antp loss {coil_l}
+Rcoil loss antn {coil_r}
+Ccoil antp antn {coil_c}
+Rdc1 antp 0 1G
+Rdc2 antn 0 1G
+Ctop1 antp rxp 15p
+Ctop2 antn rxn 15p
+Cbottom1 rxp 0 {180p*(1-current_pcb)+3p}
+Cbottom2 rxn 0 {180p*(1-current_pcb)+3p}
+Vagd agd 0 1.5
+Rrfi1 rxp agd 12k
+Rrfi2 rxn agd 12k
+.ends
+Vtxp txp 0 dc 0 ac 2.10084525 0 pulse(0 3.3 0 1n 1n 35.873156n 73.746313n)
+Vtxn txn 0 dc 3.3 ac 2.10084525 180 pulse(3.3 0 0 1n 1n 35.873156n 73.746313n)
+
+Xnominal txp txn nominal_pp nominal_pn nominal_ap nominal_an nominal_rp nominal_rn antenna coil_l=0.94u coil_r=1.6 coil_c=8p current_pcb=0
+Xpcb txp txn pcb_pp pcb_pn pcb_ap pcb_an pcb_rp pcb_rn antenna coil_l=0.94u coil_r=1.6 coil_c=8p current_pcb=1
+Xc1 txp txn c1_pp c1_pn c1_ap c1_an c1_rp c1_rn antenna coil_l=0.8u coil_r=1 coil_c=4p current_pcb=0
+Xc2 txp txn c2_pp c2_pn c2_ap c2_an c2_rp c2_rn antenna coil_l=0.8u coil_r=1 coil_c=8p current_pcb=0
+Xc3 txp txn c3_pp c3_pn c3_ap c3_an c3_rp c3_rn antenna coil_l=0.8u coil_r=1 coil_c=12p current_pcb=0
+Xc4 txp txn c4_pp c4_pn c4_ap c4_an c4_rp c4_rn antenna coil_l=0.8u coil_r=1.6 coil_c=4p current_pcb=0
+Xc5 txp txn c5_pp c5_pn c5_ap c5_an c5_rp c5_rn antenna coil_l=0.8u coil_r=1.6 coil_c=8p current_pcb=0
+Xc6 txp txn c6_pp c6_pn c6_ap c6_an c6_rp c6_rn antenna coil_l=0.8u coil_r=1.6 coil_c=12p current_pcb=0
+Xc7 txp txn c7_pp c7_pn c7_ap c7_an c7_rp c7_rn antenna coil_l=0.8u coil_r=2.4 coil_c=4p current_pcb=0
+Xc8 txp txn c8_pp c8_pn c8_ap c8_an c8_rp c8_rn antenna coil_l=0.8u coil_r=2.4 coil_c=8p current_pcb=0
+Xc9 txp txn c9_pp c9_pn c9_ap c9_an c9_rp c9_rn antenna coil_l=0.8u coil_r=2.4 coil_c=12p current_pcb=0
+Xc10 txp txn c10_pp c10_pn c10_ap c10_an c10_rp c10_rn antenna coil_l=0.94u coil_r=1 coil_c=4p current_pcb=0
+Xc11 txp txn c11_pp c11_pn c11_ap c11_an c11_rp c11_rn antenna coil_l=0.94u coil_r=1 coil_c=8p current_pcb=0
+Xc12 txp txn c12_pp c12_pn c12_ap c12_an c12_rp c12_rn antenna coil_l=0.94u coil_r=1 coil_c=12p current_pcb=0
+Xc13 txp txn c13_pp c13_pn c13_ap c13_an c13_rp c13_rn antenna coil_l=0.94u coil_r=1.6 coil_c=4p current_pcb=0
+Xc14 txp txn c14_pp c14_pn c14_ap c14_an c14_rp c14_rn antenna coil_l=0.94u coil_r=1.6 coil_c=8p current_pcb=0
+Xc15 txp txn c15_pp c15_pn c15_ap c15_an c15_rp c15_rn antenna coil_l=0.94u coil_r=1.6 coil_c=12p current_pcb=0
+Xc16 txp txn c16_pp c16_pn c16_ap c16_an c16_rp c16_rn antenna coil_l=0.94u coil_r=2.4 coil_c=4p current_pcb=0
+Xc17 txp txn c17_pp c17_pn c17_ap c17_an c17_rp c17_rn antenna coil_l=0.94u coil_r=2.4 coil_c=8p current_pcb=0
+Xc18 txp txn c18_pp c18_pn c18_ap c18_an c18_rp c18_rn antenna coil_l=0.94u coil_r=2.4 coil_c=12p current_pcb=0
+Xc19 txp txn c19_pp c19_pn c19_ap c19_an c19_rp c19_rn antenna coil_l=1.08u coil_r=1 coil_c=4p current_pcb=0
+Xc20 txp txn c20_pp c20_pn c20_ap c20_an c20_rp c20_rn antenna coil_l=1.08u coil_r=1 coil_c=8p current_pcb=0
+Xc21 txp txn c21_pp c21_pn c21_ap c21_an c21_rp c21_rn antenna coil_l=1.08u coil_r=1 coil_c=12p current_pcb=0
+Xc22 txp txn c22_pp c22_pn c22_ap c22_an c22_rp c22_rn antenna coil_l=1.08u coil_r=1.6 coil_c=4p current_pcb=0
+Xc23 txp txn c23_pp c23_pn c23_ap c23_an c23_rp c23_rn antenna coil_l=1.08u coil_r=1.6 coil_c=8p current_pcb=0
+Xc24 txp txn c24_pp c24_pn c24_ap c24_an c24_rp c24_rn antenna coil_l=1.08u coil_r=1.6 coil_c=12p current_pcb=0
+Xc25 txp txn c25_pp c25_pn c25_ap c25_an c25_rp c25_rn antenna coil_l=1.08u coil_r=2.4 coil_c=4p current_pcb=0
+Xc26 txp txn c26_pp c26_pn c26_ap c26_an c26_rp c26_rn antenna coil_l=1.08u coil_r=2.4 coil_c=8p current_pcb=0
+Xc27 txp txn c27_pp c27_pn c27_ap c27_an c27_rp c27_rn antenna coil_l=1.08u coil_r=2.4 coil_c=12p current_pcb=0
+.control
+set wr_vecnames
+set wr_singlescale
+ac lin 4001 8Meg 24Meg
+let z_nominal = (v(nominal_pp)-v(nominal_pn))/i(v.xnominal.vtest1)
+let z_pcb = (v(pcb_pp)-v(pcb_pn))/i(v.xpcb.vtest1)
+let z_c1 = (v(c1_pp)-v(c1_pn))/i(v.xc1.vtest1)
+let z_c2 = (v(c2_pp)-v(c2_pn))/i(v.xc2.vtest1)
+let z_c3 = (v(c3_pp)-v(c3_pn))/i(v.xc3.vtest1)
+let z_c4 = (v(c4_pp)-v(c4_pn))/i(v.xc4.vtest1)
+let z_c5 = (v(c5_pp)-v(c5_pn))/i(v.xc5.vtest1)
+let z_c6 = (v(c6_pp)-v(c6_pn))/i(v.xc6.vtest1)
+let z_c7 = (v(c7_pp)-v(c7_pn))/i(v.xc7.vtest1)
+let z_c8 = (v(c8_pp)-v(c8_pn))/i(v.xc8.vtest1)
+let z_c9 = (v(c9_pp)-v(c9_pn))/i(v.xc9.vtest1)
+let z_c10 = (v(c10_pp)-v(c10_pn))/i(v.xc10.vtest1)
+let z_c11 = (v(c11_pp)-v(c11_pn))/i(v.xc11.vtest1)
+let z_c12 = (v(c12_pp)-v(c12_pn))/i(v.xc12.vtest1)
+let z_c13 = (v(c13_pp)-v(c13_pn))/i(v.xc13.vtest1)
+let z_c14 = (v(c14_pp)-v(c14_pn))/i(v.xc14.vtest1)
+let z_c15 = (v(c15_pp)-v(c15_pn))/i(v.xc15.vtest1)
+let z_c16 = (v(c16_pp)-v(c16_pn))/i(v.xc16.vtest1)
+let z_c17 = (v(c17_pp)-v(c17_pn))/i(v.xc17.vtest1)
+let z_c18 = (v(c18_pp)-v(c18_pn))/i(v.xc18.vtest1)
+let z_c19 = (v(c19_pp)-v(c19_pn))/i(v.xc19.vtest1)
+let z_c20 = (v(c20_pp)-v(c20_pn))/i(v.xc20.vtest1)
+let z_c21 = (v(c21_pp)-v(c21_pn))/i(v.xc21.vtest1)
+let z_c22 = (v(c22_pp)-v(c22_pn))/i(v.xc22.vtest1)
+let z_c23 = (v(c23_pp)-v(c23_pn))/i(v.xc23.vtest1)
+let z_c24 = (v(c24_pp)-v(c24_pn))/i(v.xc24.vtest1)
+let z_c25 = (v(c25_pp)-v(c25_pn))/i(v.xc25.vtest1)
+let z_c26 = (v(c26_pp)-v(c26_pn))/i(v.xc26.vtest1)
+let z_c27 = (v(c27_pp)-v(c27_pn))/i(v.xc27.vtest1)
+let a_nominal = 2*mag(v(nominal_ap,nominal_an))
+let r_nominal = 2*mag(v(nominal_rp))
+let a_pcb = 2*mag(v(pcb_ap,pcb_an))
+let r_pcb = 2*mag(v(pcb_rp))
+let a_c1 = 2*mag(v(c1_ap,c1_an))
+let r_c1 = 2*mag(v(c1_rp))
+let a_c2 = 2*mag(v(c2_ap,c2_an))
+let r_c2 = 2*mag(v(c2_rp))
+let a_c3 = 2*mag(v(c3_ap,c3_an))
+let r_c3 = 2*mag(v(c3_rp))
+let a_c4 = 2*mag(v(c4_ap,c4_an))
+let r_c4 = 2*mag(v(c4_rp))
+let a_c5 = 2*mag(v(c5_ap,c5_an))
+let r_c5 = 2*mag(v(c5_rp))
+let a_c6 = 2*mag(v(c6_ap,c6_an))
+let r_c6 = 2*mag(v(c6_rp))
+let a_c7 = 2*mag(v(c7_ap,c7_an))
+let r_c7 = 2*mag(v(c7_rp))
+let a_c8 = 2*mag(v(c8_ap,c8_an))
+let r_c8 = 2*mag(v(c8_rp))
+let a_c9 = 2*mag(v(c9_ap,c9_an))
+let r_c9 = 2*mag(v(c9_rp))
+let a_c10 = 2*mag(v(c10_ap,c10_an))
+let r_c10 = 2*mag(v(c10_rp))
+let a_c11 = 2*mag(v(c11_ap,c11_an))
+let r_c11 = 2*mag(v(c11_rp))
+let a_c12 = 2*mag(v(c12_ap,c12_an))
+let r_c12 = 2*mag(v(c12_rp))
+let a_c13 = 2*mag(v(c13_ap,c13_an))
+let r_c13 = 2*mag(v(c13_rp))
+let a_c14 = 2*mag(v(c14_ap,c14_an))
+let r_c14 = 2*mag(v(c14_rp))
+let a_c15 = 2*mag(v(c15_ap,c15_an))
+let r_c15 = 2*mag(v(c15_rp))
+let a_c16 = 2*mag(v(c16_ap,c16_an))
+let r_c16 = 2*mag(v(c16_rp))
+let a_c17 = 2*mag(v(c17_ap,c17_an))
+let r_c17 = 2*mag(v(c17_rp))
+let a_c18 = 2*mag(v(c18_ap,c18_an))
+let r_c18 = 2*mag(v(c18_rp))
+let a_c19 = 2*mag(v(c19_ap,c19_an))
+let r_c19 = 2*mag(v(c19_rp))
+let a_c20 = 2*mag(v(c20_ap,c20_an))
+let r_c20 = 2*mag(v(c20_rp))
+let a_c21 = 2*mag(v(c21_ap,c21_an))
+let r_c21 = 2*mag(v(c21_rp))
+let a_c22 = 2*mag(v(c22_ap,c22_an))
+let r_c22 = 2*mag(v(c22_rp))
+let a_c23 = 2*mag(v(c23_ap,c23_an))
+let r_c23 = 2*mag(v(c23_rp))
+let a_c24 = 2*mag(v(c24_ap,c24_an))
+let r_c24 = 2*mag(v(c24_rp))
+let a_c25 = 2*mag(v(c25_ap,c25_an))
+let r_c25 = 2*mag(v(c25_rp))
+let a_c26 = 2*mag(v(c26_ap,c26_an))
+let r_c26 = 2*mag(v(c26_rp))
+let a_c27 = 2*mag(v(c27_ap,c27_an))
+let r_c27 = 2*mag(v(c27_rp))
+wrdata ac.tsv real(z_nominal) imag(z_nominal) a_nominal r_nominal real(z_pcb) imag(z_pcb) a_pcb r_pcb real(z_c1) imag(z_c1) a_c1 r_c1 real(z_c2) imag(z_c2) a_c2 r_c2 real(z_c3) imag(z_c3) a_c3 r_c3 real(z_c4) imag(z_c4) a_c4 r_c4 real(z_c5) imag(z_c5) a_c5 r_c5 real(z_c6) imag(z_c6) a_c6 r_c6 real(z_c7) imag(z_c7) a_c7 r_c7 real(z_c8) imag(z_c8) a_c8 r_c8 real(z_c9) imag(z_c9) a_c9 r_c9 real(z_c10) imag(z_c10) a_c10 r_c10 real(z_c11) imag(z_c11) a_c11 r_c11 real(z_c12) imag(z_c12) a_c12 r_c12 real(z_c13) imag(z_c13) a_c13 r_c13 real(z_c14) imag(z_c14) a_c14 r_c14 real(z_c15) imag(z_c15) a_c15 r_c15 real(z_c16) imag(z_c16) a_c16 r_c16 real(z_c17) imag(z_c17) a_c17 r_c17 real(z_c18) imag(z_c18) a_c18 r_c18 real(z_c19) imag(z_c19) a_c19 r_c19 real(z_c20) imag(z_c20) a_c20 r_c20 real(z_c21) imag(z_c21) a_c21 r_c21 real(z_c22) imag(z_c22) a_c22 r_c22 real(z_c23) imag(z_c23) a_c23 r_c23 real(z_c24) imag(z_c24) a_c24 r_c24 real(z_c25) imag(z_c25) a_c25 r_c25 real(z_c26) imag(z_c26) a_c26 r_c26 real(z_c27) imag(z_c27) a_c27 r_c27
+tran 0.7n 4u 3u 0.7n
+wrdata tran.tsv v(nominal_rp) v(nominal_rn) v(nominal_ap,nominal_an) v(pcb_rp) v(pcb_rn) v(pcb_ap,pcb_an) v(c1_rp) v(c1_rn) v(c1_ap,c1_an) v(c2_rp) v(c2_rn) v(c2_ap,c2_an) v(c3_rp) v(c3_rn) v(c3_ap,c3_an) v(c4_rp) v(c4_rn) v(c4_ap,c4_an) v(c5_rp) v(c5_rn) v(c5_ap,c5_an) v(c6_rp) v(c6_rn) v(c6_ap,c6_an) v(c7_rp) v(c7_rn) v(c7_ap,c7_an) v(c8_rp) v(c8_rn) v(c8_ap,c8_an) v(c9_rp) v(c9_rn) v(c9_ap,c9_an) v(c10_rp) v(c10_rn) v(c10_ap,c10_an) v(c11_rp) v(c11_rn) v(c11_ap,c11_an) v(c12_rp) v(c12_rn) v(c12_ap,c12_an) v(c13_rp) v(c13_rn) v(c13_ap,c13_an) v(c14_rp) v(c14_rn) v(c14_ap,c14_an) v(c15_rp) v(c15_rn) v(c15_ap,c15_an) v(c16_rp) v(c16_rn) v(c16_ap,c16_an) v(c17_rp) v(c17_rn) v(c17_ap,c17_an) v(c18_rp) v(c18_rn) v(c18_ap,c18_an) v(c19_rp) v(c19_rn) v(c19_ap,c19_an) v(c20_rp) v(c20_rn) v(c20_ap,c20_an) v(c21_rp) v(c21_rn) v(c21_ap,c21_an) v(c22_rp) v(c22_rn) v(c22_ap,c22_an) v(c23_rp) v(c23_rn) v(c23_ap,c23_an) v(c24_rp) v(c24_rn) v(c24_ap,c24_an) v(c25_rp) v(c25_rn) v(c25_ap,c25_an) v(c26_rp) v(c26_rn) v(c26_ap,c26_an) v(c27_rp) v(c27_rn) v(c27_ap,c27_an)
+.endc
+.end

@@ -1,0 +1,31 @@
+SCUD rev3c TP4056 - representative CC/CV and C/10 termination
+* SW5 disconnects VSYS from VBAT. TP4056 BAT stays connected to VBAT.
+* The 308 mA VSYS load comes from the earlier average model at near-full.
+* Linearized near-full cell (2000 F, 0.12 ohm), initial OCV 4.12 V.
+* F1 stays conductive for this isolated completion test (0.30 ohm).
+* Adequate charger headroom is tested separately from C/10.
+* State latch models one charge cycle, no automatic restart or die heating.
+.subckt charging bus bat state ocv demand actual params: load=0
+Vusb usb 0 5
+Rf1 usb bus 0.30
+Btarget demand 0 V={max(0,min(0.58,200*(4.2-v(bat))))}
+Bactual actual 0 V={v(demand)*(1-u(v(state)-0.5))*u(v(bus)-v(bat)-0.1)}
+Bpass bus bat I={v(actual)}
+Rcell bat ocv 0.12
+Ccell ocv 0 2000 ic=4.12
+Iload bat 0 {load}
+Bstop condition 0 V={max(u(v(state)-0.5),u(v(bat)-4.195)*u(0.058-v(demand))*u(v(bus)-v(bat)-0.1))}
+Rstop condition state 2.597k
+Cstop state 0 1u ic=0
+.ends
+Xoff busoff batoff stopoff ocvoff demoff curroff charging
+Xon buson baton stopon ocvon demon curron charging load=0.308
+Xlow buslow batlow stoplow ocvlow demlow currlow charging load=0.030
+.tran 0.1 2000 0 0.01 uic
+.control
+run
+set wr_vecnames
+set wr_singlescale
+wrdata tp4056.tsv v(busoff) v(batoff) v(stopoff) v(ocvoff) v(curroff) v(buson) v(baton) v(stopon) v(ocvon) v(curron) v(buslow) v(batlow) v(stoplow) v(ocvlow) v(currlow)
+.endc
+.end

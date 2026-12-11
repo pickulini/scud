@@ -33,7 +33,7 @@ add("J5", "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12",
      "A5":"CC1","B5":"CC2","A6":"USB_DP","B6":"USB_DP","A7":"USB_DN","B7":"USB_DN","A8":"","B8":""},
     "USB-C 16P", 9.0, 54.2 + DY, "MOUTH_DOWN", "B")
 # rev3c: защита USB — самовосстанавливающийся предохранитель, TVS на VBUS, USBLC6 на D+/D-
-add("F1", "Fuse:Fuse_1206_3216Metric", {"1":"VBUS_C","2":"VBUS"}, "PTC 0.5A", 3.6, 58.4, 90, "B")
+add("F1", "Fuse:Fuse_1206_3216Metric", {"1":"VBUS_C","2":"VBUS"}, "1206L110/16WR", 3.6, 58.4, 90, "B")
 add("D5", "Diode_SMD:D_SOD-323", {"1":"VBUS","2":"GND"}, "SMF5.0A/ESD 5V", 6.2, 58.0, 90, "B")
 add("U8", "Package_TO_SOT_SMD:SOT-23-6", {"1":"USB_DN","6":"USB_DN","3":"USB_DP","4":"USB_DP","2":"GND","5":"VBUS"},
     "USBLC6-2SC6", 9.6, 58.4, 0, "B")
@@ -58,20 +58,22 @@ addp("Q1", "Package_SO:TSSOP-8_4.4x3mm_P0.65mm",
 addp("R17", R04, {"1":"VBAT","2":"DW_VDD"}, "1k", 26.9, 44.1, 180)
 addp("C12", C04, {"1":"DW_VDD","2":"BM"}, "100nF", 26.9, 43.0, 0)
 addp("BT1", "CUSTOM:PADS2", {"1":"VBAT","2":"BM"}, "LiPo", 23.2, 37.7, 0)
-add("SW5", "Button_Switch_SMD:SW_SPDT_PCM12", {"1":"VBAT","2":"VSYS","3":"NC_SW"}, "SW_SLIDE", 3.0, 44.6, "ACT_LEFT")
+add("SW5", "Button_Switch_SMD:SW_SPDT_PCM12", {"1":"VBAT","2":"EN33","3":""}, "SW_SLIDE", 3.0, 44.6, "ACT_LEFT")
+addp("R18", R04, {"1":"EN33","2":"GND"}, "100k", 10.0, 51.2, 0)
 addp("U2", "Package_SON:VSON-14-1EP_3x4.45mm_P0.65mm_EP1.6x4.2mm",
-    {"1":"VSYS","10":"VSYS","11":"VSYS","2":"GND","15":"GND","3":"FB33","4":"P3V3","5":"P3V3","6":"SW33B","7":"SW33B",
-     "8":"SW33A","9":"SW33A","12":"VSYS","13":"GND","14":"NC_PG"}, "TPS63020", 5.8, 42.8, 0)
+    {"1":"VBAT","10":"VBAT","11":"VBAT","2":"GND","15":"GND","3":"FB33","4":"P3V3","5":"P3V3","6":"SW33B","7":"SW33B",
+     "8":"SW33A","9":"SW33A","12":"EN33","13":"GND","14":"NC_PG"}, "TPS63020", 5.8, 42.8, 0)
 addp("L1", L1210, {"1":"SW33A","2":"SW33B"}, "1.5uH", 10.3, 42.6, 90)
-addp("C1", C08, {"1":"VSYS","2":"GND"}, "10uF", 1.9, 43.4, 90)
+addp("C1", C08, {"1":"VBAT","2":"GND"}, "10uF", 1.9, 43.4, 90)
+addp("C52", C04, {"1":"VBAT","2":"GND"}, "100nF", 2.6, 40.945, 180)
 addp("C2", C08, {"1":"P3V3","2":"GND"}, "22uF", 9.6, 46.9, 0)
 addp("C13", C08, {"1":"P3V3","2":"GND"}, "22uF", 9.6, 49.0, 0)
 addp("R1", R04, {"1":"P3V3","2":"FB33"}, "560k", 4.0, 39.4, 0)
 addp("R2", R04, {"1":"FB33","2":"GND"}, "100k", 6.2, 39.4, 0)
-addp("U5", "Package_TO_SOT_SMD:SOT-563", {"1":"FB5","2":"EN5","3":"VSYS","4":"GND","5":"SW5N","6":"P5V"},
+addp("U5", "Package_TO_SOT_SMD:SOT-563", {"1":"FB5","2":"EN5","3":"VBAT","4":"GND","5":"SW5N","6":"P5V"},
     "TPS61023", 30.2, 41.6, 0)
-addp("L2", L1210, {"1":"VSYS","2":"SW5N"}, "1uH", 33.8, 41.6, 90)
-addp("C3", C08, {"1":"VSYS","2":"GND"}, "10uF", 30.0, 44.6, 0)
+addp("L2", L1210, {"1":"VBAT","2":"SW5N"}, "1uH", 33.8, 41.6, 90)
+addp("C3", C08, {"1":"VBAT","2":"GND"}, "10uF", 30.0, 44.6, 0)
 addp("C4", C08, {"1":"P5V","2":"GND"}, "22uF", 37.2, 41.6, 90)
 addp("C5", C08, {"1":"P5V","2":"GND"}, "22uF", 39.6, 41.6, 90)
 addp("R3", R04, {"1":"P5V","2":"FB5"}, "750k", 42.4, 40.0, 0)
